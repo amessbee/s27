@@ -27,7 +27,7 @@
     {
       "name": "Paper portfolio & presentations",
       "weight": 25,
-      "detail": "Paper studies per group. For each: understanding and critique 20%, implementation and reproducibility 40%, evaluation 20%, presentation and individual defense 20%.",
+      "detail": "Paper studies per group. Graded on: understanding and critique, implementation and reproducibility, evaluation, presentation and individual defense.",
       "link": {
         "href": "#practice",
         "label": "Portfolio requirements"
@@ -74,10 +74,10 @@
   "paper_protocol": [
     "Class coverage spans 50 papers: 22 coauthored by Mudassir Shabbir and 28 selected field papers. Lectures, paper spotlights, presentations and practical discussions cover the collection; students implement their five selected papers.",
     "Groups will normally have two students. Each group must understand, implement, evaluate, and present at least five distinct papers from the list. Register choices early so the class covers the full list; the instructor fills coverage gaps and approves overlap.",
-    "Choose at least one random-walk or spectral paper, one message-passing or attention paper, one advanced paper, one evaluation or reliability paper, and one paper aligned with the project. For a theoretical or benchmark paper, implement its central diagnostic, counterexample, or evaluation protocol.",
+    "Suggestive Instructions: Choose at least one random-walk or spectral paper, one message-passing or attention paper, one advanced paper, one evaluation or reliability paper, and one paper aligned with the project. For a theoretical or benchmark paper, implement its central diagnostic, counterexample, or evaluation protocol.",
     "Each study includes a concise critical brief, runnable code with a documented environment, a reproduced central result, one controlled ablation or stress test, an experiment log, and a presentation with questions. Small-scale reproductions are acceptable when the scope and departures are declared.",
     "Both partners must understand every selected paper and contribute to implementation and presentation. Use contribution statements and brief individual oral checks. Cite reused code and distinguish the group's implementation from upstream code.",
-    "Portfolio checkpoints are weeks 4, 6, 9, 11, and 13. Each checkpoint includes a short live presentation in class or a parallel studio. Recorded full explanations and rotating live discussions keep the workload feasible as enrollment grows."
+    "Portfolio checkpoints are weeks 4, 6, 9, 11, and 13. Each checkpoint includes a short live presentation in class or a parallel working session."
   ],
   "phases": [
     {
