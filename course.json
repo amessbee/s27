@@ -3,17 +3,14 @@
   "title": "Graph Machine Learning",
   "tagline": "Read the paper. Build the model. Ask the next question.",
   "description": "A research and practice course on learning from connected data. Begin with graph theory, random walks, and PageRank; move through DeepWalk, node2vec, graph convolution, attention, adversarial learning, and graph transformers. Read critically, reproduce results, and develop an original, carefully evaluated research project.",
-  "status": "Spring 2027 research and practice course. Timetable, credits, and assessment weights require confirmation.",
   "semester": "Spring 2027",
+  "class_time": "Monday and Wednesday, 2:00-3:15 pm",
   "instructor": "Dr. Mudassir Shabbir",
-  "credits": "3 credit hours",
-  "duration": "16 weeks, including examinations",
-  "meetings": "Two 75-minute lectures per week, with integrated research discussions and practical studios. Optional TA clinic; timing to be announced.",
   "workload": "Plan for approximately 8–10 hours outside class each week; implementation and project deadlines may require more. The instructor will calibrate scope to available compute.",
   "prerequisites": [
     "Data structures and algorithms; basic discrete mathematics and graph terminology.",
     "Linear algebra, probability, calculus, and an introductory machine learning course or equivalent experience.",
-    "Comfortable Python programming; basic PyTorch experience is recommended."
+    "Python programming experience is helpful."
   ],
   "objectives": [
     "Connect graph structure, random walks, spectral ideas, and representation learning.",
@@ -23,14 +20,18 @@
   "outcomes": [
     "Analyze graph representations, connectivity, centrality, random walks, and Laplacians, and relate them to learning tasks.",
     "Critique assumptions, expressivity, scalability, robustness, and evaluation protocols in research papers.",
-    "Communicate at least five paper reproductions in a group portfolio and defend individual contributions.",
+    "Communicate research paper reproductions in a group portfolio and defend individual contributions.",
     "Formulate a research question, execute a phased project, and individually write and submit a research paper on the project."
   ],
   "assessment": [
     {
-      "name": "Paper portfolio",
+      "name": "Paper portfolio & presentations",
       "weight": 25,
-      "detail": "Paper studies per group. For each: understanding and critique 20%, implementation and reproducibility 40%, evaluation 20%, presentation and individual defense 20%."
+      "detail": "Paper studies per group. For each: understanding and critique 20%, implementation and reproducibility 40%, evaluation 20%, presentation and individual defense 20%.",
+      "link": {
+        "href": "#practice",
+        "label": "Portfolio requirements"
+      }
     },
     {
       "name": "Surprise quizzes",
@@ -38,24 +39,36 @@
       "detail": "Short individual quizzes on foundations, assigned readings, and implementation reasoning. Timing is unannounced; scope follows material already assigned."
     },
     {
-      "name": "Research participation",
-      "weight": 5,
-      "detail": "Prepared discussion, constructive peer reviews, and evidence-based questions. Attendance alone earns no separate marks."
-    },
-    {
       "name": "Midterm examination",
       "weight": 15,
-      "detail": "Individual examination on weeks 1–7; preferred timing is week 8, with the exact date to be announced. Duration: 90 minutes (tentative). Concepts, derivations, graph problems, and interpretation of experiments."
+      "detail": "Individual examination on weeks 1-7: concepts, derivations, graph problems, and interpretation of experiments.",
+      "link": {
+        "href": "#exams",
+        "label": "Exam details"
+      }
     },
     {
-      "name": "Phased research project",
+      "name": "Research project",
       "weight": 25,
-      "detail": "Proposal 3%, reproducible baseline 5%, method and pilot 5%, full evaluation and demo 5%, individual research paper 7%."
+      "detail": "Proposal 3%, reproducible baseline 5%, method and pilot 5%, full evaluation and demo 5%, individual research paper 7%.",
+      "link": {
+        "href": "#projects",
+        "label": "Project milestones"
+      }
     },
     {
       "name": "Final examination",
       "weight": 20,
-      "detail": "Individual cumulative examination with emphasis on post-midterm material, during the official final examination period. Duration: 120 minutes (tentative)."
+      "detail": "Individual cumulative examination with emphasis on post-midterm material.",
+      "link": {
+        "href": "#exams",
+        "label": "Exam details"
+      }
+    },
+    {
+      "name": "Research participation",
+      "weight": 5,
+      "detail": "Prepared discussion, constructive peer reviews, and evidence-based questions. Attendance alone earns no separate marks."
     }
   ],
   "paper_protocol": [
@@ -124,10 +137,7 @@
       "detail": "Laplacians, centrality, random walks and PageRank; spectral embeddings and multiscale structural summaries.",
       "reading": "Foundations",
       "activity": "Implement PageRank; test damping and disconnected graphs.",
-      "papers": [
-        "P01",
-        "P06"
-      ]
+      "papers": ["P01", "P06"]
     },
     {
       "week": 3,
@@ -135,13 +145,7 @@
       "detail": "DeepWalk, node2vec, effective resistance, distributed and streaming descriptors; learned versus engineered features.",
       "reading": "Random-walk embeddings",
       "activity": "Proposal due; choose and register the five-paper portfolio.",
-      "papers": [
-        "P03",
-        "P04",
-        "P05",
-        "P07",
-        "P08"
-      ]
+      "papers": ["P03", "P04", "P05", "P07", "P08"]
     },
     {
       "week": 4,
@@ -149,11 +153,7 @@
       "detail": "The original graph neural network model, spectral filters, Chebyshev approximations and graph convolution.",
       "reading": "Spectral and convolutional models",
       "activity": "Portfolio 1; implement a GCN and audit data leakage.",
-      "papers": [
-        "P12",
-        "P13",
-        "P16"
-      ]
+      "papers": ["P12", "P13", "P16"]
     },
     {
       "week": 5,
@@ -161,12 +161,7 @@
       "detail": "GraphSAGE, MPNNs and GAT; local spectral augmentation, inductive learning and neighborhood aggregation.",
       "reading": "Message passing and attention",
       "activity": "Compare aggregation and attention under matched budgets.",
-      "papers": [
-        "P14",
-        "P15",
-        "P17",
-        "P20"
-      ]
+      "papers": ["P14", "P15", "P17", "P20"]
     },
     {
       "week": 6,
@@ -174,12 +169,7 @@
       "detail": "GIN, graph-level readouts, attributed-graph representations and control-informed features; fair feature comparisons.",
       "reading": "Expressivity and graph prediction",
       "activity": "Portfolio 2 and project baseline due.",
-      "papers": [
-        "P10",
-        "P19",
-        "P21",
-        "P22"
-      ]
+      "papers": ["P10", "P19", "P21", "P22"]
     },
     {
       "week": 7,
@@ -187,11 +177,7 @@
       "detail": "Graph distinguishability, oversquashing, benchmark splits and experimental controls; discuss homophily assumptions.",
       "reading": "Limits and diagnostics",
       "activity": "Design a failure-case experiment; midterm review.",
-      "papers": [
-        "P25",
-        "P26",
-        "P48"
-      ]
+      "papers": ["P25", "P26", "P48"]
     },
     {
       "week": 8,
@@ -207,15 +193,7 @@
       "detail": "Streaming descriptors, contrastive learning and learning backbones; OFA and GraphAny for cross-domain graph learning.",
       "reading": "Parallel paper spotlights and instructor synthesis; portfolio groups study their selected papers in depth.",
       "activity": "Portfolio 3; descriptor and augmentation spotlights; profile compute and sparsity.",
-      "papers": [
-        "P09",
-        "P11",
-        "P18",
-        "P27",
-        "P28",
-        "P30",
-        "P31"
-      ]
+      "papers": ["P09", "P11", "P18", "P27", "P28", "P30", "P31"]
     },
     {
       "week": 10,
@@ -223,16 +201,7 @@
       "detail": "GNNs for optimization, circuits, code and resilient control; knowledge-graph transfer with ULTRA and relational evaluation with RelBench.",
       "reading": "Parallel paper spotlights and instructor synthesis; portfolio groups study their selected papers in depth.",
       "activity": "Method and pilot due; application spotlights and feasibility or leakage checks.",
-      "papers": [
-        "P02",
-        "P32",
-        "P33",
-        "P34",
-        "P35",
-        "P36",
-        "P37",
-        "P38"
-      ]
+      "papers": ["P02", "P32", "P33", "P34", "P35", "P36", "P37", "P38"]
     },
     {
       "week": 11,
@@ -240,13 +209,7 @@
       "detail": "Graphormer, local/global architectures and control-based rank encoding; 2026 relational transformers and graph tokenization.",
       "reading": "Graph transformers",
       "activity": "Portfolio 4; compare transformer, tokenization and GNN approaches at matched compute.",
-      "papers": [
-        "P23",
-        "P39",
-        "P40",
-        "P41",
-        "P44"
-      ]
+      "papers": ["P23", "P39", "P40", "P41", "P44"]
     },
     {
       "week": 12,
@@ -254,12 +217,7 @@
       "detail": "GAN, GraphGAN and MolGAN; multi-domain generative pretraining, text conditioning, validity and diversity.",
       "reading": "Generative models",
       "activity": "Measure validity, diversity, and mode collapse; distinguish GAN from GAT.",
-      "papers": [
-        "P29",
-        "P42",
-        "P43",
-        "P45"
-      ]
+      "papers": ["P29", "P42", "P43", "P45"]
     },
     {
       "week": 13,
@@ -267,12 +225,7 @@
       "detail": "Explanations, graph unlearning, brain-connectomics evaluation and 2026 robustness research on text-attributed graphs.",
       "reading": "Trustworthiness and evaluation",
       "activity": "Portfolio 5; project evaluation and demo due.",
-      "papers": [
-        "P46",
-        "P47",
-        "P49",
-        "P50"
-      ]
+      "papers": ["P46", "P47", "P49", "P50"]
     },
     {
       "week": 14,
@@ -280,9 +233,7 @@
       "detail": "Group project presentations and cross-paper synthesis; task-tree foundation models as a capstone on transfer and generalization.",
       "reading": "Capstone paper spotlight and project-specific revisits",
       "activity": "Peer review drafts and artifacts; address remaining paper coverage.",
-      "papers": [
-        "P24"
-      ]
+      "papers": ["P24"]
     },
     {
       "week": 15,
@@ -357,8 +308,118 @@
     "Evaluation and trust"
   ],
   "office": "47A-9G",
-  "office_hours": "Tuesday and Thursday, 1–2 pm",
+  "office_hours": "To be announced",
   "email": "Mudassir.shabbir@lums.edu.pk",
-  "eligibility": "Junior and senior undergraduates; graduate students.",
-  "eligibility_condition": "Students without prerequisite preparation require instructor permission."
+  "eligibility": [
+    {
+      "label": "Course type",
+      "value": "CS elective; not a core course"
+    },
+    {
+      "label": "Open to",
+      "value": "Junior and senior undergraduates; graduate students"
+    },
+    {
+      "label": "Not open to",
+      "value": "Students without prerequisite preparation, unless instructor permission is granted"
+    }
+  ],
+  "format": [
+    {
+      "label": "Credit hours",
+      "value": "3"
+    },
+    {
+      "label": "Lectures",
+      "value": "Two per week, 75 minutes each, with integrated research discussions and practical studios"
+    },
+    {
+      "label": "Recitation/lab",
+      "value": "None"
+    },
+    {
+      "label": "Tutorial",
+      "value": "Optional TA clinic; variable duration, timing to be announced"
+    },
+    {
+      "label": "Length",
+      "value": "16 weeks, including examinations"
+    }
+  ],
+  "exams": [
+    {
+      "name": "Midterm examination",
+      "facts": [
+        {
+          "label": "Format",
+          "value": "Individual examination"
+        },
+        {
+          "label": "Duration",
+          "value": "90 minutes (tentative)"
+        },
+        {
+          "label": "Timing",
+          "value": "Preferably week 8; exact date to be announced"
+        },
+        {
+          "label": "Coverage",
+          "value": "Weeks 1–7: graph reasoning, derivations, model comparisons and experiment interpretation"
+        }
+      ]
+    },
+    {
+      "name": "Final examination",
+      "facts": [
+        {
+          "label": "Format",
+          "value": "Individual cumulative examination"
+        },
+        {
+          "label": "Duration",
+          "value": "120 minutes (tentative)"
+        },
+        {
+          "label": "Timing",
+          "value": "Official final examination period"
+        },
+        {
+          "label": "Coverage",
+          "value": "Cumulative, with emphasis on advanced methods and research reasoning"
+        }
+      ]
+    }
+  ],
+  "support_services": "LUMS offers a range of academic and other services to support students. You are encouraged to use these in addition to in-class assistance from course staff. [See the complete list of campus support services](https://advising.lums.edu.pk/#supportservices).",
+  "university_policies": [
+    {
+      "title": "Campus supports",
+      "text": [
+        "Students are strongly encouraged to meet course instructors and TAs during office hours for assistance with course content and to understand the course’s expectations from enrolled students. Beyond the course, students are also encouraged to use a variety of other resources. These include Counseling and Psychological Services (CAPS) for mental health, the LUMS Medical Center (LMC) for physical health, the Office of Accessibility & Inclusion (OAI) for long-term disabilities, advising staff dedicated to supporting and guiding students in each school, and [online advising resources](https://advising.lums.edu.pk/advising-resources).",
+        "[View all support services, their specific roles and contact information](https://advising.lums.edu.pk/#supportservices)."
+      ]
+    },
+    {
+      "title": "Academic honesty and plagiarism",
+      "text": [
+        "LUMS has zero tolerance for academic dishonesty. Students are responsible for upholding academic integrity. If unsure, refer to the student handbook and consult with instructors or teaching assistants. To check for plagiarism before essay submission, use [similarity@lums.edu.pk](mailto:similarity@lums.edu.pk).",
+        "Consult the following resources: [Academic and Intellectual Integrity](http://surl.li/gpvwb) and [Understanding and Avoiding Plagiarism](http://surl.li/gpvwo)."
+      ]
+    },
+    {
+      "title": "Academic accommodations and petitions",
+      "text": [
+        "Long-term medical conditions are accommodated through the Office of Accessibility & Inclusion (OAI). Short-term emergencies that impact studies are handled either by the course instructor or by Student Support Services (SSS).",
+        "For more information, see the [Missed Instrument or ‘Petition’ FAQs for students and faculty](https://rb.gy/8sj1h)."
+      ]
+    },
+    {
+      "title": "Sexual harassment policy",
+      "text": [
+        "LUMS and this class are a harassment-free zone. No behavior that makes someone uncomfortable or negatively impacts the class or an individual’s potential will be tolerated.",
+        "To report sexual harassment experienced or observed in class, please contact the instructor. For further support or to file a complaint, contact OAI at [oai@lums.edu.pk](mailto:oai@lums.edu.pk) or [harassment@lums.edu.pk](mailto:harassment@lums.edu.pk). You may choose to file an informal or formal complaint to put an end to the offending behavior. You can also call the Anti-Harassment helpline at 042-35608877 for advice or concerns.",
+        "For more information, see [Harassment, Bullying & Other Interpersonal Misconduct](http://surl.li/gpvwt) (presentation)."
+      ]
+    }
+  ]
 }
