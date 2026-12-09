@@ -9,3 +9,5 @@ __pycache__/
 tmp/
 .build/
 
+/cs224w/
+/cs224w2/
