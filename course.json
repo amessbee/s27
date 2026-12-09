@@ -6,7 +6,7 @@
   "semester": "Spring 2027",
   "class_time": "Monday and Wednesday, 2:00-3:15 pm",
   "instructor": "Dr. Mudassir Shabbir",
-  "workload": "Plan for approximately 8–10 hours outside class each week; implementation and project deadlines may require more. The instructor will calibrate scope to available compute.",
+  "workload": "Plan for approximately 8-10 hours outside class each week; implementation and project deadlines may require more. The instructor will calibrate scope to available compute.",
   "prerequisites": [
     "Data structures and algorithms; basic discrete mathematics and graph terminology.",
     "Linear algebra, probability, calculus, and an introductory machine learning course or equivalent experience.",
@@ -20,14 +20,14 @@
   "outcomes": [
     "Analyze graph representations, connectivity, centrality, random walks, and Laplacians, and relate them to learning tasks.",
     "Critique assumptions, expressivity, scalability, robustness, and evaluation protocols in research papers.",
-    "Communicate research paper reproductions in a group portfolio and defend individual contributions.",
+    "Reproduce a published claim, explain discrepancies, and defend the conclusions supported by the evidence.",
     "Formulate a research question, execute a phased project, and individually write and submit a research paper on the project."
   ],
   "assessment": [
     {
       "name": "Paper portfolio & presentations",
       "weight": 25,
-      "detail": "Paper studies per group. Graded on: understanding and critique, implementation and reproducibility, evaluation, presentation and individual defense.",
+      "detail": "Five engagements per pair, including two reproductions with live defenses, one project-related paper, a matched comparison and a theory or evaluation study.",
       "link": {
         "href": "#practice",
         "label": "Portfolio requirements"
@@ -36,7 +36,7 @@
     {
       "name": "Surprise quizzes",
       "weight": 10,
-      "detail": "Short individual quizzes on foundations, assigned readings, and implementation reasoning. Timing is unannounced; scope follows material already assigned."
+      "detail": "Short individual quizzes on weekly anchor questions, common class activities and implementation reasoning. Dates are unannounced. Specialist paper details are optional for the common assessments."
     },
     {
       "name": "Midterm examination",
@@ -50,7 +50,7 @@
     {
       "name": "Research project",
       "weight": 25,
-      "detail": "Proposal 3%, reproducible baseline 5%, method and pilot 5%, full evaluation and demo 5%, individual research paper 7%.",
+      "detail": "Provisional proposal 3%, reproducible baseline 5%, pilot and individual questions 5%, evaluation and symposium demo 5%, individual research paper 7%.",
       "link": {
         "href": "#projects",
         "label": "Project milestones"
@@ -72,51 +72,52 @@
     }
   ],
   "paper_protocol": [
-    "Class coverage spans 50 papers: 22 coauthored by Mudassir Shabbir and 28 selected field papers. Lectures, paper spotlights, presentations and practical discussions cover the collection; students implement their five selected papers.",
-    "Groups will normally have two students. Each group must understand, implement, evaluate, and present at least five distinct papers from the list. Register choices early so the class covers the full list; the instructor fills coverage gaps and approves overlap.",
-    "Suggestive Instructions: Choose at least one random-walk or spectral paper, one message-passing or attention paper, one advanced paper, one evaluation or reliability paper, and one paper aligned with the project. For a theoretical or benchmark paper, implement its central diagnostic, counterexample, or evaluation protocol.",
-    "Each study includes a concise critical brief, runnable code with a documented environment, a reproduced central result, one controlled ablation or stress test, an experiment log, and a presentation with questions. Small-scale reproductions are acceptable when the scope and departures are declared.",
-    "Both partners must understand every selected paper and contribute to implementation and presentation. Use contribution statements and brief individual oral checks. Cite reused code and distinguish the group's implementation from upstream code.",
-    "Portfolio checkpoints are weeks 4, 6, 9, 11, and 13. Each checkpoint includes a short live presentation in class or a parallel working session."
+    "Pairs complete five engagements with five distinct focal papers. The comparison adds a new focal paper and reuses a method already studied. Choose feasible experiments and cite any upstream code.",
+    "Week 4 • Reproduction 1. Reproduce one central result at a declared scale. Submit runnable code, the reference and observed results, and one controlled test of the authors’ explanation. Defend the evidence together.",
+    "Week 6 • Project-related paper. Implement the component needed for the project baseline. One submission serves both milestones. Identify the published claim for portfolio credit and document the project-specific split, comparator and metric for baseline credit.",
+    "Week 9 • Reproduction 2. Apply the week 4 standard to a second claim. Document the environment, seeds and departures from the paper. At the second defense, each partner explains a result and its limitations.",
+    "Week 11 • Matched comparison. Choose a new focal paper and use its method in the comparison. Compare it with a portfolio method under the same split, metric and tuning budget. Submit one results table and explain a case where the choice matters.",
+    "Week 13 • Theory or evaluation study. For a distinct paper, submit a worked counterexample, proof argument or evaluation audit. State the claim, give the evidence and explain its limits. A small, complete example can earn full credit.",
+    "Weeks 4 and 9 are the two assessed live portfolio defenses. Course staff question both partners in parallel stations as enrollment requires. The other three checkpoints receive written or poster feedback. Credit reflects the evidence appropriate to each task and each partner’s documented contribution."
   ],
   "phases": [
     {
       "week": "3",
-      "name": "Question and proposal",
+      "name": "Provisional question and feasibility check",
       "weight": 3,
-      "deliverable": "A two-page proposal: research question, hypothesis, related papers, dataset access and license, metrics, compute budget, and risks."
+      "deliverable": "Outline the claim, candidate data and split, baseline, metric, available compute and one feasibility risk in up to two pages."
     },
     {
       "week": "6",
       "name": "Reproducible baseline",
       "weight": 5,
-      "deliverable": "Data audit, frozen splits, simple and competitive baselines, runnable environment, and initial results."
+      "deliverable": "Audit the data, freeze the splits and run simple and competitive baselines. Explain any revision to the hypothesis, split or metric for credit. Submit with the project-related portfolio paper and identify the evidence for each mark."
     },
     {
       "week": "10",
       "name": "Method and pilot",
       "weight": 5,
-      "deliverable": "A justified extension or diagnostic, pilot experiments, implementation details, and a revised experiment plan."
+      "deliverable": "Run a pilot and revise the experiment plan. Each partner registers a distinct analysis question and identifies a figure or table they will own."
     },
     {
-      "week": "13",
-      "name": "Evaluation and demo",
+      "week": "13-14",
+      "name": "Evaluation and symposium demo",
       "weight": 5,
-      "deliverable": "Ablations, multiple seeds where feasible, uncertainty, runtime and memory measurements, error analysis, and a working demonstration."
+      "deliverable": "Week 13: submit the runnable artifact, evaluation and draft for peer review. Include ablations, uncertainty and error analysis. Week 14: demonstrate the result once at the symposium and respond to feedback. These form one milestone."
     },
     {
       "week": "15",
       "name": "Individual research paper",
       "weight": 7,
-      "deliverable": "Each student submits an individually authored 6–8 page research paper, excluding references and appendices, plus an artifact link and contribution statement. Shared project results must be attributed; individual analysis and writing are required."
+      "deliverable": "Submit an individually authored 6-8 page paper, excluding references and appendices. Attribute shared data and code. Present your own figure or table, defend your interpretation, explain one limitation and document your contribution."
     }
   ],
   "research_standard": "A rigorous replication with a meaningful extension, a careful negative result, or a focused new method can all make a strong project. Publication acceptance is not a grading criterion. The required paper is submitted to the course; external conference or journal submission is optional and requires agreement among the authors.",
   "paper_structure": "Abstract; introduction and question; related work; method; experimental setup; results and ablations; limitations and ethical considerations; conclusion; references; reproducibility and individual contributions.",
-  "project_rubric": "Across the project milestones, assess clarity of question, technical correctness, strength of baselines and evaluation, reproducibility, and quality of argument. The individual paper is assessed for synthesis and writing as well as the student's documented contribution; novelty alone does not determine the grade.",
+  "project_rubric": "Assess the question, baselines, technical correctness, reproducibility and strength of the argument. In the individual paper, assess the student’s analysis question, figure or table, interpretation and limitation. A well-supported negative result can earn full credit.",
   "policies": [
     "Examination aids, exact dates, late-work rules, and quiz make-up arrangements will be announced as per university policy.",
-    "No separate graded homework or attendance component. Practical exercises support the paper portfolio and project. Any reuse between the two must be declared and must add a distinct contribution to receive credit.",
+    "The week 6 portfolio and project baseline may share one submission. Identify the published component and the project-specific evaluation separately. Disclose all reuse. Practical exercises support these assessments.",
     "Use fixed train/validation/test splits; select models on validation data and reserve the test set for final evaluation. Document preprocessing, negative sampling, random seeds, hardware, and runtime. Report all attempted conditions relevant to the research claim.",
     "Cite papers, datasets, code, and any AI assistance. Students remain responsible for correctness and must be able to explain and reproduce submitted work. Do not fabricate results or submit generated prose as an individually authored research argument without disclosure and instructor guidance.",
     "Follow dataset licenses and access conditions. Avoid collecting personal data for class projects; use public benchmark or synthetic data with an appropriate research purpose. Do not upload restricted data or credentials to public repositories.",
@@ -128,61 +129,95 @@
       "topic": "Graphs as data",
       "detail": "Graph types, adjacency and incidence matrices, degree, paths, connectivity, graph tasks; Python and sparse graph tools.",
       "reading": "Graph theory primer; no paper prerequisite",
-      "activity": "Build and inspect a small graph; establish the reproduction workflow.",
-      "papers": []
+      "activity": "Inspect a small citation graph. For an existing collection and a newly published paper, list the abstracts, dates, edges and labels available at prediction time.",
+      "papers": [],
+      "anchor": "What is available when a paper’s topic must be predicted?"
     },
     {
       "week": 2,
       "topic": "Spectral structure and graph descriptors",
       "detail": "Laplacians, centrality, random walks and PageRank; spectral embeddings and multiscale structural summaries.",
-      "reading": "Foundations",
-      "activity": "Implement PageRank; test damping and disconnected graphs.",
-      "papers": ["P01", "P06"]
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Compare text-only and graph-aware classifiers on identical held-out papers within each setting. Use masked labels for the existing collection and a publication-time cutoff for new papers. Audit future edges. Implement PageRank on the earlier graph.",
+      "papers": [
+        "P01",
+        "P06"
+      ],
+      "anchor": "When do citation links improve on abstract features alone?"
     },
     {
       "week": 3,
       "topic": "Walk embeddings and statistical representations",
       "detail": "DeepWalk, node2vec, effective resistance, distributed and streaming descriptors; learned versus engineered features.",
-      "reading": "Random-walk embeddings",
-      "activity": "Proposal due; choose and register the five-paper portfolio.",
-      "papers": ["P03", "P04", "P05", "P07", "P08"]
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Submit a provisional question and feasibility check. Choose the five focal papers.",
+      "papers": [
+        "P03",
+        "P04",
+        "P05",
+        "P07",
+        "P08"
+      ],
+      "anchor": "Which neighborhoods do DeepWalk and node2vec encode?"
     },
     {
       "week": 4,
       "topic": "From graph signals to GCNs",
       "detail": "The original graph neural network model, spectral filters, Chebyshev approximations and graph convolution.",
-      "reading": "Spectral and convolutional models",
-      "activity": "Portfolio 1; implement a GCN and audit data leakage.",
-      "papers": ["P12", "P13", "P16"]
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Defend reproduction 1. Implement a GCN and revisit leakage.",
+      "papers": [
+        "P12",
+        "P13",
+        "P16"
+      ],
+      "anchor": "How does one graph convolution change a node representation?"
     },
     {
       "week": 5,
-      "topic": "Message passing and attention",
-      "detail": "GraphSAGE, MPNNs and GAT; local spectral augmentation, inductive learning and neighborhood aggregation.",
-      "reading": "Message passing and attention",
-      "activity": "Compare aggregation and attention under matched budgets.",
-      "papers": ["P14", "P15", "P17", "P20"]
+      "topic": "Message passing",
+      "detail": "Neighborhood aggregation, inductive learning, graph-level readouts and GIN.",
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Trace two aggregators on the same small graph.",
+      "papers": [
+        "P14",
+        "P15",
+        "P19"
+      ],
+      "anchor": "Which neighborhood differences survive aggregation?"
     },
     {
       "week": 6,
-      "topic": "Graph prediction and feature construction",
-      "detail": "GIN, graph-level readouts, attributed-graph representations and control-informed features; fair feature comparisons.",
-      "reading": "Expressivity and graph prediction",
-      "activity": "Portfolio 2 and project baseline due.",
-      "papers": ["P10", "P19", "P21", "P22"]
+      "topic": "Attention",
+      "detail": "Attention weights and local structural features. Compare aggregation rules under a common budget.",
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Submit the project-related paper and reproducible baseline together. Justify any revisions before freezing the split.",
+      "papers": [
+        "P17",
+        "P20",
+        "P10",
+        "P21",
+        "P22"
+      ],
+      "anchor": "When do learned attention weights improve prediction?"
     },
     {
       "week": 7,
       "topic": "Expressivity, failure modes and evaluation",
       "detail": "Graph distinguishability, oversquashing, benchmark splits and experimental controls; discuss homophily assumptions.",
-      "reading": "Limits and diagnostics",
-      "activity": "Design a failure-case experiment; midterm review.",
-      "papers": ["P25", "P26", "P48"]
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Give every vertex the same feature on a six-cycle and two disjoint triangles. Trace message passing with sum readout, then test whether a triangle-count feature separates them. Review for the midterm.",
+      "papers": [
+        "P25",
+        "P26",
+        "P48"
+      ],
+      "anchor": "Which graphs can a message-passing model distinguish?"
     },
     {
       "week": 8,
       "topic": "Midterm and research clinic",
-      "detail": "Midterm on weeks 1–7; review baselines and experimental plans.",
+      "detail": "Midterm on weeks 1-7; review baselines and experimental plans.",
       "reading": "Review and synthesis",
       "activity": "Individual examination; no new portfolio deadline.",
       "papers": []
@@ -191,57 +226,99 @@
       "week": 9,
       "topic": "Scaling, self-supervision and transfer",
       "detail": "Streaming descriptors, contrastive learning and learning backbones; OFA and GraphAny for cross-domain graph learning.",
-      "reading": "Parallel paper spotlights and instructor synthesis; portfolio groups study their selected papers in depth.",
-      "activity": "Portfolio 3; descriptor and augmentation spotlights; profile compute and sparsity.",
-      "papers": ["P09", "P11", "P18", "P27", "P28", "P30", "P31"]
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Defend reproduction 2. Profile compute and sparsity.",
+      "papers": [
+        "P09",
+        "P11",
+        "P18",
+        "P27",
+        "P28",
+        "P30",
+        "P31"
+      ],
+      "anchor": "What survives when a model moves to a new graph?"
     },
     {
       "week": 10,
-      "topic": "Graph learning in practice",
-      "detail": "GNNs for optimization, circuits, code and resilient control; knowledge-graph transfer with ULTRA and relational evaluation with RelBench.",
-      "reading": "Parallel paper spotlights and instructor synthesis; portfolio groups study their selected papers in depth.",
-      "activity": "Method and pilot due; application spotlights and feasibility or leakage checks.",
-      "papers": ["P02", "P32", "P33", "P34", "P35", "P36", "P37", "P38"]
+      "topic": "Graph transformers and tokenization",
+      "detail": "Graphormer, local/global architectures and control-based rank encoding; 2026 relational transformers and graph tokenization.",
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Submit the pilot. Each partner registers a distinct analysis question and plans a figure or table.",
+      "papers": [
+        "P23",
+        "P39",
+        "P40",
+        "P41",
+        "P44"
+      ],
+      "anchor": "What structural information must a graph transformer encode?"
     },
     {
       "week": 11,
-      "topic": "Graph transformers and tokenization",
-      "detail": "Graphormer, local/global architectures and control-based rank encoding; 2026 relational transformers and graph tokenization.",
-      "reading": "Graph transformers",
-      "activity": "Portfolio 4; compare transformer, tokenization and GNN approaches at matched compute.",
-      "papers": ["P23", "P39", "P40", "P41", "P44"]
+      "topic": "Adversarial and generative graph learning",
+      "detail": "GAN, GraphGAN and MolGAN; multi-domain generative pretraining, text conditioning, validity and diversity.",
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Submit the matched comparison. Compare validity and diversity in class.",
+      "papers": [
+        "P29",
+        "P42",
+        "P43",
+        "P45"
+      ],
+      "anchor": "How can a generator produce valid but repetitive graphs?"
     },
     {
       "week": 12,
-      "topic": "Adversarial and generative graph learning",
-      "detail": "GAN, GraphGAN and MolGAN; multi-domain generative pretraining, text conditioning, validity and diversity.",
-      "reading": "Generative models",
-      "activity": "Measure validity, diversity, and mode collapse; distinguish GAN from GAT.",
-      "papers": ["P29", "P42", "P43", "P45"]
+      "topic": "Knowledge graph question answering (KGQA)",
+      "detail": "Map a question to entities, relations and candidate answers. Examine the effect of missing links and held-out entities on evaluation.",
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Trace a two-relation question to candidate answers. Explain how the split affects the baseline.",
+      "papers": [
+        "P02",
+        "P38"
+      ],
+      "anchor": "What evidence supports a candidate answer in a knowledge graph?"
     },
     {
       "week": 13,
-      "topic": "Trustworthy graph research",
-      "detail": "Explanations, graph unlearning, brain-connectomics evaluation and 2026 robustness research on text-attributed graphs.",
-      "reading": "Trustworthiness and evaluation",
-      "activity": "Portfolio 5; project evaluation and demo due.",
-      "papers": ["P46", "P47", "P49", "P50"]
+      "topic": "Graph learning in practice",
+      "detail": "Application spotlights on circuits, optimization, control, explanation and robustness. Compare the prediction target, split and simplest credible baseline.",
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Submit the theory or evaluation study, project artifact and draft. Exchange drafts for peer review.",
+      "papers": [
+        "P32",
+        "P33",
+        "P34",
+        "P35",
+        "P36",
+        "P37",
+        "P46",
+        "P47",
+        "P49",
+        "P50"
+      ],
+      "anchor": "What is the prediction target and what is a fair baseline?"
     },
     {
       "week": 14,
       "topic": "Research symposium and foundation models",
       "detail": "Group project presentations and cross-paper synthesis; task-tree foundation models as a capstone on transfer and generalization.",
-      "reading": "Capstone paper spotlight and project-specific revisits",
-      "activity": "Peer review drafts and artifacts; address remaining paper coverage.",
-      "papers": ["P24"]
+      "reading": "Specialist readings for portfolio and project work",
+      "activity": "Give the single project demo. Discuss whether a result transfers to a new setting.",
+      "papers": [
+        "P24"
+      ],
+      "anchor": "Which project conclusions might transfer to another graph?"
     },
     {
       "week": 15,
-      "topic": "Writing and defense",
+      "topic": "Research symposium, writing and defense",
       "detail": "Research argument, limitations, error analysis, individual contribution defense.",
       "reading": "All-course synthesis",
-      "activity": "Individual research paper due; final review.",
-      "papers": []
+      "activity": "Discuss interpretations and limitations in the symposium. Submit the individual paper and review for the final.",
+      "papers": [],
+      "anchor": "Which conclusion does your own analysis justify?"
     },
     {
       "week": 16,
@@ -285,15 +362,15 @@
     }
   ],
   "reading_selection": {
-    "summary": "The 50-paper set includes 22 publications coauthored by Mudassir Shabbir, 19 field landmarks and nine recent research additions. Seventeen readings were published in 2024–2026: eight in 2024, six in 2025 and three in 2026.",
+    "summary": "The 50-paper set includes 22 publications coauthored by Mudassir Shabbir, 19 field landmarks and nine recent research additions. Seventeen readings were published in 2024-2026: eight in 2024, six in 2025 and three in 2026.",
     "policy": [
       "Author coverage comes first: include the publicly verifiable graph-learning papers, graph descriptors, graph-learning applications, and directly relevant graph-distinguishability foundations coauthored by Mudassir Shabbir. Coverage was checked on 2 November 2026; this does not assert coverage of unpublished or unlisted manuscripts.",
       "The 28 wider-field readings balance 19 foundational methods and evaluation frameworks with nine recent papers: three additions each from 2024, 2025 and 2026. Selection prioritizes methodological significance, influence and course relevance. Recent work is labeled as such; especially for 2026, long-term impact is not yet established. PageRank, DeepWalk, node2vec, GCN, GAN, GAT and graph transformers remain covered.",
       "A preprint and its published version count as one reading. Distinct conference and extended journal papers are retained where they make separate contributions; their relationship is noted. Preprints and works in progress are labeled. General geometry and control papers without a direct graph-learning contribution are outside this reading set.",
       "All nine recent additions have verified official conference proceedings records. Years follow the published venue, not the first arXiv posting: for example, GraphAny is an ICLR 2025 paper. Combined with the instructor’s papers, the list contains eight publications from 2024, six from 2025 and three from 2026.",
-      "All 50 receive class coverage through lectures, concise paper spotlights and discussions. The assigned week identifies the main discussion; groups may choose papers across weeks for their five-paper portfolio."
+      "Each teaching week has a common anchor question. Quizzes and exams cover those questions and common class activities. Specialist readings support portfolio and project choices."
     ],
-    "scope_note": "The current primary reading set contains 50 papers, with more to be added later. The weekly schedule uses the stable paper identifiers below."
+    "scope_note": "Each teaching week has a common anchor question. Quizzes and exams cover those questions and common class activities. Specialist readings support portfolio and project choices."
   },
   "reading_categories": [
     "Foundations and representations",
@@ -364,7 +441,7 @@
         },
         {
           "label": "Coverage",
-          "value": "Weeks 1–7: graph reasoning, derivations, model comparisons and experiment interpretation"
+          "value": "Weeks 1-7: graph reasoning, derivations, model comparisons and experiment interpretation"
         }
       ]
     },

@@ -19,7 +19,7 @@ def el(x, **attrs):
     e = E.Element(tag(x))
     for k,v in attrs.items(): e.set(tag(k), str(v))
     return e
-def plain(s): return str(s).replace('–','-').replace('—','-').replace('’',"'").replace('“','"').replace('”','"')
+def plain(s): return str(s).translate({8211: '-', 8212: '-'}).replace('’',"'").replace('“','"').replace('”','"')
 def paragraph(text='', size=18, bold=False, keep=False):
     p=el('p'); pr=el('pPr'); pr.append(el('spacing',after=60,line=240,lineRule='auto'))
     if keep: pr.append(el('keepNext'))
@@ -73,7 +73,7 @@ def build_docx(template):
     for r in rows(ts[9])[2:]:ts[9].remove(r)
     for w in C['weeks']:
         nr=copy.deepcopy(row);ts[9].append(nr)
-        vals=[str(w['week']),w['topic']+'\n'+w['detail'],', '.join(w['papers']) or w['reading'],w['activity']]
+        vals=[str(w['week']),w['topic']+'\n'+w['detail']+('\n'+w['anchor'] if w.get('anchor') else ''),('Specialist: '+', '.join(w['papers'])) if w['papers'] else w['reading'],w['activity']]
         for cc,v in zip(nr.findall('w:tc',NS),vals):setcell(cc,v)
     for r in rows(ts[9])[:2]:
         trpr=r.find('w:trPr',NS)
@@ -159,17 +159,19 @@ def build_tex():
 {\Large\bfseries CS4308 Graph Machine Learning}\par
 {\huge\bfseries Fifty papers to read and build}\par
 \vspace{5pt}
-A curated path from graph structure and random walks to neural message passing, transformers, generation, and reliable evaluation. The selection combines the instructor's graph-learning research with foundational methods, evaluation frameworks, and selected 2024--2026 research from the wider field. Bibliographic sources were checked in November 2026. The year shown is the cited publication year; an arXiv preprint may be earlier. Workshop papers are identified explicitly.
+A curated path from graph structure and random walks to neural message passing, transformers, generation, and reliable evaluation. The selection combines the instructor's graph-learning research with foundational methods, evaluation frameworks, and selected 2024-2026 research from the wider field. Bibliographic sources were checked in November 2026. The year shown is the cited publication year; an arXiv preprint may be earlier. Workshop papers are identified explicitly.
 \section*{How to use this list}
-The class collectively discusses all 50 papers. Each group, normally a pair, must understand, implement, evaluate, and present at least five distinct papers. Register a balanced selection: one random-walk or spectral method, one message-passing or attention method, one advanced method, one evaluation or reliability paper, and one project-aligned paper. For theory and benchmark papers, implement a central diagnostic or evaluation protocol.
-
-Submit a critical brief, reproducible code, a central result, one ablation or stress test, and a presentation for each study. Small-scale reproductions are acceptable when explicitly scoped. Both partners must contribute and defend the work. Suggested checkpoints are weeks 4, 6, 9, 11, and 13. This reading companion uses the same P01--P50 identifiers as the course outline and website.
-
-GAN means generative adversarial network; GAT means graph attention network. The original GAN paper supplies the general prerequisite, followed by GraphGAN and MolGAN for graph-based adversarial learning.
-\section*{Weekly reading map}
 ''']
+    for rule in C['paper_protocol']:
+        out.append(tex(rule)+r'\par')
+    out.append(r'''GAN means generative adversarial network; GAT means graph attention network. The original GAN paper supplies the general prerequisite, followed by GraphGAN and MolGAN for graph-based adversarial learning.
+\section*{Weekly reading map}
+''')
     for w in C['weeks']:
-        if w['papers']:out.append(r'\textbf{Week '+str(w['week'])+r': '+tex(w['topic'])+r'.} '+', '.join(w['papers'])+r'\par')
+        if w.get('anchor'):
+            readings = ', '.join(w['papers'])
+            out.append(r'\textbf{Week '+str(w['week'])+r'.} '+tex(w['anchor'])+
+                       (' Specialist readings: '+readings+'.' if readings else '')+r'\par')
     out.append(r'\clearpage\section*{Selection and coverage}')
     out.append(tex(C['reading_selection']['summary'])+r'\par')
     for note in C['reading_selection']['policy']:out.append(tex(note)+r'\par')
@@ -190,6 +192,8 @@ GAN means generative adversarial network; GAT means graph attention network. The
             out.append(r'\end{minipage}\par\vspace{10pt}')
     out.append(r'\Needspace{20\baselineskip}\section*{Twenty illustrative research projects}')
     out.append(tex(C['research_standard'])+r'\par')
+    for ph in C['phases']:
+        out.append(tex(f"Week {ph['week']} - {ph['name']} ({ph['weight']}%). {ph['deliverable']}")+r'\par')
     out.append(r'These are scoped research suggestions. Agree on a dataset, question, and compute budget before beginning. Each project should report competitive and simple baselines, valid splits, ablations, error analysis, and reproducible artifacts.\par')
     for r in R:
         out.append(r'\begin{minipage}{\linewidth}\subsection*{'+r['id']+' '+tex(r['title'])+'}')
@@ -200,7 +204,54 @@ GAN means generative adversarial network; GAT means graph attention network. The
     (ROOT/'CS4308_Papers.tex').write_text('\n'.join(out))
     print('Created CS4308_Papers.tex')
 
+def update_outline():
+    """Refresh curriculum fields in the manually edited university form."""
+    path = ROOT / 'CS4308_Course_Outline.docx'
+    with ZipFile(path) as current:
+        parts = {name:current.read(name) for name in current.namelist()}
+    root = E.fromstring(parts['word/document.xml'])
+    body = root.find('w:body', NS)
+    tables = body.findall('w:tbl', NS)
+    setcell(cells(tables[6],1)[1], [f'{i}. {v}' for i,v in enumerate(C['outcomes'], 1)])
+    setcell(cells(tables[6],3)[0], [f"{v['name']} ({v['weight']}%). {v['detail']}" for v in C['assessment']] + [C['policies'][0], C['policies'][1]])
+    for week, row in zip(C['weeks'], rows(tables[9])[2:], strict=True):
+        values = [str(week['week']), [week['topic'], week['detail']],
+                  ', '.join(week['papers']) or week['reading'], week['activity']]
+        if week.get('anchor'):
+            values[1].append('Common question: '+week['anchor'])
+        for cell, value in zip(row.findall('w:tc', NS), values, strict=True):
+            setcell(cell, value)
+    setcell(cells(tables[9],1)[2], 'Specialist readings')
+    patchpara(cells(tables[10],1)[0].find('w:p', NS), C['reading_selection']['scope_note'])
+    # Replace only the generated appendix following the university form.
+    for item in list(body)[body.index(tables[10])+1:]:
+        if item.tag != tag('sectPr'):
+            body.remove(item)
+    heading(body, 'Paper portfolio', 28, page_break=True)
+    for rule in C['paper_protocol']:
+        addp(body, rule)
+    heading(body, 'Phased research project')
+    for ph in C['phases']:
+        addp(body, f"Week {ph['week']} - {ph['name']} ({ph['weight']}%). {ph['deliverable']}")
+    addp(body,C['research_standard'])
+    addp(body,C['project_rubric'])
+    addp(body,'Paper structure: '+C['paper_structure'])
+    addp(body,C['workload'])
+    for rule in C['policies'][2:5]:
+        addp(body,rule)
+    heading(body,'Illustrative research projects',28,page_break=True)
+    for project in R:
+        heading(body, project['id']+' '+project['title'])
+        addp(body, project['question'])
+        for key in ['data','baselines','evaluation','extension','compute','source']:
+            addp(body, key.capitalize()+': '+project[key])
+    parts['word/document.xml'] = E.tostring(root,xml_declaration=True,encoding='UTF-8',standalone=True)
+    with ZipFile(path,'w',ZIP_DEFLATED) as output:
+        for name, data in parts.items():
+            output.writestr(name,data)
+
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('--template',type=Path);args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('--template',type=Path);a.add_argument('--update-outline',action='store_true');args=a.parse_args()
     if args.template:build_docx(args.template)
+    if args.update_outline:update_outline()
     build_tex()

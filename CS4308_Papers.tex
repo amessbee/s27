@@ -12,34 +12,40 @@
 {\Large\bfseries CS4308 Graph Machine Learning}\par
 {\huge\bfseries Fifty papers to read and build}\par
 \vspace{5pt}
-A curated path from graph structure and random walks to neural message passing, transformers, generation, and reliable evaluation. The selection combines the instructor's graph-learning research with foundational methods, evaluation frameworks, and selected 2024--2026 research from the wider field. Bibliographic sources were checked in November 2026. The year shown is the cited publication year; an arXiv preprint may be earlier. Workshop papers are identified explicitly.
+A curated path from graph structure and random walks to neural message passing, transformers, generation, and reliable evaluation. The selection combines the instructor's graph-learning research with foundational methods, evaluation frameworks, and selected 2024-2026 research from the wider field. Bibliographic sources were checked in November 2026. The year shown is the cited publication year; an arXiv preprint may be earlier. Workshop papers are identified explicitly.
 \section*{How to use this list}
-The class collectively discusses all 50 papers. Each group, normally a pair, must understand, implement, evaluate, and present at least five distinct papers. Register a balanced selection: one random-walk or spectral method, one message-passing or attention method, one advanced method, one evaluation or reliability paper, and one project-aligned paper. For theory and benchmark papers, implement a central diagnostic or evaluation protocol.
 
-Submit a critical brief, reproducible code, a central result, one ablation or stress test, and a presentation for each study. Small-scale reproductions are acceptable when explicitly scoped. Both partners must contribute and defend the work. Suggested checkpoints are weeks 4, 6, 9, 11, and 13. This reading companion uses the same P01--P50 identifiers as the course outline and website.
-
+Pairs complete five engagements with five distinct focal papers. The comparison adds a new focal paper and reuses a method already studied. Choose feasible experiments and cite any upstream code.\par
+Week 4 • Reproduction 1. Reproduce one central result at a declared scale. Submit runnable code, the reference and observed results, and one controlled test of the authors' explanation. Defend the evidence together.\par
+Week 6 • Project-related paper. Implement the component needed for the project baseline. One submission serves both milestones. Identify the published claim for portfolio credit and document the project-specific split, comparator and metric for baseline credit.\par
+Week 9 • Reproduction 2. Apply the week 4 standard to a second claim. Document the environment, seeds and departures from the paper. At the second defense, each partner explains a result and its limitations.\par
+Week 11 • Matched comparison. Choose a new focal paper and use its method in the comparison. Compare it with a portfolio method under the same split, metric and tuning budget. Submit one results table and explain a case where the choice matters.\par
+Week 13 • Theory or evaluation study. For a distinct paper, submit a worked counterexample, proof argument or evaluation audit. State the claim, give the evidence and explain its limits. A small, complete example can earn full credit.\par
+Weeks 4 and 9 are the two assessed live portfolio defenses. Course staff question both partners in parallel stations as enrollment requires. The other three checkpoints receive written or poster feedback. Credit reflects the evidence appropriate to each task and each partner's documented contribution.\par
 GAN means generative adversarial network; GAT means graph attention network. The original GAN paper supplies the general prerequisite, followed by GraphGAN and MolGAN for graph-based adversarial learning.
 \section*{Weekly reading map}
 
-\textbf{Week 2: Spectral structure and graph descriptors.} P01, P06\par
-\textbf{Week 3: Walk embeddings and statistical representations.} P03, P04, P05, P07, P08\par
-\textbf{Week 4: From graph signals to GCNs.} P12, P13, P16\par
-\textbf{Week 5: Message passing and attention.} P14, P15, P17, P20\par
-\textbf{Week 6: Graph prediction and feature construction.} P10, P19, P21, P22\par
-\textbf{Week 7: Expressivity, failure modes and evaluation.} P25, P26, P48\par
-\textbf{Week 9: Scaling, self-supervision and transfer.} P09, P11, P18, P27, P28, P30, P31\par
-\textbf{Week 10: Graph learning in practice.} P02, P32, P33, P34, P35, P36, P37, P38\par
-\textbf{Week 11: Graph transformers and tokenization.} P23, P39, P40, P41, P44\par
-\textbf{Week 12: Adversarial and generative graph learning.} P29, P42, P43, P45\par
-\textbf{Week 13: Trustworthy graph research.} P46, P47, P49, P50\par
-\textbf{Week 14: Research symposium and foundation models.} P24\par
+\textbf{Week 1.} What is available when a paper's topic must be predicted?\par
+\textbf{Week 2.} When do citation links improve on abstract features alone? Specialist readings: P01, P06.\par
+\textbf{Week 3.} Which neighborhoods do DeepWalk and node2vec encode? Specialist readings: P03, P04, P05, P07, P08.\par
+\textbf{Week 4.} How does one graph convolution change a node representation? Specialist readings: P12, P13, P16.\par
+\textbf{Week 5.} Which neighborhood differences survive aggregation? Specialist readings: P14, P15, P19.\par
+\textbf{Week 6.} When do learned attention weights improve prediction? Specialist readings: P17, P20, P10, P21, P22.\par
+\textbf{Week 7.} Which graphs can a message-passing model distinguish? Specialist readings: P25, P26, P48.\par
+\textbf{Week 9.} What survives when a model moves to a new graph? Specialist readings: P09, P11, P18, P27, P28, P30, P31.\par
+\textbf{Week 10.} What structural information must a graph transformer encode? Specialist readings: P23, P39, P40, P41, P44.\par
+\textbf{Week 11.} How can a generator produce valid but repetitive graphs? Specialist readings: P29, P42, P43, P45.\par
+\textbf{Week 12.} What evidence supports a candidate answer in a knowledge graph? Specialist readings: P02, P38.\par
+\textbf{Week 13.} What is the prediction target and what is a fair baseline? Specialist readings: P32, P33, P34, P35, P36, P37, P46, P47, P49, P50.\par
+\textbf{Week 14.} Which project conclusions might transfer to another graph? Specialist readings: P24.\par
+\textbf{Week 15.} Which conclusion does your own analysis justify?\par
 \clearpage\section*{Selection and coverage}
 The 50-paper set includes 22 publications coauthored by Mudassir Shabbir, 19 field landmarks and nine recent research additions. Seventeen readings were published in 2024-2026: eight in 2024, six in 2025 and three in 2026.\par
 Author coverage comes first: include the publicly verifiable graph-learning papers, graph descriptors, graph-learning applications, and directly relevant graph-distinguishability foundations coauthored by Mudassir Shabbir. Coverage was checked on 2 November 2026; this does not assert coverage of unpublished or unlisted manuscripts.\par
 The 28 wider-field readings balance 19 foundational methods and evaluation frameworks with nine recent papers: three additions each from 2024, 2025 and 2026. Selection prioritizes methodological significance, influence and course relevance. Recent work is labeled as such; especially for 2026, long-term impact is not yet established. PageRank, DeepWalk, node2vec, GCN, GAN, GAT and graph transformers remain covered.\par
 A preprint and its published version count as one reading. Distinct conference and extended journal papers are retained where they make separate contributions; their relationship is noted. Preprints and works in progress are labeled. General geometry and control papers without a direct graph-learning contribution are outside this reading set.\par
 All nine recent additions have verified official conference proceedings records. Years follow the published venue, not the first arXiv posting: for example, GraphAny is an ICLR 2025 paper. Combined with the instructor's papers, the list contains eight publications from 2024, six from 2025 and three from 2026.\par
-All 50 receive class coverage through lectures, concise paper spotlights and discussions. The assigned week identifies the main discussion; groups may choose papers across weeks for their five-paper portfolio.\par
+Each teaching week has a common anchor question. Quizzes and exams cover those questions and common class activities. Specialist readings support portfolio and project choices.\par
 Coverage sources: \href{https://orcid.org/0000-0002-6961-0961}{author ORCID}; \href{https://anwar-said.github.io/anwarsaid/CV.pdf}{coauthor publication list}; \href{https://amessbee.github.io/s27/reading_selection.json}{coverage and version audit}. Each entry links its primary publication or manuscript.\par
 \clearpage
 \Needspace{16\baselineskip}\section*{Foundations and representations}
@@ -462,12 +468,17 @@ Runlin Lei, Lu Yi, Mingguo He, Pengyu Qiu, Zhewei Wei, Yongchao Liu, Chuntao Hon
 \end{minipage}\par\vspace{10pt}
 \Needspace{20\baselineskip}\section*{Twenty illustrative research projects}
 A rigorous replication with a meaningful extension, a careful negative result, or a focused new method can all make a strong project. Publication acceptance is not a grading criterion. The required paper is submitted to the course; external conference or journal submission is optional and requires agreement among the authors.\par
+Week 3 - Provisional question and feasibility check (3\%). Outline the claim, candidate data and split, baseline, metric, available compute and one feasibility risk in up to two pages.\par
+Week 6 - Reproducible baseline (5\%). Audit the data, freeze the splits and run simple and competitive baselines. Explain any revision to the hypothesis, split or metric for credit. Submit with the project-related portfolio paper and identify the evidence for each mark.\par
+Week 10 - Method and pilot (5\%). Run a pilot and revise the experiment plan. Each partner registers a distinct analysis question and identifies a figure or table they will own.\par
+Week 13-14 - Evaluation and symposium demo (5\%). Week 13: submit the runnable artifact, evaluation and draft for peer review. Include ablations, uncertainty and error analysis. Week 14: demonstrate the result once at the symposium and respond to feedback. These form one milestone.\par
+Week 15 - Individual research paper (7\%). Submit an individually authored 6-8 page paper, excluding references and appendices. Attribute shared data and code. Present your own figure or table, defend your interpretation, explain one limitation and document your contribution.\par
 These are scoped research suggestions. Agree on a dataset, question, and compute budget before beginning. Each project should report competitive and simple baselines, valid splits, ablations, error analysis, and reproducible artifacts.\par
 \begin{minipage}{\linewidth}\subsection*{R01 When do biased walks help?}
 Which graph structures make node2vec's walk bias useful?\par\textbf{Data.} Synthetic stochastic block models and Cora. \href{https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.Planetoid.html}{Dataset documentation}\par
 \textbf{Baselines.} DeepWalk, node2vec, degree features plus logistic regression\par
 \textbf{Evaluation.} Node macro-F1 and accuracy; sweep homophily, walk length, p and q under fixed embedding budgets.\par
-\textbf{Extension.} Relate performance to mixing time and community strength.\par
+\textbf{Extension.} One partner tests sensitivity to community strength. The other tests whether the gain survives equal tuning budgets. Each reports a separate figure or table.\par
 \textbf{Compute.} CPU-friendly\par
 \end{minipage}\par\vspace{8pt}
 \begin{minipage}{\linewidth}\subsection*{R02 PageRank as a learning prior}

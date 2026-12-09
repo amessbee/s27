@@ -6,14 +6,14 @@ A research and practice course moving from graph theory and PageRank through gra
 
 ## Course materials
 
-- [Completed course outline — PDF](CS4308_Course_Outline.pdf)
-- [50-paper reading companion and 20 project briefs — PDF](CS4308_Papers.pdf)
+- [Completed course outline - PDF](CS4308_Course_Outline.pdf)
+- [50-paper reading companion and 20 project briefs - PDF](CS4308_Papers.pdf)
 - [PyG introduction by example](https://pytorch-geometric.readthedocs.io/en/latest/get_started/introduction.html)
 - [Open Graph Benchmark getting started](https://ogb.stanford.edu/docs/home/)
 
-Offered in **Spring 2027**, the course follows a 16-week schedule. Groups, normally pairs, understand, implement, evaluate, and present at least five papers. Assessment includes surprise quizzes, a midterm, a final examination, and a phased research project. Every student individually writes and submits a research paper on the project. Publication acceptance is not required.
+Offered in **Spring 2027**, the course follows a 16-week schedule. Pairs engage with five distinct focal papers through two live reproduction defenses (weeks 4 and 9), a project-related baseline (week 6), a matched comparison (week 11), and a theory or evaluation study (week 13). The week 2 citation studio introduces evaluation before the provisional project proposal. Each partner registers a distinct analysis question in week 10. Groups submit drafts and artifacts in week 13 and give one symposium demo in week 14. Assessment includes surprise quizzes, a midterm, a final examination, and a phased research project. Each student submits an individual paper with their own figure or table in week 15. Publication acceptance is not required.
 
-The instructor is Dr. Mudassir Shabbir, office 47A-9G; email Mudassir.shabbir@lums.edu.pk. The course meets Monday and Wednesday, 2:00–3:15 pm (two 75-minute lectures per week), and is open to junior/senior undergraduates and graduate students. Students without prerequisite preparation require instructor permission. Office hours and assessment weights will be confirmed. The outline and website preserve the supplied university support and policy text; current official university guidance remains authoritative.
+The instructor is Dr. Mudassir Shabbir, office 47A-9G; email Mudassir.shabbir@lums.edu.pk. The course meets Monday and Wednesday, 2:00-3:15 pm (two 75-minute lectures per week), and is open to junior/senior undergraduates and graduate students. Students without prerequisite preparation require instructor permission. Office hours and assessment weights will be confirmed. The outline and website preserve the supplied university support and policy text; current official university guidance remains authoritative.
 
 ## Source files
 
@@ -36,7 +36,7 @@ Open `http://127.0.0.1:8430`. Edit the JSON files and rebuild to update content.
 
 ## Rebuild the documents
 
-The current outline DOCX and PDF contain the instructor’s manual revisions. The website data reflects those revisions; preserve the supplied outline files when rebuilding the site. The document builder below is a template-filling utility and must be reconciled with manual edits before regenerating the outline.
+The editable Word outline retains the instructor’s university form. Run `python3 scripts/build_documents.py --update-outline` to refresh the curriculum tables, generated research appendix, and reading companion source from the JSON. Export the updated DOCX to PDF, then rebuild the site so its download links reference the current files.
 
 The LaTeX companion is generated from the same JSON data:
 
@@ -64,4 +64,4 @@ Paper and dataset links point to their original providers; no third-party paper 
 
 The header and document panel use unmodified logo artwork from the [official LUMS website](https://lums.edu.pk/): [blue logo](https://lums.edu.pk/sites/default/files/inline-images/LUMS%20Logo.png) and [white logo](https://lums.edu.pk/sites/default/files/inline-images/LUMS%20Logo-white.png). Local copies retain their original proportions and colors. The palette uses the university website’s blue `#002581` and cyan `#00CEFF`, as observed in its [official stylesheet](https://lums.edu.pk/themes/contrib/lums/css/style.css) on 2 November 2026, alongside neutral backgrounds and text colors. These are website palette values, not a claim of a complete institutional brand standard. Logo rights remain with LUMS.
 
-Main body text and controls use 16–17 px type; supporting text generally uses 14 px. Small decorative labels use 12–13 px. Narrow layouts reflow navigation and content rather than reducing text size.
+Main body text and controls use 16-17 px type; supporting text generally uses 14 px. Small decorative labels use 12-13 px. Narrow layouts reflow navigation and content rather than reducing text size.

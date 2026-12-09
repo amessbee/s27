@@ -7,7 +7,7 @@
     "source": "https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.Planetoid.html",
     "baselines": "DeepWalk, node2vec, degree features plus logistic regression",
     "evaluation": "Node macro-F1 and accuracy; sweep homophily, walk length, p and q under fixed embedding budgets.",
-    "extension": "Relate performance to mixing time and community strength.",
+    "extension": "One partner tests sensitivity to community strength. The other tests whether the gain survives equal tuning budgets. Each reports a separate figure or table.",
     "compute": "CPU-friendly"
   },
   {
@@ -115,7 +115,7 @@
     "question": "How much do graph embeddings improve over simple link heuristics?",
     "data": "ogbl-collab",
     "source": "https://ogb.stanford.edu/docs/linkprop/#ogbl-collab",
-    "baselines": "Common neighbors, Adamic–Adar, node2vec and GraphSAGE",
+    "baselines": "Common neighbors, Adamic-Adar, node2vec and GraphSAGE",
     "evaluation": "Official Hits@50 with official temporal splits and negative candidates; document allowed edges.",
     "extension": "Add recency-aware edge weights and audit temporal leakage.",
     "compute": "Moderate GPU; prototype on a declared subset"
@@ -170,7 +170,7 @@
     "question": "Which generative model best preserves structure without memorization?",
     "data": "Synthetic community and grid graphs",
     "source": "https://networkx.org/documentation/stable/reference/generators.html",
-    "baselines": "Erdos–Renyi or block-model generator, GraphRNN and a small graph GAN",
+    "baselines": "Erdos-Renyi or block-model generator, GraphRNN and a small graph GAN",
     "evaluation": "Validity, uniqueness, novelty, and degree/clustering distribution distances on held-out graphs.",
     "extension": "Diagnose mode collapse as graph size and training diversity change.",
     "compute": "Small GPU"

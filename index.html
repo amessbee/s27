@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#002581" />
     <meta
       name="description"
-      content="CS4308 Graph Machine Learning: a research and practice course with 50 curated papers, five-paper reproductions, and a phased research project."
+      content="CS4308 Graph Machine Learning: a research and practice course with 50 curated papers, two reproductions and three shorter paper studies, and a phased research project."
     />
     <title>CS4308 · Graph Machine Learning · Spring 2027</title>
     <link
@@ -23,19 +23,19 @@
       <a
         class="wordmark"
         href="https://lums.edu.pk/"
-        aria-label="LUMS – Lahore University of Management Sciences"
+        aria-label="LUMS - Lahore University of Management Sciences"
         ><img
           class="lums-logo"
           src="assets/lums-logo.png?v=6370efea52a0"
           width="223"
           height="83"
-          alt="LUMS — A Not-for-Profit University"
+          alt="LUMS - A Not-for-Profit University"
       /></a>
       <p class="header-caption">
         <strong>CS4308</strong>Graph Machine Learning
         <span>Research & practice</span>
       </p>
-      <a class="header-download" href="CS4308_Course_Outline.pdf?v=bbe94b846a4c"
+      <a class="header-download" href="CS4308_Course_Outline.pdf?v=cb5a51e4c8b4"
         >Course outline <span aria-hidden="true">↗</span></a
       >
     </header>
@@ -211,7 +211,7 @@
                 <p>
                   You will move between mathematical ideas, working code, and
                   research discussions. Follow a method from its assumptions to
-                  its results—and test the claims yourself.
+                  its results-and test the claims yourself.
                 </p>
               </div>
               <dl class="course-facts">
@@ -241,7 +241,7 @@
                 </div>
                 <div>
                   <dt>Class time</dt>
-                  <dd>Monday and Wednesday, 2:00–3:15 pm</dd>
+                  <dd>Monday and Wednesday, 2:00-3:15 pm</dd>
                 </div>
                 <div>
                   <dt>Classroom</dt>
@@ -332,7 +332,7 @@
               </div>
             </div>
             <p class="fine-print">
-              Plan for approximately 8–10 hours outside class each week;
+              Plan for approximately 8-10 hours outside class each week;
               implementation and project deadlines may require more. The
               instructor will calibrate scope to available compute.
             </p>
@@ -392,8 +392,8 @@
                   <li>
                     <span class="mono">03</span>
                     <p>
-                      Communicate research paper reproductions in a group
-                      portfolio and defend individual contributions.
+                      Reproduce a published claim, explain discrepancies, and
+                      defend the conclusions supported by the evidence.
                     </p>
                   </li>
                   <li>
@@ -496,18 +496,23 @@
               <details class="week">
                 <summary>
                   <span class="mono week-number">01</span
-                  ><span>Graphs as data</span><span class="week-papers">—</span
+                  ><span>Graphs as data</span><span class="week-papers">-</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
+                  <p>
+                    <strong>Common question.</strong> What is available when a
+                    paper’s topic must be predicted?
+                  </p>
                   <p>
                     Graph types, adjacency and incidence matrices, degree,
                     paths, connectivity, graph tasks; Python and sparse graph
                     tools.
                   </p>
                   <p class="activity">
-                    Build and inspect a small graph; establish the reproduction
-                    workflow.
+                    Inspect a small citation graph. For an existing collection
+                    and a newly published paper, list the abstracts, dates,
+                    edges and labels available at prediction time.
                   </p>
                   <p class="paper-refs">
                     Graph theory primer; no paper prerequisite
@@ -523,13 +528,22 @@
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> When do citation links
+                    improve on abstract features alone?
+                  </p>
+                  <p>
                     Laplacians, centrality, random walks and PageRank; spectral
                     embeddings and multiscale structural summaries.
                   </p>
                   <p class="activity">
-                    Implement PageRank; test damping and disconnected graphs.
+                    Compare text-only and graph-aware classifiers on identical
+                    held-out papers within each setting. Use masked labels for
+                    the existing collection and a publication-time cutoff for
+                    new papers. Audit future edges. Implement PageRank on the
+                    earlier graph.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P01" class="paper-ref">P01 ↗</a
                     ><a href="#P06" class="paper-ref">P06 ↗</a>
                   </p>
@@ -544,13 +558,19 @@
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> Which neighborhoods do
+                    DeepWalk and node2vec encode?
+                  </p>
+                  <p>
                     DeepWalk, node2vec, effective resistance, distributed and
                     streaming descriptors; learned versus engineered features.
                   </p>
                   <p class="activity">
-                    Proposal due; choose and register the five-paper portfolio.
+                    Submit a provisional question and feasibility check. Choose
+                    the five focal papers.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P03" class="paper-ref">P03 ↗</a
                     ><a href="#P04" class="paper-ref">P04 ↗</a
                     ><a href="#P05" class="paper-ref">P05 ↗</a
@@ -568,13 +588,18 @@
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> How does one graph
+                    convolution change a node representation?
+                  </p>
+                  <p>
                     The original graph neural network model, spectral filters,
                     Chebyshev approximations and graph convolution.
                   </p>
                   <p class="activity">
-                    Portfolio 1; implement a GCN and audit data leakage.
+                    Defend reproduction 1. Implement a GCN and revisit leakage.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P12" class="paper-ref">P12 ↗</a
                     ><a href="#P13" class="paper-ref">P13 ↗</a
                     ><a href="#P16" class="paper-ref">P16 ↗</a>
@@ -584,42 +609,53 @@
               <details class="week">
                 <summary>
                   <span class="mono week-number">05</span
-                  ><span>Message passing and attention</span
-                  ><span class="week-papers">4</span
+                  ><span>Message passing</span><span class="week-papers">3</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
                   <p>
-                    GraphSAGE, MPNNs and GAT; local spectral augmentation,
-                    inductive learning and neighborhood aggregation.
+                    <strong>Common question.</strong> Which neighborhood
+                    differences survive aggregation?
+                  </p>
+                  <p>
+                    Neighborhood aggregation, inductive learning, graph-level
+                    readouts and GIN.
                   </p>
                   <p class="activity">
-                    Compare aggregation and attention under matched budgets.
+                    Trace two aggregators on the same small graph.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P14" class="paper-ref">P14 ↗</a
                     ><a href="#P15" class="paper-ref">P15 ↗</a
-                    ><a href="#P17" class="paper-ref">P17 ↗</a
-                    ><a href="#P20" class="paper-ref">P20 ↗</a>
+                    ><a href="#P19" class="paper-ref">P19 ↗</a>
                   </p>
                 </div>
               </details>
               <details class="week">
                 <summary>
-                  <span class="mono week-number">06</span
-                  ><span>Graph prediction and feature construction</span
-                  ><span class="week-papers">4</span
+                  <span class="mono week-number">06</span><span>Attention</span
+                  ><span class="week-papers">5</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
                   <p>
-                    GIN, graph-level readouts, attributed-graph representations
-                    and control-informed features; fair feature comparisons.
+                    <strong>Common question.</strong> When do learned attention
+                    weights improve prediction?
                   </p>
-                  <p class="activity">Portfolio 2 and project baseline due.</p>
+                  <p>
+                    Attention weights and local structural features. Compare
+                    aggregation rules under a common budget.
+                  </p>
+                  <p class="activity">
+                    Submit the project-related paper and reproducible baseline
+                    together. Justify any revisions before freezing the split.
+                  </p>
                   <p class="paper-refs">
-                    <a href="#P10" class="paper-ref">P10 ↗</a
-                    ><a href="#P19" class="paper-ref">P19 ↗</a
+                    Specialist readings for portfolio and project work ·
+                    <a href="#P17" class="paper-ref">P17 ↗</a
+                    ><a href="#P20" class="paper-ref">P20 ↗</a
+                    ><a href="#P10" class="paper-ref">P10 ↗</a
                     ><a href="#P21" class="paper-ref">P21 ↗</a
                     ><a href="#P22" class="paper-ref">P22 ↗</a>
                   </p>
@@ -634,13 +670,21 @@
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> Which graphs can a
+                    message-passing model distinguish?
+                  </p>
+                  <p>
                     Graph distinguishability, oversquashing, benchmark splits
                     and experimental controls; discuss homophily assumptions.
                   </p>
                   <p class="activity">
-                    Design a failure-case experiment; midterm review.
+                    Give every vertex the same feature on a six-cycle and two
+                    disjoint triangles. Trace message passing with sum readout,
+                    then test whether a triangle-count feature separates them.
+                    Review for the midterm.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P25" class="paper-ref">P25 ↗</a
                     ><a href="#P26" class="paper-ref">P26 ↗</a
                     ><a href="#P48" class="paper-ref">P48 ↗</a>
@@ -651,12 +695,12 @@
                 <summary>
                   <span class="mono week-number">08</span
                   ><span>Midterm and research clinic</span
-                  ><span class="week-papers">—</span
+                  ><span class="week-papers">-</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
                   <p>
-                    Midterm on weeks 1–7; review baselines and experimental
+                    Midterm on weeks 1-7; review baselines and experimental
                     plans.
                   </p>
                   <p class="activity">
@@ -674,14 +718,18 @@
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> What survives when a model
+                    moves to a new graph?
+                  </p>
+                  <p>
                     Streaming descriptors, contrastive learning and learning
                     backbones; OFA and GraphAny for cross-domain graph learning.
                   </p>
                   <p class="activity">
-                    Portfolio 3; descriptor and augmentation spotlights; profile
-                    compute and sparsity.
+                    Defend reproduction 2. Profile compute and sparsity.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P09" class="paper-ref">P09 ↗</a
                     ><a href="#P11" class="paper-ref">P11 ↗</a
                     ><a href="#P18" class="paper-ref">P18 ↗</a
@@ -695,50 +743,26 @@
               <details class="week">
                 <summary>
                   <span class="mono week-number">10</span
-                  ><span>Graph learning in practice</span
-                  ><span class="week-papers">8</span
-                  ><span class="toggle" aria-hidden="true">+</span>
-                </summary>
-                <div class="week-content">
-                  <p>
-                    GNNs for optimization, circuits, code and resilient control;
-                    knowledge-graph transfer with ULTRA and relational
-                    evaluation with RelBench.
-                  </p>
-                  <p class="activity">
-                    Method and pilot due; application spotlights and feasibility
-                    or leakage checks.
-                  </p>
-                  <p class="paper-refs">
-                    <a href="#P02" class="paper-ref">P02 ↗</a
-                    ><a href="#P32" class="paper-ref">P32 ↗</a
-                    ><a href="#P33" class="paper-ref">P33 ↗</a
-                    ><a href="#P34" class="paper-ref">P34 ↗</a
-                    ><a href="#P35" class="paper-ref">P35 ↗</a
-                    ><a href="#P36" class="paper-ref">P36 ↗</a
-                    ><a href="#P37" class="paper-ref">P37 ↗</a
-                    ><a href="#P38" class="paper-ref">P38 ↗</a>
-                  </p>
-                </div>
-              </details>
-              <details class="week">
-                <summary>
-                  <span class="mono week-number">11</span
                   ><span>Graph transformers and tokenization</span
                   ><span class="week-papers">5</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> What structural
+                    information must a graph transformer encode?
+                  </p>
+                  <p>
                     Graphormer, local/global architectures and control-based
                     rank encoding; 2026 relational transformers and graph
                     tokenization.
                   </p>
                   <p class="activity">
-                    Portfolio 4; compare transformer, tokenization and GNN
-                    approaches at matched compute.
+                    Submit the pilot. Each partner registers a distinct analysis
+                    question and plans a figure or table.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P23" class="paper-ref">P23 ↗</a
                     ><a href="#P39" class="paper-ref">P39 ↗</a
                     ><a href="#P40" class="paper-ref">P40 ↗</a
@@ -749,21 +773,26 @@
               </details>
               <details class="week">
                 <summary>
-                  <span class="mono week-number">12</span
+                  <span class="mono week-number">11</span
                   ><span>Adversarial and generative graph learning</span
                   ><span class="week-papers">4</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> How can a generator
+                    produce valid but repetitive graphs?
+                  </p>
+                  <p>
                     GAN, GraphGAN and MolGAN; multi-domain generative
                     pretraining, text conditioning, validity and diversity.
                   </p>
                   <p class="activity">
-                    Measure validity, diversity, and mode collapse; distinguish
-                    GAN from GAT.
+                    Submit the matched comparison. Compare validity and
+                    diversity in class.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P29" class="paper-ref">P29 ↗</a
                     ><a href="#P42" class="paper-ref">P42 ↗</a
                     ><a href="#P43" class="paper-ref">P43 ↗</a
@@ -773,22 +802,62 @@
               </details>
               <details class="week">
                 <summary>
-                  <span class="mono week-number">13</span
-                  ><span>Trustworthy graph research</span
-                  ><span class="week-papers">4</span
+                  <span class="mono week-number">12</span
+                  ><span>Knowledge graph question answering (KGQA)</span
+                  ><span class="week-papers">2</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
                   <p>
-                    Explanations, graph unlearning, brain-connectomics
-                    evaluation and 2026 robustness research on text-attributed
-                    graphs.
+                    <strong>Common question.</strong> What evidence supports a
+                    candidate answer in a knowledge graph?
+                  </p>
+                  <p>
+                    Map a question to entities, relations and candidate answers.
+                    Examine the effect of missing links and held-out entities on
+                    evaluation.
                   </p>
                   <p class="activity">
-                    Portfolio 5; project evaluation and demo due.
+                    Trace a two-relation question to candidate answers. Explain
+                    how the split affects the baseline.
                   </p>
                   <p class="paper-refs">
-                    <a href="#P46" class="paper-ref">P46 ↗</a
+                    Specialist readings for portfolio and project work ·
+                    <a href="#P02" class="paper-ref">P02 ↗</a
+                    ><a href="#P38" class="paper-ref">P38 ↗</a>
+                  </p>
+                </div>
+              </details>
+              <details class="week">
+                <summary>
+                  <span class="mono week-number">13</span
+                  ><span>Graph learning in practice</span
+                  ><span class="week-papers">10</span
+                  ><span class="toggle" aria-hidden="true">+</span>
+                </summary>
+                <div class="week-content">
+                  <p>
+                    <strong>Common question.</strong> What is the prediction
+                    target and what is a fair baseline?
+                  </p>
+                  <p>
+                    Application spotlights on circuits, optimization, control,
+                    explanation and robustness. Compare the prediction target,
+                    split and simplest credible baseline.
+                  </p>
+                  <p class="activity">
+                    Submit the theory or evaluation study, project artifact and
+                    draft. Exchange drafts for peer review.
+                  </p>
+                  <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
+                    <a href="#P32" class="paper-ref">P32 ↗</a
+                    ><a href="#P33" class="paper-ref">P33 ↗</a
+                    ><a href="#P34" class="paper-ref">P34 ↗</a
+                    ><a href="#P35" class="paper-ref">P35 ↗</a
+                    ><a href="#P36" class="paper-ref">P36 ↗</a
+                    ><a href="#P37" class="paper-ref">P37 ↗</a
+                    ><a href="#P46" class="paper-ref">P46 ↗</a
                     ><a href="#P47" class="paper-ref">P47 ↗</a
                     ><a href="#P49" class="paper-ref">P49 ↗</a
                     ><a href="#P50" class="paper-ref">P50 ↗</a>
@@ -804,15 +873,20 @@
                 </summary>
                 <div class="week-content">
                   <p>
+                    <strong>Common question.</strong> Which project conclusions
+                    might transfer to another graph?
+                  </p>
+                  <p>
                     Group project presentations and cross-paper synthesis;
                     task-tree foundation models as a capstone on transfer and
                     generalization.
                   </p>
                   <p class="activity">
-                    Peer review drafts and artifacts; address remaining paper
-                    coverage.
+                    Give the single project demo. Discuss whether a result
+                    transfers to a new setting.
                   </p>
                   <p class="paper-refs">
+                    Specialist readings for portfolio and project work ·
                     <a href="#P24" class="paper-ref">P24 ↗</a>
                   </p>
                 </div>
@@ -820,17 +894,22 @@
               <details class="week">
                 <summary>
                   <span class="mono week-number">15</span
-                  ><span>Writing and defense</span
-                  ><span class="week-papers">—</span
+                  ><span>Research symposium, writing and defense</span
+                  ><span class="week-papers">-</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
+                  <p>
+                    <strong>Common question.</strong> Which conclusion does your
+                    own analysis justify?
+                  </p>
                   <p>
                     Research argument, limitations, error analysis, individual
                     contribution defense.
                   </p>
                   <p class="activity">
-                    Individual research paper due; final review.
+                    Discuss interpretations and limitations in the symposium.
+                    Submit the individual paper and review for the final.
                   </p>
                   <p class="paper-refs">All-course synthesis</p>
                 </div>
@@ -839,7 +918,7 @@
                 <summary>
                   <span class="mono week-number">16</span
                   ><span>Final examination</span
-                  ><span class="week-papers">—</span
+                  ><span class="week-papers">-</span
                   ><span class="toggle" aria-hidden="true">+</span>
                 </summary>
                 <div class="week-content">
@@ -856,8 +935,9 @@
             </div>
             <p class="fine-print">
               Checkpoints and exam weeks may move to match the official academic
-              calendar. All 50 papers receive class coverage through lectures,
-              spotlights, and group discussions.
+              calendar. Each teaching week has a common anchor question. Quizzes
+              and exams cover those questions and common class activities.
+              Specialist readings support portfolio and project choices.
             </p>
           </section>
         </div>
@@ -884,9 +964,9 @@
                 <div>
                   <h3>Paper portfolio &amp; presentations</h3>
                   <p>
-                    Paper studies per group. Graded on: understanding and
-                    critique, implementation and reproducibility, evaluation,
-                    presentation and individual defense.
+                    Five engagements per pair, including two reproductions with
+                    live defenses, one project-related paper, a matched
+                    comparison and a theory or evaluation study.
                   </p>
                   <a class="text-link" href="#practice"
                     >Portfolio requirements <span aria-hidden="true">→</span></a
@@ -898,9 +978,10 @@
                 <div>
                   <h3>Surprise quizzes</h3>
                   <p>
-                    Short individual quizzes on foundations, assigned readings,
-                    and implementation reasoning. Timing is unannounced; scope
-                    follows material already assigned.
+                    Short individual quizzes on weekly anchor questions, common
+                    class activities and implementation reasoning. Dates are
+                    unannounced. Specialist paper details are optional for the
+                    common assessments.
                   </p>
                 </div>
               </li>
@@ -909,7 +990,7 @@
                 <div>
                   <h3>Midterm examination</h3>
                   <p>
-                    Individual examination on weeks 1–7: concepts, derivations,
+                    Individual examination on weeks 1-7: concepts, derivations,
                     graph problems, and interpretation of experiments.
                   </p>
                   <a class="text-link" href="#exams"
@@ -922,8 +1003,9 @@
                 <div>
                   <h3>Research project</h3>
                   <p>
-                    Proposal 3%, reproducible baseline 5%, method and pilot 5%,
-                    full evaluation and demo 5%, individual research paper 7%.
+                    Provisional proposal 3%, reproducible baseline 5%, pilot and
+                    individual questions 5%, evaluation and symposium demo 5%,
+                    individual research paper 7%.
                   </p>
                   <a class="text-link" href="#projects"
                     >Project milestones <span aria-hidden="true">→</span></a
@@ -956,11 +1038,11 @@
               </li>
             </ul>
             <p class="fine-print">
-              No separate graded homework or attendance component. Practical
-              exercises support the paper portfolio and project. Any reuse
-              between the two must be declared and must add a distinct
-              contribution to receive credit. Shared work is accompanied by
-              individual contribution statements and oral checks.
+              The week 6 portfolio and project baseline may share one
+              submission. Identify the published component and the
+              project-specific evaluation separately. Disclose all reuse.
+              Practical exercises support these assessments. Shared work is
+              accompanied by individual contribution statements and oral checks.
             </p>
           </section>
           <section id="exams" class="section">
@@ -992,7 +1074,7 @@
                   <div>
                     <dt>Coverage</dt>
                     <dd>
-                      Weeks 1–7: graph reasoning, derivations, model comparisons
+                      Weeks 1-7: graph reasoning, derivations, model comparisons
                       and experiment interpretation
                     </dd>
                   </div>
@@ -1037,59 +1119,75 @@
                 </h2>
               </div>
               <p>
-                Normally in pairs, each group studies at least five distinct
-                papers. Both partners must be able to explain and defend the
-                work.
+                Normally in pairs, each group studies five distinct papers. Both
+                partners must be able to explain and defend the work.
               </p>
             </div>
             <ol class="protocol-list">
               <li>
                 <span class="mono">01</span>
                 <p>
-                  Groups will normally have two students. Each group must
-                  understand, implement, evaluate, and present at least five
-                  distinct papers from the list. Register choices early so the
-                  class covers the full list; the instructor fills coverage gaps
-                  and approves overlap.
+                  Pairs complete five engagements with five distinct focal
+                  papers. The comparison adds a new focal paper and reuses a
+                  method already studied. Choose feasible experiments and cite
+                  any upstream code.
                 </p>
               </li>
               <li>
                 <span class="mono">02</span>
                 <p>
-                  Suggestive Instructions: Choose at least one random-walk or
-                  spectral paper, one message-passing or attention paper, one
-                  advanced paper, one evaluation or reliability paper, and one
-                  paper aligned with the project. For a theoretical or benchmark
-                  paper, implement its central diagnostic, counterexample, or
-                  evaluation protocol.
+                  Week 4 • Reproduction 1. Reproduce one central result at a
+                  declared scale. Submit runnable code, the reference and
+                  observed results, and one controlled test of the authors’
+                  explanation. Defend the evidence together.
                 </p>
               </li>
               <li>
                 <span class="mono">03</span>
                 <p>
-                  Each study includes a concise critical brief, runnable code
-                  with a documented environment, a reproduced central result,
-                  one controlled ablation or stress test, an experiment log, and
-                  a presentation with questions. Small-scale reproductions are
-                  acceptable when the scope and departures are declared.
+                  Week 6 • Project-related paper. Implement the component needed
+                  for the project baseline. One submission serves both
+                  milestones. Identify the published claim for portfolio credit
+                  and document the project-specific split, comparator and metric
+                  for baseline credit.
                 </p>
               </li>
               <li>
                 <span class="mono">04</span>
                 <p>
-                  Both partners must understand every selected paper and
-                  contribute to implementation and presentation. Use
-                  contribution statements and brief individual oral checks. Cite
-                  reused code and distinguish the group&#x27;s implementation
-                  from upstream code.
+                  Week 9 • Reproduction 2. Apply the week 4 standard to a second
+                  claim. Document the environment, seeds and departures from the
+                  paper. At the second defense, each partner explains a result
+                  and its limitations.
                 </p>
               </li>
               <li>
                 <span class="mono">05</span>
                 <p>
-                  Portfolio checkpoints are weeks 4, 6, 9, 11, and 13. Each
-                  checkpoint includes a short live presentation in class or a
-                  parallel working session.
+                  Week 11 • Matched comparison. Choose a new focal paper and use
+                  its method in the comparison. Compare it with a portfolio
+                  method under the same split, metric and tuning budget. Submit
+                  one results table and explain a case where the choice matters.
+                </p>
+              </li>
+              <li>
+                <span class="mono">06</span>
+                <p>
+                  Week 13 • Theory or evaluation study. For a distinct paper,
+                  submit a worked counterexample, proof argument or evaluation
+                  audit. State the claim, give the evidence and explain its
+                  limits. A small, complete example can earn full credit.
+                </p>
+              </li>
+              <li>
+                <span class="mono">07</span>
+                <p>
+                  Weeks 4 and 9 are the two assessed live portfolio defenses.
+                  Course staff question both partners in parallel stations as
+                  enrollment requires. The other three checkpoints receive
+                  written or poster feedback. Credit reflects the evidence
+                  appropriate to each task and each partner’s documented
+                  contribution.
                 </p>
               </li>
             </ol>
@@ -1327,14 +1425,14 @@
             <div class="library-note">
               <div>
                 <p>
-                  The current primary reading set contains 50 papers, with more
-                  to be added later. The weekly schedule uses the stable paper
-                  identifiers below.
+                  Each teaching week has a common anchor question. Quizzes and
+                  exams cover those questions and common class activities.
+                  Specialist readings support portfolio and project choices.
                 </p>
                 <p>
                   The 50-paper set includes 22 publications coauthored by
                   Mudassir Shabbir, 19 field landmarks and nine recent research
-                  additions. Seventeen readings were published in 2024–2026:
+                  additions. Seventeen readings were published in 2024-2026:
                   eight in 2024, six in 2025 and three in 2026.
                 </p>
               </div>
@@ -1580,7 +1678,7 @@
                   <div class="paper-description">
                     <p class="byline">
                       Zohair Raza Hassan, Mudassir Shabbir, Imdadullah Khan,
-                      Waseem Abbas · PAKDD 2020, LNCS 12084, 779–791
+                      Waseem Abbas · PAKDD 2020, LNCS 12084, 779-791
                     </p>
                     <p>Streaming graph descriptors for classification.</p>
                     <p class="fine-print">
@@ -1632,7 +1730,7 @@
                   <div class="paper-description">
                     <p class="byline">
                       Ammar Ahmed, Zohair Raza Hassan, Mudassir Shabbir ·
-                      Information Sciences 533, 169–180
+                      Information Sciences 533, 169-180
                     </p>
                     <p>
                       Interpretable multiscale graph representations for
@@ -1684,7 +1782,7 @@
                     <p class="byline">
                       Anwar Said, Saeed-Ul Hassan, Suppawong Tuarob, Raheel
                       Nawaz, Mudassir Shabbir · Future Generation Computer
-                      Systems 119, 166–175
+                      Systems 119, 166-175
                     </p>
                     <p>Distributed permutation-invariant graph embedding.</p>
                     <a
@@ -1732,7 +1830,7 @@
                   <div class="paper-description">
                     <p class="byline">
                       Anwar Said, Saeed-Ul Hassan, Waseem Abbas, Mudassir
-                      Shabbir · Neurocomputing 433, 108–118
+                      Shabbir · Neurocomputing 433, 108-118
                     </p>
                     <p>
                       Scalable graph representation and graph classification
@@ -1891,7 +1989,7 @@
                     <p class="byline">
                       Muhammad Ali, Anwar Said, Iqra Safder, Saeed Ul Hassan,
                       Naif Radi Aljohani, Mudassir Shabbir · IEEE Transactions
-                      on Computational Social Systems 11(3), 3594–3605
+                      on Computational Social Systems 11(3), 3594-3605
                     </p>
                     <p>
                       Scalable graph descriptors for downstream machine
@@ -1941,7 +2039,7 @@
                     <p class="byline">
                       Franco Scarselli, Marco Gori, Ah Chung Tsoi, Markus
                       Hagenbuchner, Gabriele Monfardini · IEEE Transactions on
-                      Neural Networks 20(1), 61–80
+                      Neural Networks 20(1), 61-80
                     </p>
                     <p>
                       An early general formulation of neural computation on
@@ -2319,7 +2417,7 @@
                     <p class="byline">
                       Anwar Said, Obaid Ullah Ahmad, Waseem Abbas, Mudassir
                       Shabbir, Xenofon Koutsoukos · 32nd Mediterranean
-                      Conference on Control and Automation (MED), 322–327
+                      Conference on Control and Automation (MED), 322-327
                     </p>
                     <p>
                       Network control based node-feature augmentation for GNNs.
@@ -2373,7 +2471,7 @@
                     <p class="byline">
                       Anwar Said, Obaid Ullah Ahmad, Waseem Abbas, Mudassir
                       Shabbir, Xenofon Koutsoukos · IEEE Transactions on
-                      Knowledge and Data Engineering 36(8), 4116–4128
+                      Knowledge and Data Engineering 36(8), 4116-4128
                     </p>
                     <p>
                       Control-theoretic graph representation for machine
@@ -2525,7 +2623,7 @@
                     <p class="byline">
                       Muhammad Raza, Obaid Ullah Ahmad, Mudassir Shabbir,
                       Xenofon Koutsoukos, Waseem Abbas · SIAM Conference on
-                      Control and its Applications (CT), 31–38
+                      Control and its Applications (CT), 31-38
                     </p>
                     <p>
                       Uses control-theoretic conditions to study graph
@@ -2623,7 +2721,7 @@
                     <p class="byline">
                       Obaid Ullah Ahmad, Anwar Said, Mudassir Shabbir, Xenofon
                       Koutsoukos, Waseem Abbas · American Control Conference
-                      (ACC), 27–32
+                      (ACC), 27-32
                     </p>
                     <p>
                       Unsupervised contrastive graph representation with
@@ -2675,7 +2773,7 @@
                     <p class="byline">
                       Obaid Ullah Ahmad, Anwar Said, Mudassir Shabbir, Xenofon
                       Koutsoukos, Waseem Abbas · Complex Networks &amp; Their
-                      Applications XIII (COMPLEX NETWORKS 2024), 85–100
+                      Applications XIII (COMPLEX NETWORKS 2024), 85-100
                     </p>
                     <p>
                       Zero-forcing graph sparsification for downstream GNN
@@ -2785,7 +2883,7 @@
                     <p class="byline">
                       Chandreyee Bhowmick, Mudassir Shabbir, Xenofon Koutsoukos
                       · 30th Mediterranean Conference on Control and Automation
-                      (MED), 300–305
+                      (MED), 300-305
                     </p>
                     <p>
                       GCN-based distributed flocking resilient to adversarial
@@ -2837,7 +2935,7 @@
                     <p class="byline">
                       Anwar Said, Mudassir Shabbir, Brian Broll, Waseem Abbas,
                       Peter Völgyesi, Xenofon Koutsoukos · Neural Computing and
-                      Applications 35, 12145–12157
+                      Applications 35, 12145-12157
                     </p>
                     <p>GNNs for missing circuit components and connections.</p>
                     <a
@@ -2992,7 +3090,7 @@
                     <p class="byline">
                       Obaid Ullah Ahmad, Mudassir Shabbir, Waseem Abbas, Xenofon
                       Koutsoukos · IEEE Transactions on Network Science and
-                      Engineering 11(2), 2110–2123
+                      Engineering 11(2), 2110-2123
                     </p>
                     <p>Graph ML solution to zero-forcing set computation.</p>
                     <a
@@ -3195,7 +3293,7 @@
                   <div class="paper-description">
                     <p class="byline">
                       Zehong Wang, Zheyuan Zhang, Tianyi Ma, Nitesh V. Chawla,
-                      Chuxu Zhang, Yanfang Ye · ICML 2025, PMLR 267, 65518–65555
+                      Chuxu Zhang, Yanfang Ye · ICML 2025, PMLR 267, 65518-65555
                     </p>
                     <p>
                       Uses task-trees to align node-, edge- and graph-level
@@ -3965,10 +4063,9 @@
                   from 2026.
                 </p>
                 <p>
-                  All 50 receive class coverage through lectures, concise paper
-                  spotlights and discussions. The assigned week identifies the
-                  main discussion; groups may choose papers across weeks for
-                  their five-paper portfolio.
+                  Each teaching week has a common anchor question. Quizzes and
+                  exams cover those questions and common class activities.
+                  Specialist readings support portfolio and project choices.
                 </p>
                 <p>
                   Coverage checked against
@@ -4002,21 +4099,20 @@
               <span class="mono">THE OUTPUT</span>
               <p>A working research artifact.<br />A paper you can defend.</p>
               <span class="output-note"
-                >6–8 pages per student<br />References & appendices
+                >6-8 pages per student<br />References & appendices
                 excluded</span
               >
             </div>
-            <h3 class="subhead">5 milestones, weeks 3–15.</h3>
+            <h3 class="subhead">5 milestones, weeks 3-15.</h3>
             <ol class="phase-list">
               <li>
                 <span class="phase-marker" aria-hidden="true"></span
                 ><span class="mono">W3</span>
-                <h3>Question and proposal</h3>
+                <h3>Provisional question and feasibility check</h3>
                 <span class="phase-weight">3%</span>
                 <p>
-                  A two-page proposal: research question, hypothesis, related
-                  papers, dataset access and license, metrics, compute budget,
-                  and risks.
+                  Outline the claim, candidate data and split, baseline, metric,
+                  available compute and one feasibility risk in up to two pages.
                 </p>
               </li>
               <li>
@@ -4025,8 +4121,10 @@
                 <h3>Reproducible baseline</h3>
                 <span class="phase-weight">5%</span>
                 <p>
-                  Data audit, frozen splits, simple and competitive baselines,
-                  runnable environment, and initial results.
+                  Audit the data, freeze the splits and run simple and
+                  competitive baselines. Explain any revision to the hypothesis,
+                  split or metric for credit. Submit with the project-related
+                  portfolio paper and identify the evidence for each mark.
                 </p>
               </li>
               <li>
@@ -4035,19 +4133,21 @@
                 <h3>Method and pilot</h3>
                 <span class="phase-weight">5%</span>
                 <p>
-                  A justified extension or diagnostic, pilot experiments,
-                  implementation details, and a revised experiment plan.
+                  Run a pilot and revise the experiment plan. Each partner
+                  registers a distinct analysis question and identifies a figure
+                  or table they will own.
                 </p>
               </li>
               <li>
                 <span class="phase-marker" aria-hidden="true"></span
-                ><span class="mono">W13</span>
-                <h3>Evaluation and demo</h3>
+                ><span class="mono">W13-14</span>
+                <h3>Evaluation and symposium demo</h3>
                 <span class="phase-weight">5%</span>
                 <p>
-                  Ablations, multiple seeds where feasible, uncertainty, runtime
-                  and memory measurements, error analysis, and a working
-                  demonstration.
+                  Week 13: submit the runnable artifact, evaluation and draft
+                  for peer review. Include ablations, uncertainty and error
+                  analysis. Week 14: demonstrate the result once at the
+                  symposium and respond to feedback. These form one milestone.
                 </p>
               </li>
               <li>
@@ -4056,11 +4156,10 @@
                 <h3>Individual research paper</h3>
                 <span class="phase-weight">7%</span>
                 <p>
-                  Each student submits an individually authored 6–8 page
-                  research paper, excluding references and appendices, plus an
-                  artifact link and contribution statement. Shared project
-                  results must be attributed; individual analysis and writing
-                  are required.
+                  Submit an individually authored 6-8 page paper, excluding
+                  references and appendices. Attribute shared data and code.
+                  Present your own figure or table, defend your interpretation,
+                  explain one limitation and document your contribution.
                 </p>
               </li>
             </ol>
@@ -4089,12 +4188,11 @@
                   contributions.
                 </p>
                 <p>
-                  Across the project milestones, assess clarity of question,
-                  technical correctness, strength of baselines and evaluation,
-                  reproducibility, and quality of argument. The individual paper
-                  is assessed for synthesis and writing as well as the
-                  student&#x27;s documented contribution; novelty alone does not
-                  determine the grade.
+                  Assess the question, baselines, technical correctness,
+                  reproducibility and strength of the argument. In the
+                  individual paper, assess the student’s analysis question,
+                  figure or table, interpretation and limitation. A
+                  well-supported negative result can earn full credit.
                 </p>
               </div>
             </details>
@@ -4138,7 +4236,9 @@
                     </dd>
                     <dt>Possible extension</dt>
                     <dd>
-                      Relate performance to mixing time and community strength.
+                      One partner tests sensitivity to community strength. The
+                      other tests whether the gain survives equal tuning
+                      budgets. Each reports a separate figure or table.
                     </dd>
                     <dt>Compute estimate</dt>
                     <dd>CPU-friendly</dd>
@@ -4510,7 +4610,7 @@
                     <dd>ogbl-collab</dd>
                     <dt>Baselines</dt>
                     <dd>
-                      Common neighbors, Adamic–Adar, node2vec and GraphSAGE
+                      Common neighbors, Adamic-Adar, node2vec and GraphSAGE
                     </dd>
                     <dt>Evaluation</dt>
                     <dd>
@@ -4704,7 +4804,7 @@
                     <dd>Synthetic community and grid graphs</dd>
                     <dt>Baselines</dt>
                     <dd>
-                      Erdos–Renyi or block-model generator, GraphRNN and a small
+                      Erdos-Renyi or block-model generator, GraphRNN and a small
                       graph GAN
                     </dd>
                     <dt>Evaluation</dt>
@@ -4900,7 +5000,7 @@
                 src="assets/lums-logo-white.png?v=3b2523307506"
                 width="1404"
                 height="576"
-                alt="LUMS — A Not-for-Profit University"
+                alt="LUMS - A Not-for-Profit University"
                 loading="lazy"
             /></a>
             <p class="eyebrow">DOWNLOADS & TOOLS</p>
@@ -4912,8 +5012,13 @@
             </p>
           </div>
           <div class="download-list">
-            <a href="outline.html"><span>Faculty presentation<small>Course motivation, weekly schedule and assessment</small></span><span class="file-type">Slides ↗</span></a>
-            <a href="CS4308_Course_Outline.pdf?v=bbe94b846a4c"
+            <a href="outline.html"
+              ><span
+                >Faculty presentation<small
+                  >Course motivation, weekly schedule and assessment</small
+                ></span
+              ><span class="file-type">Slides ↗</span></a
+            ><a href="CS4308_Course_Outline.pdf?v=cb5a51e4c8b4"
               ><span
                 >Course outline<small
                   >Course plan, assessment & project ideas</small
