@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, user-scalable=no, initial-scale=1" name="viewport"/>
+<title>CS224W | Home</title>
+<!-- bootstrap -->
+
+<!-- Google fonts -->
+
+<style>body{font:16px/1.45 system-ui;max-width:78rem;margin:auto;padding:2rem}td,th{vertical-align:top;padding:.5rem;border-bottom:1px solid #ccc}img{max-width:10rem}table{border-collapse:collapse}</style></head>
+<body><a href="earlier-slides/index.html">Earlier Stanford slide versions available offline</a>
+<!-- <script src="header.js"></script> -->
+<!-- Navbar -->
+<nav class="navbar navbar-default navbar-fixed-top">
+<div class="container">
+<div class="navbar-header">
+<a class="navbar-brand brand" href="https://web.stanford.edu/class/cs224w/index.html">CS224W</a>
+<button aria-expanded="false" class="navbar-toggle collapsed" data-target="#bs-example-navbar-collapse-1" data-toggle="collapse" type="button">
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+</div>
+<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+<ul class="nav navbar-nav navbar-right">
+<li><a href="https://web.stanford.edu/class/cs224w/index.html#content">Content</a></li>
+<li><a href="https://web.stanford.edu/class/cs224w/index.html#schedule">Schedule</a></li>
+<li><a href="https://web.stanford.edu/class/cs224w/info.html">Course Info</a></li>
+<li><a href="https://web.stanford.edu/class/cs224w/projects.html">Projects</a></li>
+<li><a href="https://web.stanford.edu/class/cs224w/oh.html">Office Hours</a></li>
+<li><a href="https://web.stanford.edu/class/cs224w/faq.html">FAQ</a></li>
+<li><a href="https://www.gradescope.com/courses/1402016">Gradescope</a></li>
+<li><a href="https://canvas.stanford.edu/courses/232640">Canvas</a></li> <!--TODO: add canvas link   -->
+</ul>
+</div>
+</div>
+</nav>
+<!-- Header -->
+<div id="header" style="text-align:center">
+<a href="http://snap.stanford.edu/">
+<img class="logo-left" src="assets/7587b975-snaplogo.png"/>
+</a>
+<a href="http://stanford.edu/">
+<img class="logo-right" src="assets/eaa5750e-stanfordlogo.png"/>
+</a>
+<h1>CS224W: Machine Learning with Graphs</h1>
+<h3>Stanford / Fall 2026</h3>
+<div style="clear:both;"></div>
+</div>
+<div class="sechighlight">
+<!-- Logistics -->
+<div class="sechighlight">
+<!-- <div class="container sec" id="logistics">
+            <h2>CS224W will be offered next in Fall 2026</h2>
+</div> -->
+<div class="container sec" id="logistics">
+<h2>Logistics</h2>
+<ul>
+<li><b>Lectures:</b> are on Tuesday/Thursday 3:00-4:20pm <b>in person</b> in the <a href="https://campus-map.stanford.edu/?srch=NVIDIA+Auditorium">NVIDIA Auditorium</a>.</li>
+<li><b>Lecture Videos:</b> are available on <a href="https://canvas.stanford.edu/courses/232640">Canvas</a> for all the enrolled Stanford students.</li> <!--TODO: add canvas link   -->
+<li><b>Public resources</b>: The lecture slides and assignments will be posted online as the course progresses. We are happy for anyone to use these resources, but we cannot grade the work of any students who are not officially enrolled in
+                    the class.</li>
+<li><b>Contact</b>: Students should ask <i>all</i> course-related questions on Ed (accessible from Canvas), where you will also find announcements. For external inquiries, personal matters,
+                    or in emergencies, you can email us at <i>cs224w-aut2627-staff@lists.stanford.edu</i>.</li>
+<li><b>Academic accommodations</b>: If you need an academic accommodation based on a disability, you should initiate the request with the <a href="https://oae.stanford.edu/students/accommodations-services/academic-accommodations">Office of Accessible Education (OAE)</a>.
+                    The OAE will evaluate the request, recommend accommodations, and prepare a letter for the teaching staff. Once you receive the letter, send it to our staff email address. Students should contact the OAE as soon as possible since timely
+                    notice is needed to coordinate accommodations.</li>
+<li><b>Audit requests</b>: For students applying to audit the course, please submit the request through the online form <a href="https://docs.google.com/forms/d/e/1FAIpQLSe0Xs-WsMrxFRS79P585ZSC-7xaUs1oeHzEwJqpjbl2oi5-WQ/viewform">here</a>.</li>
+</ul>
+</div>
+</div>
+<div class="container sec">
+<!-- Staff Info -->
+<div class="row">
+<div class="col-md-3">
+<h3>Instructor</h3>
+<div class="instructor">
+<a href="https://profiles.stanford.edu/jure-leskovec">
+<div class="instructorphoto"><img src="assets/c25236b7-Jure.jpg"/></div>
+<div>Jure Leskovec</div>
+</a>
+</div>
+<h3>Guest Instructor</h3>
+<div class="instructor">
+<a href="https://kanatsoulis.com/">
+<div class="instructorphoto"><img src="assets/694ed58e-charilaos.jpg"/></div>
+<div>Charilaos Kanatsoulis</div>
+</a>
+</div>
+<h3>Course Manager</h3>
+<div class="instructor">
+<div class="instructorphoto"><img src="assets/79a5119f-JohnCho.jpg"/></div>
+<div>John Cho</div>
+</div>
+</div>
+<!--
+Havin Hosgur https://www.linkedin.com/in/havinhosgur/
+Harper Hua
+Basant Khalil
+Poonam Sahoo https://www.linkedin.com/in/poonam-sahoo/
+Josh Sanyal https://www.linkedin.com/in/josh-sanyal/-->
+<div class="col-md-9">
+<h3>Course Assistants</h3>
+<div class="instructor">
+<a href="https://www.linkedin.com/in/hermannkumbong/">
+<div class="instructorphoto"><img src="assets/42ae1414-HermannKumbong.jpeg"/></div>
+<div>Hermann Kumbong</div></a> (Head CA)</div>
+</div>
+<div class="instructor">
+<a href="https://ai.stanford.edu/~mhdang/">
+<div class="instructorphoto"><img src="assets/1cff4066-MeihuaDang.jpeg"/></div>
+<div>Meihua Dang</div>
+</a>
+</div>
+<div class="instructor">
+<a href="http://www.linkedin.com/in/mia-garvey-343989228">
+<div class="instructorphoto"><img src="assets/033f6653-MiaGarvey.jpg"/></div>
+<div>Mia Garvey</div>
+</a>
+</div>
+<div class="instructor">
+<a href="https://www.linkedin.com/in/ganiket">
+<div class="instructorphoto"><img src="assets/73b9936f-AniketGupta.png"/></div>
+<div>Aniket Gupta</div>
+</a>
+</div>
+<div class="instructor">
+<a href="https://hanjq17.github.io/">
+<div class="instructorphoto"><img src="assets/957a7bcf-JiaqiHan.png"/></div>
+<div>Jiaqi Han</div>
+</a>
+</div>
+<div class="instructor">
+<a href="https://www.linkedin.com/in/amahajan68/">
+<div class="instructorphoto"><img src="assets/7f7b1ebf-AnubhaMahajan.jpeg"/></div>
+<div>Anubha Mahajan</div>
+</a>
+</div>
+<div class="instructor">
+<a href="http://www.linkedin.com/in/jiaming-shen-aa311331b">
+<div class="instructorphoto"><img src="assets/5755d036-JiamingShen.png"/></div>
+<div>Jiaming Shen</div>
+</a>
+</div>
+<div class="instructor">
+<a href="https://juntongshi48.github.io/">
+<div class="instructorphoto"><img src="assets/7eb540a0-JuntongShi.jpg"/></div>
+<div>Juntong Shi</div>
+</a>
+</div>
+<div class="instructor">
+<a href="http://www.linkedin.com/in/chrisstanulet">
+<div class="instructorphoto"><img src="assets/cbc5372a-ChrisStanulet.jpeg"/></div>
+<div>Chris Stanulet</div>
+</a>
+</div>
+<div class="instructor">
+<a href="https://www.linkedin.com/in/hanyang-emery-yu-4596761b0/">
+<div class="instructorphoto"><img src="assets/bbfe8c43-EmeryYu.jpg"/></div>
+<div>Emery Yu</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Content -->
+<!-- Note the margin-top:-20px and the <br> serve to make the #content hyperlink display correctly (with the h2 header visible) -->
+<div class="sechighlight">
+<div class="container sec" id="content" style="margin-top:-20px">
+<br/>
+<h2>Content</h2>
+<h3><i class="fas fa-project-diagram"></i> What is this course about?</h3>
+<p>
+                Complex data can be represented as a graph of relationships between objects. Such networks are a fundamental tool for modeling social, technological, and biological systems. This course focuses on the computational, algorithmic, and modeling challenges
+                specific to the analysis of massive graphs. By means of studying the underlying graph structure and its features, students are introduced to machine learning techniques and data mining tools apt to reveal insights on a variety of networks.
+                <br/><b>Topics include:</b> representation learning and Graph Neural Networks; algorithms for the World Wide Web; reasoning over Knowledge Graphs; influence maximization; disease outbreak detection, social network analysis.
+            </p>
+<h3><i class="far fa-hdd"></i> Previous Offerings</h3>
+<p> You can access slides and project reports of previous versions of the course on our archived websites:
+                <a href="http://snap.stanford.edu/class/cs224w-2025">CS224W: Fall 2025</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2024">CS224W: Fall 2024</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2023">CS224W: Fall 2023</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2022">CS224W: Winter 2023</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2021">CS224W: Fall 2021</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2020">CS224W: Winter 2021</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2019">CS224W: Fall 2019</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2018">CS224W: Fall 2018</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2017">CS224W: Fall 2017</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2016">CS224W: Fall 2016</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2015">CS224W: Fall 2015</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2014">CS224W: Fall 2014</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2013">CS224W: Fall 2013</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2012">CS224W: Fall 2012</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2011">CS224W: Fall 2011</a> /
+                <a href="http://snap.stanford.edu/class/cs224w-2010">CS224W: Fall 2010</a>
+</p>
+<h3><i class="fas fa-university"></i> Prerequisites</h3>
+<p>Students are expected to have the following background:</p>
+<ul>
+<li>Knowledge of basic computer science principles, sufficient to write a reasonably non-trivial computer program (e.g., CS107 or CS145 or equivalent are recommended)</li>
+<li>Familiarity with the basic probability theory (CS109 or Stat116 are sufficient but not necessary)</li>
+<li>Familiarity with the basic linear algebra (any one of Math 51, Math 103, Math 113, or CS 205 would be much more than necessary)</li>
+</ul>
+<p>The recitation sessions in the first weeks of the class will give an overview of the expected background.</p>
+<h3><i class="fas fa-book"></i> Course Materials</h3>
+<p>Notes and reading assignments will be posted periodically on the course Web site. The following books are recommended as optional reading:</p>
+<ul>
+<li><a href="https://www.cs.mcgill.ca/~wlh/grl_book/">Graph Representation Learning</a> by William L. Hamilton</li>
+<li><a href="http://www.cs.cornell.edu/home/kleinber/networks-book/">Networks, Crowds, and Markets: Reasoning About a Highly Connected World</a> by David Easley and Jon Kleinberg</li>
+<li><a href="http://networksciencebook.com">Network Science</a> by Albert-László Barabási
+                </li>
+</ul>
+</div>
+</div>
+<!-- Schedule -->
+<!-- Note the margin-top:-20px and the <br> serve to make the #schedule hyperlink display correctly (with the h2 header visible) -->
+<div class="container sec" id="schedule" style="margin-top:-20px">
+<br/>
+<h2><i class="far fa-calendar-alt"> </i> Schedule</h2>
+<p>
+            Lecture slides will be posted here shortly before each lecture.
+        </p>
+<p>
+            Notes are available [<a href="https://archives.leni.sh/stanford/CS224w.pdf">here</a>].
+        <p>
+<em>This schedule is subject to change. All assignment deadlines are at <b>11:59pm PT</b>.</em>
+</p>
+<table class="table">
+<thead>
+<tr class="active">
+<th style="width: 8%">Date</th>
+<th style="width: 30%">Description</th>
+<th style="width: 42%">Optional Readings</th>
+<th style="width: 10%">Events</th>
+<th style="width: 10%">Deadlines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tue, 9/22</td>
+<td>1. Introduction <br/> [<a href="slides/1-Introduction-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>1. Introduction <br> </td> -->
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 9/24</td>
+<td>2. Node embeddings <br/> [<a href="slides/2-Node-embeddings-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>2. Node embeddings <br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/DeepWalk-Online-Learning-of-Social-Representations.pdf"> DeepWalk: Online Learning of Social Representations </a></li>
+<li> <a href="readings/node2vec-Scalable-Feature-Learning-for-Networks.pdf"> node2vec: Scalable Feature Learning for Networks </a></li>
+<li> <a href="readings/Network-Embedding-as-Matrix-Factorization.pdf"> Network Embedding as Matrix Factorization </a></li>
+</ul>
+</td>
+<td>
+<a href="https://drive.google.com/file/d/1qTbwiSP_NwKs4wPHXMq3hxyef3Ze2PXk/view?usp=sharing">Colab 0</a>,
+                        <a href="https://drive.google.com/file/d/1eYSoXUcfTedojKCTJT7TqBFoqi4bUpUZ/view?usp=sharing">Colab 1</a>
+<!-- Colab 0, -->
+<!-- Colab 1 -->
+<b><font color="green">out</font></b>
+</td>
+<td></td>
+</tr>
+<tr>
+<td>Tue, 9/29</td>
+<td>3. Graph neural networks <br/> [<a href="slides/3-Graph-neural-networks-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>3. Graph neural networks <br> </td> -->
+<td>
+<ul>
+<li> <a href="https://iclr.cc/virtual/2021/invited-talk/3717"> Geometric Deep Learning: the Erlangen Programme of ML  [online only]</a></li>
+<li> <a href="readings/Semi-Supervised-Classification-with-Graph-Convolutional-Networks.pdf"> Semi-Supervised Classification with Graph Convolutional Networks </a></li>
+</ul>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 10/1</td>
+<td>4. A general perspective on GNNs<br/> [<a href="slides/4-A-general-perspective-on-GNNs-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>4. A general perspective on GNNs<br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/Design-Space-of-Graph-Neural-Networks.pdf"> Design Space of Graph Neural Networks </a></li>
+<li> <a href="readings/Inductive-Representation-Learning-on-Large-Graphs.pdf"> Inductive Representation Learning on Large Graphs </a></li>
+<li> <a href="readings/Graph-Attention-Networks.pdf"> Graph Attention Networks </a></li>
+</ul>
+</td>
+<td><a href="https://web.stanford.edu/class/cs224w/homework/CS224W_Aut2627_HW1.pdf">Homework 1</a> <b><font color="green">out</font></b> <a href="https://web.stanford.edu/class/cs224w/homework/CS224W_Aut2627_HW1_template.zip">LaTeX template</a></td>
+<!-- <td>Homework 1 <b><font color="green">out</font></b> </td> -->
+<td></td>
+</tr>
+<tr>
+<td>Tue, 10/6</td>
+<td>5. GNN augmentation and training<br/> [<a href="slides/5-GNN-augmentation-and-training-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>5. GNN augmentation and training<br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/Hierarchical-Graph-Representation-Learning-with-Differentiable-Pooling.pdf"> Hierarchical Graph Representation Learning with Differentiable Pooling </a></li>
+</ul>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 10/8</td>
+<td>6. Theory of GNNs <br/>  [<a href="slides/6-Theory-of-GNNs-slides.pdf" target="_blank">slides</a>]</td>
+<!-- <td>6. Theory of GNNs <br>  </td> -->
+<td>
+<ul>
+<li> <a href="readings/How-Powerful-Are-Graph-Neural-Networks.pdf"> How Powerful Are Graph Neural Networks? </a></li>
+</ul>
+</td>
+<td><a href="https://drive.google.com/file/d/1xgEFfnXzmEaySuJrXdIf4L35ljU6HCnM/view?usp=sharing" target="_blank">Colab 2</a> <b><font color="green">out</font></b></td>
+<!-- <td>Colab 2 <b><font color="green">out</font></b></td> -->
+<td>Colab 1 <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Tue, 10/13</td>
+<td>7. Designing Powerful Graph Encoders<br/>  [<a href="slides/7-Designing-Powerful-Graph-Encoders-slides.pdf" target="_blank">slides</a>]</td>
+<!-- <td>7. Designing Powerful Graph Encoders<br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/Identity-aware-Graph-Neural-Networks.pdf"> Identity-aware Graph Neural Networks </a></li>
+<li> <a href="readings/Graph-Neural-Networks-are-More-Powerful-than-We-Think.pdf"> Graph Neural Networks are More Powerful than We Think </a></li>
+<li> <a href="readings/Counting-Graph-Substructures-with-Graph-Neural-Networks.pdf"> Counting Graph Substructures with Graph Neural Networks </a></li>
+<li> <a href="readings/Position-aware-Graph-Neural-Networks.pdf"> Position-aware Graph Neural Networks </a></li>
+</ul>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 10/15</td>
+<td>8. Graph Transformers<br/>  [<a href="slides/8-Graph-Transformers-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>8. Graph Transformers<br>  </td> -->
+<td>
+<ul>
+<li><a href="readings/Learning-Efficient-Positional-Encodings-with-Graph-Neural-Networks.pdf">Learning Efficient Positional Encodings with Graph Neural Networks</a></li>
+<li> <a href="readings/Do-Transformers-Really-Perform-Bad-for-Graph-Representation.pdf"> Do Transformers Really Perform Bad for Graph Representation? </a></li>
+<li> <a href="readings/Sign-and-Basis-Invariant-Networks-for-Spectral-Graph-Representation-Learning.pdf"> Sign and Basis Invariant Networks for Spectral Graph Representation Learning </a></li>
+<li> <a href="readings/Attending-to-Graph-Transformers.pdf"> Attending to Graph Transformers </a></li>
+</ul>
+</td>
+<td><a href="https://web.stanford.edu/class/cs224w/homework/CS224W_Aut2627_HW2.pdf"> Homework 2 </a> <b><font color="green">out</font></b> <a href="https://web.stanford.edu/class/cs224w/homework/CS224W_Aut2627_HW2_template.zip">LaTeX template</a></td>
+<!-- <td> Homework 2 <b><font color="green">out</font></b> </td> -->
+<td>Homework 1 <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Tue, 10/20</td>
+<td>9. Heterogenous graphs <br/> [<a href="slides/9-Heterogenous-graphs-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>9. Heterogenous graphs <br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/Modeling-Relational-Data-with-Graph-Convolutional-Networks.pdf"> Modeling Relational Data with Graph Convolutional Networks </a></li>
+<li> <a href="readings/Heterogeneous-Graph-Transformer.pdf"> Heterogeneous Graph Transformer </a></li>
+</ul>
+</td>
+<td></td>
+<td>Project Proposal <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Thu, 10/22</td>
+<td>10. Knowledge graphs <br/> [<a href="slides/10-Knowledge-graphs-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>10. Knowledge graphs <br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/Translating-Embeddings-for-Modeling-Multi-relational-Data.pdf"> Translating Embeddings for Modeling Multi-relational Data </a></li>
+<li> <a href="https://ojs.aaai.org/index.php/AAAI/article/view/9491"> Learning Entity and Relation Embeddings for Knowledge Graph Completion  [online only]</a></li>
+<li> <a href="readings/Embedding-Entities-and-Relations-for-Learning-and-Inference-in-Knowledge-Bases.pdf"> Embedding Entities and Relations for Learning and Inference in Knowledge Bases </a></li>
+<li> <a href="readings/Complex-Embeddings-for-Simple-Link-Prediction.pdf"> Complex Embeddings for Simple Link Prediction </a></li>
+<li> <a href="readings/RotatE-Knowledge-Graph-Embedding-by-Relational-Rotation-in-Complex-Space.pdf"> RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space </a></li>
+</ul>
+</td>
+<td><a href="https://drive.google.com/file/d/1p3PuiwAlhgFWTK2RPbw5j3ppvY1emgIN/view?usp=sharing" target="_blank">Colab 3 </a><b><font color="green">out</font></b></td>
+<!-- <td>Colab 3 <b><font color="green">out</font></b></td> -->
+
+<td>Colab 2 <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Tue, 10/27</td>
+<td>11. GNNs for recommender systems<br/>  [<a href="slides/11-GNNs-for-recommender-systems-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>11. GNNs for recommender systems<br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/Neural-Graph-Collaborative-Filtering.pdf"> Neural Graph Collaborative Filtering </a></li>
+<li> <a href="readings/LightGCN-Simplifying-and-Powering-Graph-Convolution-Network-for-Recommendation.pdf"> LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation </a></li>
+<li> <a href="readings/Graph-Convolutional-Neural-Networks-for-Web-Scale-Recommender-Systems.pdf"> Graph Convolutional Neural Networks for Web-Scale Recommender Systems </a></li>
+</ul>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 10/29</td>
+<td> 12. Relational Deep Learning <br/>  [<a href="slides/12-Relational-Deep-Learning-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td> 12. Relational Deep Learning <br>  </td> -->
+<td>
+<ul>
+<li> <a href="readings/Relational-Deep-Learning---Graph-Representation-Learning-on-Relational-Databases.pdf"> Relational Deep Learning - Graph Representation Learning on Relational Databases </a></li>
+<li> <a href="readings/RelBench-A-Benchmark-for-Deep-Learning-on-Relational-Databases.pdf"> RelBench: A Benchmark for Deep Learning on Relational Databases </a></li>
+</ul>
+</td>
+<td><a href="https://web.stanford.edu/class/cs224w/homework/CS224W_Aut2627_HW3.pdf">Homework 3 </a> <b><font color="green">out</font></b> <a href="https://web.stanford.edu/class/cs224w/homework/CS224W_Aut2627_HW3_template.zip">LaTeX template</a></td>
+<!-- <td>Homework 3 <b><font color="green">out</font></b> </td> -->
+<td>Homework 2 <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Tue, 11/3</td>
+<td>DEMOCRACY DAY - NO CLASS</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 11/5</td>
+<td> 13. Advanced architectures in RDL<br/>  [<a href="slides/13-Advanced-architectures-in-RDL-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td> 13. Advanced architectures in RDL<br>  </td> -->
+<td>
+<ul>
+<li><a href="readings/RelGNN-Composite-Message-Passing-for-Relational-Deep-Learning.pdf">RelGNN: Composite Message Passing for Relational Deep Learning</a></li>
+<li><a href="readings/Relational-Graph-Transformer.pdf">Relational Graph Transformer</a></li>
+</ul>
+</td>
+<td><a href="https://colab.research.google.com/drive/1o49Lgy8DAuxSQuVzOjxQk2IznxrspwiH" target="_blank">Colab 4 </a><b><font color="green">out</font></b></td>
+<!-- <td>Colab 4 <b><font color="green">out</font></b></td> -->
+<td>Colab 3 <b><font color="red">due</font></b> </td>
+</tr>
+<tr>
+<td>Tue, 11/10</td>
+<td> 14. Advanced topics in GNNs <br/> [<a href="slides/14-Advanced-topics-in-GNNs-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td> 14. Advanced topics in GNNs <br> </td> -->
+<td>
+<ul>
+<li><a href="readings/Relational-Transformer-Toward-Zero-Shot-Foundation-Models-for-Relational-Data.pdf">Relational Transformer: Toward Zero-Shot Foundation Models for Relational Data</a></li>
+<li> <a href="readings/PRODIGY-Enabling-In-context-Learning-Over-Graphs.pdf"> PRODIGY: Enabling In-context Learning Over Graphs </a></li>
+<li> <a href="readings/Uncertainty-Quantification-over-Graph-with-Conformalized-Graph-Neural-Networks.pdf"> Uncertainty Quantification over Graph with Conformalized Graph Neural Networks </a></li>
+</ul>
+</td>
+<td></td>
+<!-- <td>Project Milestone <b><font color="red">due</font></b></td> -->
+<td></td>
+</tr>
+<tr>
+<td>Wed, 11/11</td>
+<td> </td>
+<td>
+</td>
+<td></td>
+<td> Project Milestone <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Thu, 11/12</td>
+<td>15. Towards Foundation Models for Knowledge Graphs<br/>  [<a href="slides/15-Towards-Foundation-Models-for-Knowledge-Graphs-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>15. Towards Foundation Models for Knowledge Graphs<br>  </td> -->
+<td>
+<ul>
+<li> <a href="readings/Double-Equivariance-for-Inductive-Link-Prediction-for-Both-New-Nodes-and-New-Relation-Types.pdf"> Double Equivariance for Inductive Link Prediction for Both New Nodes and New Relation Types </a></li>
+<li> <a href="readings/Towards-Foundation-Models-for-Knowledge-Graph-Reasoning.pdf"> Towards Foundation Models for Knowledge Graph Reasoning </a></li>
+<li> <a href="readings/InGram-Inductive-Knowledge-Graph-Embedding-via-Relation-Graphs.pdf"> InGram: Inductive Knowledge Graph Embedding via Relation Graphs </a></li>
+</ul>
+</td>
+<td><a href="https://drive.google.com/file/d/1V9Vti31LJ4quPhFaAxpKraY8zPIhQ8K2/view?usp=sharing" target="_blank">Colab 5</a><b><font color="green"> out</font></b></td>
+<!-- <td>Colab 5<b><font color="green"> out</font></b></td> -->
+<td>Homework 3 <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Tue, 11/17</td>
+<td>16. Frontiers in Graph AI <br/>  [<a href="slides/16-Frontiers-in-Graph-AI-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>16. Frontiers in Graph AI <br>  </td> -->
+<td>
+<!-- <ul>
+                            <li> <a href="https://arxiv.org/pdf/1905.07953.pdf"> Cluster-GCN: An Efficient Algorithm for Training Deep and Large Graph Convolutional Networks </a></li>
+                            <li> <a href="https://arxiv.org/pdf/1902.07153.pdf"> Simplifying Graph Convolutional Networks </a></li>
+                        </ul> -->
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wed, 11/18</td>
+<!-- <td> <b>Exam in-person, 6:00PM-8:00PM</b> [<a href="https://web.stanford.edu/class/cs224w/info.html#exam" target="_blank">Info</a>] </td> -->
+<td> <b>Exam in-person, 6:00PM-8:00PM</b> </td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 11/19</td>
+<!-- <td>17. Agents + Graphs [<a href="slides/2025-cs224w-lecture.pdf" target="_blank">slides</a>] </td> -->
+<td>17. Frontiers in Graph AI: GraphRAG <br/> [<a href="slides/17-Frontiers-in-Graph-AI-GraphRAG-slides.pdf" target="_blank">slides</a>] </td>
+<td>
+                        Guest lecture by <a href="https://scholar.google.com/citations?user=uDHOG6oAAAAJ&amp;hl=en" target="_blank">Costas Mavromatis [online only]</a> (<a href="https://nttdata-aivista.com/" target="_blank">NTTData-AIVista [online only]</a>)
+                        <ul>
+<li> <a href="readings/G-Retriever-Retrieval-Augmented-Generation-for-Textual-Graph-Understanding-and-Question-Answering.pdf"> G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering </a></li>
+<li> <a href="readings/GNN-RAG-Graph-Neural-Retrieval-for-Efficient-Large-Language-Model-Reasoning-on-Knowledge-Graphs.pdf"> GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs </a></li>
+<li> <a href="readings/BYOKG-RAG-Multi-Strategy-Graph-Retrieval-for-Knowledge-Graph-Question-Answering.pdf"> BYOKG-RAG: Multi-Strategy Graph Retrieval for Knowledge Graph Question Answering </a></li>
+</ul>
+</td>
+<!--<td>17. Geometric Deep Learning <br> [<a href="slides/17-geometricDL.pdf" target="_blank">slides</a>]  </td>
+                    <td>
+                        <ul>
+                            <li> <a href="https://arxiv.org/abs/1706.08566"> SchNet: A continuous-filter convolutional neural network for modeling quantum interactions </a></li>
+                            <li> <a href="https://arxiv.org/abs/2102.03150"> Equivariant message passing for the prediction of tensorial properties and molecular spectra </a></li> 
+                            <li> <a href="https://arxiv.org/abs/1802.08219"> Tensor field networks: Rotation- and translation-equivariant neural networks for 3D point clouds </a></li>
+                            <li> <a href="https://openreview.net/forum?id=PzcvxEMzvQC"> GeoDiff: A Geometric Diffusion Model for Molecular Conformation Generation </a></li>
+                        </ul>
+                    </td> -->
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tue, 11/24</td>
+<td> BREAK </td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thu, 11/26</td>
+<td> BREAK </td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tue, 12/1</td>
+<td>18. Deep generative models for graphs <br/> [<a href="slides/18-Deep-generative-models-for-graphs-slides.pdf" target="_blank">slides</a>]</td>
+<!-- <td>18. Deep generative models for graphs <br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/GraphRNN-Generating-Realistic-Graphs-with-Deep-Auto-regressive-Models.pdf"> GraphRNN: Generating Realistic Graphs with Deep Auto-regressive Models </a></li>
+<li> <a href="readings/Graph-Convolutional-Policy-Network-for-Goal-Directed-Molecular-Graph-Generation.pdf"> Graph Convolutional Policy Network for Goal-Directed Molecular Graph Generation </a></li>
+</ul>
+</td>
+<td></td>
+<td>Colab 4 <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Thu, 12/3</td>
+<td>19. Conclusion  <br/> [<a href="slides/19-Conclusion-slides.pdf" target="_blank">slides</a>] </td>
+<!-- <td>19. Conclusion  <br> </td> -->
+<td>
+<ul>
+<li> <a href="readings/Design-Space-for-Graph-Neural-Networks.pdf"> Design Space for Graph Neural Networks </a></li>
+</ul>
+</td>
+<td></td>
+<td>Colab 5 <b><font color="red">due</font></b></td>
+</tr>
+<tr>
+<td>Thu, 12/10</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Project Report <b><font color="red">due</font></b></td>
+</tr>
+</tbody>
+</table>
+<!-- jQuery and Bootstrap -->
+
+
+
+</p></div></body>
+</html>
