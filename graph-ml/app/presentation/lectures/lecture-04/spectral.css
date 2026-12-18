@@ -28,7 +28,7 @@
 }
 .spectral-bar span {
   height: 1cqw;
-  background: #e4e5d6;
+  background: var(--lums-ice);
 }
 .spectral-bar i {
   display: block;

@@ -121,7 +121,7 @@ export function GraphFigure({ graph, labels, active, source, onPick }: Props) {
               <circle
                 r="25"
                 fill="none"
-                stroke="var(--gml-orange)"
+                stroke="var(--gml-accent)"
                 strokeWidth="2.5"
               />
             )}

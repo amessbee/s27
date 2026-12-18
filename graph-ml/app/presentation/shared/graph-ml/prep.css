@@ -1,6 +1,6 @@
 body:has(.gml-preparation) {
-  background: #faf5e9;
-  color: #153e36;
+  background: var(--gml-white);
+  color: var(--gml-body-text);
   overflow: auto;
 }
 .gml-preparation {
@@ -12,10 +12,14 @@ body:has(.gml-preparation) {
     sans-serif;
 }
 .gml-preparation :is(h1, h2) {
+  color: var(--lums-blue);
   font-family: Georgia, serif;
   line-height: 1.12;
   font-weight: normal;
   margin: 0.4em 0;
+}
+.gml-preparation header {
+  border-top: 0.3rem solid var(--lums-cyan);
 }
 .gml-preparation h1 {
   font-size: clamp(2.5rem, 6vw, 4rem);
@@ -27,7 +31,7 @@ body:has(.gml-preparation) {
   margin: 1rem 0;
 }
 .gml-preparation a {
-  color: #913b24;
+  color: var(--gml-accent-on-white);
   text-decoration: underline;
 }
 .gml-preparation summary {
@@ -37,7 +41,7 @@ body:has(.gml-preparation) {
   margin: 2rem 0;
 }
 .gml-preparation section {
-  border-top: 1px solid #adb9a9;
+  border-top: 1px solid var(--lums-ice);
   padding: 2rem 0 1rem;
 }
 .gml-preparation small {

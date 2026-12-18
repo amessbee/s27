@@ -29,7 +29,7 @@
 }
 .walk-bar span {
   height: 1cqw;
-  background: #e4e5d6;
+  background: var(--lums-ice);
 }
 .walk-bar i {
   display: block;
@@ -45,5 +45,5 @@
 }
 
 .walk-tokens button[data-context="true"] {
-  box-shadow: inset 0 -0.35cqw var(--gml-orange);
+  box-shadow: inset 0 -0.35cqw var(--gml-accent);
 }

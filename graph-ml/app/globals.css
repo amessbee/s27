@@ -1,11 +1,26 @@
 @import "./presentation/core/presentation.css";
+/* Course colors sampled from lums.edu.pk/themes/contrib/lums/css/style.css.
+   Pair cyan with university blue; use the deeper accent for text on white. */
+:root {
+  --lums-blue: #002581;
+  --lums-cyan: #00ceff;
+  --lums-ice: #c8eaf8;
+  --gml-accent-on-white: #00628c;
+  --gml-body-text: #24344a;
+  --gml-white: #fff;
+}
+body:has(.course-home) {
+  background: var(--lums-blue);
+}
 .course-home {
-  background: white;
+  background: var(--gml-white);
+  color: var(--lums-blue);
+  border-top: 0.35rem solid var(--lums-cyan);
   border-radius: 1rem;
   max-width: 56rem;
   margin: 10vh auto;
   padding: 2rem;
 }
 .course-home a {
-  color: #2459af;
+  color: var(--gml-accent-on-white);
 }

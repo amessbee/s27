@@ -29,7 +29,7 @@
   text-align: right;
 }
 .walk-track {
-  background: #e4e5d6;
+  background: var(--lums-ice);
   height: 1cqw;
 }
 .walk-track i {

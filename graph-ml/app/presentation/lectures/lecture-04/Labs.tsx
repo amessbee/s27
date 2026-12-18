@@ -145,7 +145,7 @@ export function Embedding() {
                 "translate(" + (185 + 124 * x) + " " + (106 - 124 * y) + ")"
               }
             >
-              <circle r="6" fill="var(--gml-orange)" />
+              <circle r="6" fill="var(--gml-accent)" />
               <text x="9" y="-5" fill="currentColor" fontSize="15">
                 {name}
               </text>
