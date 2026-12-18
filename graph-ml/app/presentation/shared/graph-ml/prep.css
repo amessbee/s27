@@ -7,15 +7,13 @@ body:has(.gml-preparation) {
   max-width: 50rem;
   margin: auto;
   padding: 3rem 1.5rem 6rem;
-  font:
-    1.1rem/1.6 system-ui,
-    sans-serif;
+  font: 1.1rem/1.6 var(--gml-sans);
 }
 .gml-preparation :is(h1, h2) {
   color: var(--lums-blue);
-  font-family: Georgia, serif;
+  font-family: var(--gml-sans);
   line-height: 1.12;
-  font-weight: normal;
+  font-weight: 600;
   margin: 0.4em 0;
 }
 .gml-preparation header {
@@ -45,9 +43,7 @@ body:has(.gml-preparation) {
   padding: 2rem 0 1rem;
 }
 .gml-preparation small {
-  font:
-    600 0.9rem ui-monospace,
-    monospace;
+  font: 600 0.9rem var(--gml-sans);
 }
 @media print {
   .gml-preparation {

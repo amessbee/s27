@@ -23,9 +23,7 @@
   grid-template-columns: 2cqw 1fr 5.8cqw;
   gap: 1cqw;
   align-items: center;
-  font:
-    600 1.7cqw/1.9 ui-monospace,
-    monospace;
+  font: 600 1.7cqw/1.9 var(--gml-sans);
 }
 .walk-bar span {
   height: 1cqw;
@@ -37,6 +35,7 @@
   background: var(--gml-ink);
 }
 .walk-bar output {
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 .gml-page .walk-code {

@@ -6,7 +6,7 @@
   --gml-line: #a9c5d6;
   background: var(--gml-paper);
   color: var(--gml-ink);
-  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--gml-sans);
   display: flex;
   flex-direction: column;
   padding: 3.25cqw 5.2cqw 2cqw;
@@ -24,10 +24,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font:
-    600 1.1cqw/1.2 ui-monospace,
-    "DejaVu Sans Mono",
-    monospace;
+  font: 600 1.1cqw/1.2 var(--gml-sans);
   letter-spacing: 0.02em;
 }
 .gml-page .gml-folio {
@@ -49,11 +46,8 @@
   min-height: 0;
 }
 .gml-page h1 {
-  font:
-    normal 4.6cqw/0.99 Georgia,
-    "Times New Roman",
-    serif;
-  letter-spacing: -0.046em;
+  font: 600 4.6cqw/1.04 var(--gml-sans);
+  letter-spacing: -0.03em;
   color: var(--gml-ink);
 }
 .gml-page .gml-lead {
@@ -69,9 +63,7 @@
 }
 .gml-page .gml-prompt,
 .gml-page .gml-answer {
-  font:
-    italic 2.15cqw/1.25 Georgia,
-    serif;
+  font: italic 2.15cqw/1.25 var(--gml-sans);
   color: var(--gml-accent);
   max-width: 84cqw;
 }
@@ -80,9 +72,7 @@
   padding-left: 1.3cqw;
 }
 .gml-page blockquote {
-  font:
-    normal 4.1cqw/1.12 Georgia,
-    serif;
+  font: normal 4.1cqw/1.12 var(--gml-sans);
   letter-spacing: -0.025em;
   max-width: 79cqw;
   padding: 2cqw 0 2cqw 2.3cqw;
@@ -93,9 +83,7 @@
   box-shadow: inset 0.35cqw 0 var(--lums-cyan);
 }
 .gml-page .gml-equation {
-  font:
-    normal 3.2cqw/1.15 Georgia,
-    serif;
+  font: normal 3.2cqw/1.15 var(--gml-sans);
   background: var(--gml-ink);
   color: var(--gml-paper);
   padding: 2.6cqw 2cqw;
@@ -126,9 +114,7 @@
 }
 .gml-node text {
   fill: var(--gml-ink);
-  font:
-    700 17px/1 ui-monospace,
-    monospace;
+  font: 700 17px/1 var(--gml-sans);
 }
 .gml-node[data-on="true"] .gml-dot {
   fill: var(--lums-cyan);
@@ -147,12 +133,10 @@
 .gml-page .gml-caption,
 .gml-page .gml-small,
 .gml-page .gml-references {
-  font:
-    normal 1.5cqw/1.3 Arial,
-    sans-serif;
+  font: normal 1.5cqw/1.3 var(--gml-sans);
 }
 .gml-page figcaption b {
-  font-family: Georgia, serif;
+  font-family: var(--gml-sans);
   color: var(--gml-accent);
   font-size: 1.85cqw;
   margin-right: 0.7cqw;
@@ -167,9 +151,7 @@
   margin-top: 1.1cqw;
 }
 .gml-page .gml-actions button {
-  font:
-    600 1.45cqw/1.25 Arial,
-    sans-serif;
+  font: 600 1.45cqw/1.25 var(--gml-sans);
   cursor: pointer;
   padding: 0.58cqw 1.05cqw;
   border-radius: 0.3cqw;
@@ -195,9 +177,7 @@
 }
 .gml-page .gml-actions small,
 .gml-page .gml-readout {
-  font:
-    600 1.35cqw/1.2 ui-monospace,
-    monospace;
+  font: 600 1.35cqw/1.2 var(--gml-sans);
 }
 .gml-page .gml-split {
   display: grid;
@@ -214,9 +194,7 @@
   text-align: center;
 }
 .gml-page h3 {
-  font:
-    normal 2.75cqw/1.12 Georgia,
-    serif;
+  font: 600 2.75cqw/1.12 var(--gml-sans);
   letter-spacing: -0.02em;
 }
 .gml-page .gml-evidence {
@@ -256,9 +234,7 @@
   color: var(--gml-accent);
 }
 .gml-page .gml-terms dd {
-  font:
-    normal 2.2cqw/1.28 Georgia,
-    serif;
+  font: normal 2.2cqw/1.28 var(--gml-sans);
   margin-bottom: 0.8cqw;
 }
 .gml-page .gml-inbox {
@@ -269,15 +245,11 @@
   padding: 1cqw 3cqw;
   border: 1px solid var(--gml-line);
   width: 25cqw;
-  font:
-    normal 1.5cqw/1.2 ui-monospace,
-    monospace;
+  font: normal 1.5cqw/1.2 var(--gml-sans);
 }
 .gml-page .gml-inbox strong {
   display: block;
-  font:
-    normal 7cqw/1.05 Georgia,
-    serif;
+  font: normal 7cqw/1.05 var(--gml-sans);
   text-align: center;
   color: var(--gml-accent);
 }
@@ -294,9 +266,7 @@
 }
 .gml-page .gml-blank {
   color: var(--gml-accent);
-  font:
-    italic 1.7cqw Georgia,
-    serif;
+  font: italic 1.7cqw var(--gml-sans);
 }
 .gml-page.gml-front {
   --gml-paper: var(--lums-blue);
@@ -309,7 +279,7 @@
 }
 .gml-front h1 {
   font-size: 6.7cqw;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
 }
 .gml-cover-grid {
   display: grid;
@@ -318,9 +288,7 @@
   align-items: center;
 }
 .gml-cover-grid .gml-welcome {
-  font:
-    italic 2.5cqw/1.2 Georgia,
-    serif;
+  font: italic 2.5cqw/1.2 var(--gml-sans);
   color: var(--gml-accent);
   margin-bottom: 1.6cqw;
 }
@@ -379,11 +347,13 @@
   padding: 1.6cqw 2cqw;
   background: var(--gml-ink);
   color: var(--gml-paper);
-  font:
-    normal 1.95cqw/1.55 ui-monospace,
-    monospace;
+  font: normal 1.95cqw/1.55 var(--gml-code);
+}
+.gml-page pre code {
+  font-family: var(--gml-code);
 }
 .presentation-shell:has(.gml-page) .notes-panel {
+  font-family: var(--gml-sans);
   background: var(--lums-blue);
   color: var(--gml-white);
   --yellow: var(--lums-cyan);

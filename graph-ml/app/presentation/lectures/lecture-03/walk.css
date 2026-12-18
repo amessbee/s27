@@ -21,11 +21,10 @@
   grid-template-columns: 2cqw 1fr 5.5cqw;
   gap: 1cqw;
   align-items: center;
-  font:
-    600 1.65cqw/1.8 ui-monospace,
-    monospace;
+  font: 600 1.65cqw/1.8 var(--gml-sans);
 }
 .walk-bar output {
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 .walk-track {

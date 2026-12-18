@@ -2,6 +2,8 @@
 /* Course colors sampled from lums.edu.pk/themes/contrib/lums/css/style.css.
    Pair cyan with university blue; use the deeper accent for text on white. */
 :root {
+  --gml-sans: "Helvetica Neue", Arial, sans-serif;
+  --gml-code: "DejaVu Sans Mono", Consolas, monospace;
   --lums-blue: #002581;
   --lums-cyan: #00ceff;
   --lums-ice: #c8eaf8;
@@ -13,6 +15,7 @@ body:has(.course-home) {
   background: var(--lums-blue);
 }
 .course-home {
+  font-family: var(--gml-sans);
   background: var(--gml-white);
   color: var(--lums-blue);
   border-top: 0.35rem solid var(--lums-cyan);

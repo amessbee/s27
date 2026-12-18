@@ -6,9 +6,7 @@
   font-size: 1.7cqw;
 }
 .archive-arrays code {
-  font:
-    2.8cqw/1.25 ui-monospace,
-    monospace;
+  font: 2.8cqw/1.25 var(--gml-code);
   color: var(--gml-accent);
   margin-bottom: 1cqw;
 }
