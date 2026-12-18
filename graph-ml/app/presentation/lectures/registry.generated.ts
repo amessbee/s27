@@ -4,6 +4,7 @@ import * as lecture01 from "./lecture-01/slides";
 import * as lecture02 from "./lecture-02/slides";
 import * as lecture03 from "./lecture-03/slides";
 import * as lecture04 from "./lecture-04/slides";
+import * as lecture05 from "./lecture-05/slides";
 
 const baseLectureDecks = {
   "01": {
@@ -21,6 +22,10 @@ const baseLectureDecks = {
   "04": {
     slides: lecture04.slides,
     renderSlide: lecture04.renderSlide,
+  },
+  "05": {
+    slides: lecture05.slides,
+    renderSlide: lecture05.renderSlide,
   },
 } as const;
 
@@ -56,6 +61,15 @@ export const lectureDecks = {
     deckId: "graph-ml-lecture-04-v1",
     ...composeLectureDeck({
       primary: baseLectureDecks["04"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "05": {
+    deckId: "graph-ml-lecture-05-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["05"],
       includes: [],
       printOptions: [],
     }),

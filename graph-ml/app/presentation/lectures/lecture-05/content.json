@@ -1,0 +1,308 @@
+{
+  "slides": [
+    {
+      "layout": "custom",
+      "scene": "cover",
+      "title": "Who appears beside C?",
+      "timing": "00:00-00:04",
+      "titleFirst": false,
+      "lead": "C and Q share no citation link. Could Q still be a useful clue about C?",
+      "note": "Put the Friday graph on screen and trace Q-P-C with a finger. Last class, we assigned each paper coordinates using eigenvectors of a Laplacian. Today we will give the computer a different kind of evidence: a sequence of paper IDs from a reader moving through the archive. Ask students to vote on whether a paper two links away could ever become a training example for C. Offer a quiet option: jot down yes or no and one condition.\n\nGive pairs ten seconds to name that condition. A route can bring Q and C close together in a reading history. Whether the learner sees them together depends on how many positions it looks on either side. Keep both votes on the board for the window experiment.\n\nBefore class, rehearse the four controls: drawing a walk, moving its center, training on a context and changing the walk bias. For a paper-only version, draw four circles and write six paper IDs on slips. All groups can use the same recorded route after the first draw.",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Trace one route from Q to C. What would a reader remember?"
+    },
+    {
+      "layout": "custom",
+      "scene": "walk",
+      "title": "Draw a DeepWalk route",
+      "timing": "00:04-00:09",
+      "titleFirst": false,
+      "lead": "Start at Q. At each step, draw uniformly from the current paper’s neighbors.",
+      "note": "Name our modeling decision. Friday has all four papers, and we have made each citation traversable in either direction. This is the undirected view from Lecture 4. A directed reader following actual references would eventually need a rule for a paper with no outgoing reference. Here every paper has an exit.\n\nAsk for a confident prediction at Q. Draw once: P is the only choice. At P let the room name all three legal exits, including the return to Q. Each has probability one third. Draw the rest of the six-position route. A repeat is a perfectly good observation; erasing repeated papers would alter the training data. Restart once if time permits. On paper, assign equal faces of a die to each exit.\n\nOur short draw starts at the leaf to make the first move easy. DeepWalk typically starts several truncated walks from each vertex. Each is a separate sequence. Lecture 3 collected arrival frequencies for PageRank. Here we keep the order of the visits, including who occurred beside whom. Turn to a fixed route next so everyone can compare answers. P03: Perozzi, Al-Rfou and Skiena (2014), https://arxiv.org/abs/1403.6652.",
+      "source": "https://arxiv.org/abs/1403.6652",
+      "exerciseId": "draw-walk",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "window",
+      "title": "Slide the window over the route",
+      "timing": "00:09-00:15",
+      "titleFirst": false,
+      "lead": "Choose a center position on the recorded route. Underlined positions supply its contexts.",
+      "note": "Read the six tokens aloud as Q, P, C, B, P, Q. Check each move against the graph. This is one possible trace; the previous live draw can differ. Assign one partner the job of holding the center and the other the job of naming the contexts. Start with C at position 3 and radius one. P and B are the two targets.\n\nBefore selecting radius two, ask partners to predict both new positions. The list in order is Q, P, B, P. Preserve the two appearances of P. They came from different positions and contribute twice to a sum of training terms. Q now supplies a target despite sharing no edge with C. This resolves the opening vote.\n\nSelect the first Q. At radius two, P and C are in range. The window stops at the start of the trace. It never wraps to the other end or enters the next reader's trace. Have students move the center once themselves on their slips. Ask for an ordered pair, with the center named first, before continuing.",
+      "source": "https://arxiv.org/abs/1403.6652",
+      "exerciseId": "walk-window",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "tally",
+      "title": "How many examples fit in six visits?",
+      "timing": "00:15-00:19",
+      "titleFirst": false,
+      "lead": "For each center position, issue one ordered training pair per context position. Count repeated pairs every time.",
+      "note": "Give one side of the room radius one and the other radius two. Each student can count just the contexts of one center and pass the result down an imaginary row. For radius one the six counts are 1, 2, 2, 2, 2, 1. They sum to ten. At radius two the counts are 2, 3, 4, 4, 3, 2, giving eighteen.\n\nAccept a count of five as a productive starting point: there are five one-step transitions. For the symmetric radius-one window each contributes both ordered training directions. At radius two we also see the four pairs of positions two steps apart in both directions, adding eight. Positions determine eligibility even when their paper IDs repeat.\n\nThe exercise fixes a symmetric window for transparent arithmetic. Sampling a smaller effective window or subsampling frequent tokens changes how much evidence each distance contributes. Ask students to record the policy with their counts, since another implementation can otherwise disagree while processing the same graph.",
+      "source": "https://arxiv.org/abs/1403.6652",
+      "columns": [
+        "Window",
+        "Contexts per center, in route order"
+      ],
+      "rows": [
+        [
+          "Radius 1",
+          "1, 2, 2, 2, 2, 1"
+        ],
+        [
+          "Radius 2",
+          "2, 3, 4, 4, 3, 2"
+        ]
+      ],
+      "prompt": "Compare your totals. Where do the extra examples come from?",
+      "answer": "10 pairs become 18. Four distance-two position pairs each contribute both directions.",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "code",
+      "title": "Check the training pairs in Python",
+      "timing": "00:19-00:24",
+      "titleFirst": false,
+      "lead": "The two P visits have different indices. Keep both when building the corpus.",
+      "note": "Ask everyone to find the line that excludes the center. Someone may propose comparing the letters instead of the indices. Test their rule with the tiny walk P, Q, P and radius two. The first P can legitimately predict the last P because it occupies another position. An ID comparison would silently throw away that example.\n\nRun the code or trace it on paper. The outer enumeration assigns the center. The inner enumeration scans this one route for context positions. The first filter removes the center and limits the distance. At radius two the output is 18 and 2. In this trace C appears once. Both (C,P) pairs therefore come from that same center occurrence. Ask which line to change for radius one and predict 10 and 1.\n\nFor a large corpus iterate only over the clipped window bounds rather than scanning a whole walk for every center. Stream pairs one walk at a time. Keep the small implementation visible here because it lets students audit the boundaries and the direction of each pair.",
+      "source": "https://arxiv.org/abs/1403.6652",
+      "code": "walk = [\"Q\", \"P\", \"C\", \"B\", \"P\", \"Q\"]\nw = 2\npairs = [(u, v) for i, u in enumerate(walk)\n         for j, v in enumerate(walk) if 0 < abs(i-j) <= w]\nprint(len(pairs), pairs.count((\"C\", \"P\")))",
+      "prompt": "Which two numbers will print?",
+      "answer": "18 ordered examples, including two copies of (C, P).",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "objective",
+      "title": "Skip-gram predicts the context",
+      "timing": "00:24-00:29",
+      "titleFirst": false,
+      "lead": "Look up a center vector z(C). Score each candidate paper j with a context vector h(j).",
+      "note": "Draw a row for each paper in two small tables. In the first table the row represents a paper acting as a center. In the second it represents the same ID acting as a possible context. For an observed pair (C,P), the dot product of z(C) and h(P) is a score. Exponentiate the scores and divide by their sum to get a probability distribution over the four candidate contexts.\n\nPoint to the numerator and ask what happens if all scores start at zero. Four equal exponentials give probability one quarter each. The loss on this pair is the negative log of the probability assigned to P. Minimizing the sum of these losses rewards distributions that predict the observed contexts. No topic labels enter the objective.\n\nThis is a four-paper, full-softmax illustration of skip-gram. In P03, Perozzi, Al-Rfou and Skiena used hierarchical softmax to make vocabulary-scale predictions tractable. Negative sampling is another training objective and appears in node2vec. Keep the simple probability model for the next demonstration so students can calculate the entire denominator.",
+      "source": "https://arxiv.org/abs/1403.6652",
+      "formula": "Pr(j | C) = exp(z(C) · h(j)) / Σₖ exp(z(C) · h(k))",
+      "prompt": "If all four dot products are zero, what probability does P receive?",
+      "answer": "Each paper starts at 0.25. The loss for observing P is -ln(0.25), about 1.386.",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "train",
+      "title": "Move C one training example at a time",
+      "timing": "00:29-00:37",
+      "titleFirst": false,
+      "lead": "Choose the paper observed beside C. Watch its predicted probability and the two coordinates of C.",
+      "note": "Start at zero and give each table a direction. The context vectors are P=(1,0), B=(-1,0), Q=(0,1) and C=(0,-1). With equal initial probabilities, their mean vector is (0,0). For one observed target, gradient descent on negative log probability adds the target context vector minus the probability-weighted mean context vector. This demo uses learning rate one and freezes the context table to expose the update of C.\n\nAsk a volunteer to call the first pair, (C,P). Press Train on P. C moves to (1,0). The four logits in P,C,B,Q order are 1,0,-1,0. The next prediction assigns about 0.534 to P and 0.072 to B. Invite a partner to explain why probabilities for papers that never appeared in this update also changed. The denominator includes everyone.\n\nReset and let the room train on the four observed contexts in trace order: Q, P, B, P. Stop after each update for a prediction. Order affects these finite stochastic steps. Ordinary training also updates output parameters over many traces; these two numbers are a rehearsal of the mechanism, not a fitted scientific result.",
+      "source": "https://arxiv.org/abs/1403.6652",
+      "exerciseId": "train-context",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "use",
+      "title": "What can the librarian use?",
+      "timing": "00:37-00:41",
+      "titleFirst": false,
+      "lead": "After training, each known paper has a learned center vector. A separate classifier can use that vector alongside its abstract.",
+      "note": "Draw a line between training the embedding and fitting the downstream classifier. On the left place walk pairs and the two learned tables. On the right place abstract features, the exported center rows and the available training labels. A linear classifier can concatenate the abstract features and z(P). Use identical held-out papers when asking whether those extra coordinates help predict a topic.\n\nAsk which quantity students should inspect to answer a context-prediction question. The model trained z(C) against h(P); two center rows need not have the same relationship as a center and its context row. Nearby center representations can be interesting because they predict similar contexts, but a close pair does not certify a shared topic or a direct citation.\n\nReconnect to Lecture 4. A heat return is specified once the snapshot, operator and time are fixed. A learned row also depends on sampled walks, initialization and the optimization path. Avoid interpreting a particular coordinate as an intrinsic degree of the paper. Compare predictions, rankings or downstream performance under a declared protocol.",
+      "source": "https://arxiv.org/abs/1403.6652",
+      "columns": [
+        "Question",
+        "Quantity to inspect"
+      ],
+      "rows": [
+        [
+          "What tends to appear near C?",
+          "Context probabilities from z(C) and h(j)"
+        ],
+        [
+          "Which topic fits P?",
+          "Classifier prediction from abstract features and z(P)"
+        ]
+      ],
+      "prompt": "Which step needs the training papers’ topic labels?",
+      "answer": "The topic classifier uses labels. The walk pairs already supply the embedding targets.",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "memory",
+      "title": "How does node2vec leave P?",
+      "timing": "00:41-00:46",
+      "titleFirst": false,
+      "lead": "A node2vec reader arrived from C. All three exits of P are legal. Classify them by distance from C.",
+      "note": "Draw C-P with an arrow showing the last move, while keeping all citation links traversable both ways. Point at C, B and Q in turn. Their shortest-path distances from the previous paper C are zero, one and two. The distance from the current paper P would be one in every case, so that distance cannot distinguish the options.\n\nGive three students a slip for each exit, or let a single pair label all three. The return candidate receives relative weight 1/p. A neighbor of the previous paper receives weight one. A candidate two away receives 1/q. Unit edge weights keep the arithmetic small. For a weighted graph each bias factor multiplies the weight of the current edge before normalization.\n\nAsk students to predict which parameter can help the leaf Q. A smaller q raises Q's relative weight. A smaller p raises the chance of an immediate return to C. The first step in a walk has no previous node, so the reader uses ordinary transition weights there. The memory begins at the second step. This is the second-order walk introduced in P04 by Grover and Leskovec. P04: Grover and Leskovec (2016), https://arxiv.org/abs/1607.00653.",
+      "source": "https://arxiv.org/abs/1607.00653",
+      "columns": [
+        "Candidate",
+        "Distance from C",
+        "Relative weight"
+      ],
+      "rows": [
+        [
+          "C · return",
+          "0",
+          "1/p"
+        ],
+        [
+          "B · also adjacent to C",
+          "1",
+          "1"
+        ],
+        [
+          "Q · outward",
+          "2",
+          "1/q"
+        ]
+      ],
+      "prompt": "What is the next-step distribution when p = q = 1?",
+      "answer": "Every exit has weight 1. Normalizing gives C, B and Q one third each.",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "bias",
+      "title": "Can Q win half the next visits?",
+      "timing": "00:46-00:52",
+      "titleFirst": false,
+      "lead": "Keep the graph and the arrival C → P fixed. Change the walk rule until the chance of visiting Q is one half.",
+      "note": "Start with p=q=1 and read the equal bars. Give pairs one minute to produce a setting for Q to receive half of all next steps. The simplest choice in these controls is p=1, q=0.5. Relative weights in C,B,Q order are 1,1,2. Their sum is four. Q gets one half and the other exits each get one quarter. The screen displays probabilities, so a sample of four moves need not produce those exact counts.\n\nNow hold q=0.5 and lower p to 0.5. Before clicking, ask for the new denominator. The weights become 2,1,2, so both C and Q receive 0.4. Turning one dial affects every normalized probability. Reset to one and try q=2 to make Q less frequent.\n\nTrace the consequence through the whole lesson. Biased walks change the distribution of visited sequences. Windows made from those sequences change the training pairs, which change the expected learning updates. Low q encourages outward moves when they are available. A leaf with one exit still has just one exit under any positive p and q.",
+      "source": "https://arxiv.org/abs/1607.00653",
+      "exerciseId": "bias-odds",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "compare",
+      "title": "Which neighborhood did we train on?",
+      "timing": "00:52-00:57",
+      "titleFirst": false,
+      "lead": "Two teams claim their embeddings disagree about Q. Work out which change each team made.",
+      "note": "Read the two rows and give pairs time to describe an observable difference before showing the answer. Team A can replay exactly the same six paper IDs. Enlarging the window introduces additional training pairs, including C with Q. Team B must generate new traces under its new q to study the changed sampling distribution. Reweighting the walk rule cannot retroactively change the IDs on a saved tape.\n\nWith p=q=1, an unweighted node2vec transition coincides with the uniform neighbor transition. Pinning down that special case makes a good sampler sanity check. The two full training pipelines can still differ in loss implementation, walk budgets, preprocessing or seeds. Reproduce a transition distribution first and a downstream result second.\n\nPropose a matched test on a real archive. Give both teams the same node starts, walk length, number of walks, window, embedding dimension, objective and compute budget while varying the bias. Use repeated seeds and the same downstream splitter and classifier. The two finite corpora may differ by chance even when the settings are identical.",
+      "source": "https://arxiv.org/abs/1607.00653",
+      "columns": [
+        "Team",
+        "Change"
+      ],
+      "rows": [
+        [
+          "A",
+          "Replay the saved route with radius 2 instead of 1."
+        ],
+        [
+          "B",
+          "Keep radius 1. Lower q and sample fresh routes."
+        ]
+      ],
+      "prompt": "Which team can produce a new training pair without drawing another walk?",
+      "answer": "Team A changes the window on existing visits. Team B changes how future visits are sampled.",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "cutoff",
+      "title": "Can Monday’s model use Q?",
+      "timing": "00:57-01:02",
+      "titleFirst": false,
+      "lead": "On Monday the archive contains P, C and B. Q first appears on Friday. Predict P’s topic at its Monday cutoff.",
+      "note": "Appoint one student the keeper of the calendar. Offer a tempting shortcut: generate Friday walks, delete the labels of future papers, and evaluate P as if it were Monday. Invite the calendar keeper to point out the first illegal action. Q can influence sequences and gradient updates without supplying any labels. Even deleting Q from the exported table leaves its influence in P's learned row.\n\nBuild the permitted Monday graph first, then sample walks and fit embeddings. In a transductive experiment on that snapshot P may have a center row while its evaluation label stays masked. A separate setting asks for a prediction on an ID that did not exist during fitting. A plain embedding lookup has no trained row for that new paper. Declare a text-only fallback, or specify a retraining or inductive policy consistent with the prediction time.\n\nFor the downstream test use identical held-out papers, the same text baseline, a training-only tuning procedure and a declared metric. A comparison on the four toy papers teaches the audit but cannot estimate predictive performance reliably. Ask partners what timestamp and graph construction code they would need to reproduce the real comparison.",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "columns": [
+        "Proposed feature",
+        "Information used"
+      ],
+      "rows": [
+        [
+          "Abstract of P",
+          "Text available at the Monday cutoff"
+        ],
+        [
+          "Monday embedding of P",
+          "Walks over P, C, B"
+        ],
+        [
+          "Friday embedding of P",
+          "Walks may include Q"
+        ]
+      ],
+      "prompt": "Would hiding Q’s label repair the Friday feature?",
+      "answer": "Q’s edges already affected the walks. Rebuild the corpus and embeddings from Monday’s snapshot.",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "descriptors",
+      "title": "What if the unit changes to a whole graph?",
+      "timing": "01:02-01:06",
+      "titleFirst": false,
+      "lead": "A librarian might compare entire archives. Week 3 also studies statistical descriptions of a graph.",
+      "note": "Use the unit of prediction to distinguish the next set of readings. DeepWalk and node2vec give rows for individual papers. For two whole archives, a designer must decide how to aggregate node rows or construct graph-level statistics. Coordinates fitted separately can be arbitrarily rotated. Direct coordinate comparisons across independent fits therefore require extra care.\n\nRead the three questions on screen aloud. P05 explores estimating graph descriptors with limited memory as edges arrive. P07 studies a distributed representation based on graph statistical properties. P08 uses the Kirchhoff index, built from effective resistances. Draw Q-P as a single wire and compare it to C-B, where a second route goes through P. Parallel routes are part of what resistance can register. Detailed algorithms belong in the statistical-representation discussion later this week.\n\nAsk which quantity a graph relabeling should preserve. Counts of a particular pattern or a resistance sum have a clear invariance target. A student who wants a quick node-level baseline today can start with degree or last week's heat return at a declared time. Keep the feature and the label on the same unit.",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "columns": [
+        "Reading",
+        "Question for the archive"
+      ],
+      "rows": [
+        [
+          "P05 · streaming descriptors",
+          "What patterns can we estimate as citations arrive?"
+        ],
+        [
+          "P07 · distributed graph statistics",
+          "What can separate workers measure and combine?"
+        ],
+        [
+          "P08 · effective resistance",
+          "How do alternative routes change a graph summary?"
+        ]
+      ]
+    },
+    {
+      "layout": "custom",
+      "scene": "studio",
+      "title": "Design a comparison you can afford",
+      "timing": "01:06-01:12",
+      "titleFirst": false,
+      "lead": "Week 3 project studio: draft your provisional question and feasibility check. Choose five distinct focal papers with your partner.",
+      "note": "Give pairs two minutes to make a question specific enough to fail. An example is whether adding Monday walk embeddings improves macro-F1 over abstract features on the same held-out papers. A controlled extension compares uniform walks with one declared node2vec bias while fixing the window and training recipe. Welcome a null result if the comparison can explain what it tested.\n\nGive them two more minutes to price their first run. With 100 starting nodes, five walks per start and 20 positions per walk, they will record 10,000 visits. Identify an accessible dataset, available dates and labels, a small pilot, a baseline, the metric and the split. Ask a neighbor to name one reason that plan might be infeasible and offer a smaller pilot. This is a feasibility estimate, not a measured runtime.\n\nUse the final minutes to map five distinct focal papers to the portfolio engagements. The five papers listed for this week are reading options; pairs choose a feasible portfolio across the course. P03 or P04 may anchor a reproduction or matched comparison. The course schedule calls for submitting the provisional question and feasibility check this week. In the optional Saturday lab, partners can generate a tiny corpus and check its counts together.",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "columns": [
+        "Bring to your partner",
+        "A checkable detail"
+      ],
+      "rows": [
+        [
+          "Question and comparator",
+          "What will vary? What will stay fixed?"
+        ],
+        [
+          "Feasibility",
+          "Available data, cutoff, split, metric and size of first run"
+        ],
+        [
+          "Portfolio",
+          "Five distinct focal papers and an experiment each can support"
+        ]
+      ],
+      "exerciseId": "week-three-studio",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "exit",
+      "title": "Give Q a training receipt",
+      "timing": "01:12-01:15",
+      "titleFirst": false,
+      "lead": "Hand a partner one example they can check against the six visits: Q, P, C, B, P, Q.",
+      "note": "Give everyone forty seconds to fill the three blanks. Accept: center C at position three predicts Q at position one when the radius is two. There are two steps between the positions. The example is possible on Friday's undirected snapshot and impossible on the Monday graph because Q is absent. Ask a partner to verify the positions and the cutoff without looking at the screen.\n\nAsk for one final prediction about a new reader. Conditional on arriving at P from C, decreasing q from one to one half with p fixed at one changes Q's next-step probability from one third to one half. A single future trace could still miss Q. This separates an observation from a statement about the sampling law.\n\nCollect a sentence from a quiet table or let it be written on the way out. Use the distinction in the next class: if the project cares about an entire graph, which information survives a streaming, distributed or resistance-based summary? The walk pair and its snapshot are enough evidence for today's receipt.",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "quote": "My center was ___. Its context was ___ at distance ___ along the walk.",
+      "prompt": "Which snapshot and window make your receipt possible?"
+    }
+  ]
+}

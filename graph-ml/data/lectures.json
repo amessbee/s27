@@ -46,5 +46,17 @@
     "includesTeachingTeam": false,
     "legacySources": [],
     "pdf": "/handouts/lecture-04.pdf"
+  },
+  {
+    "id": "05",
+    "slug": "lecture-05",
+    "title": "Who appears beside C?",
+    "subtitle": "DeepWalk, skip-gram and node2vec",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 15,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-05.pdf"
   }
 ]
