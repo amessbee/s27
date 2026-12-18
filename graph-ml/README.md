@@ -1,6 +1,6 @@
 # CS4308 Graph Machine Learning
 
-This is a course for Presenter 1.0.1. The first four lectures run for 75 minutes each. Lecture 04, *How far does a paper reach?*, closes week two with Laplacians, spectral embeddings and multiscale descriptors. Students can do every activity from their seats, with paper or a partner. The presenter operates the on-screen experiments.
+This is a course for Presenter 1.0.3. The first four lectures run for 75 minutes each. Lecture 04, *How far does a paper reach?*, closes week two with Laplacians, spectral embeddings and multiscale descriptors. Students can do every activity from their seats, with paper or a partner. The presenter operates the on-screen experiments.
 
 ## Teach
 
