@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make message passing fail on purpose | CS4308 practice</title><link rel="stylesheet" href="reader.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="mast"><b>CS4308 / Graph Machine Learning</b><nav><a href="index.html">All weeks</a> <a class="download" download href="week-07.ipynb">Download .ipynb</a></nav></div></header>
+<div class="reader"><aside><nav aria-label="Notebook sections"><b>In this notebook</b><ul><li><a href="#cell-id=w07-cell-04">1. Trace indistinguishable inboxes (40 min)</a></li><li><a href="#cell-id=w07-cell-06">2. Repair the collision (55 min)</a></li><li><a href="#cell-id=w07-cell-08">3. Measure a bottleneck (70 min)</a></li><li><a href="#cell-id=w07-cell-10">4. Audit the evaluation claim (45 min)</a></li><li><a href="#cell-id=w07-cell-12">Lab record</a></li></ul></nav></aside><main id="main"><p class="week">Week 07 / Practice</p><div class="cell border-box-sizing text_cell rendered" id="cell-id=w07-cell-01"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="Make-message-passing-fail-on-purpose">Make message passing fail on purpose<a class="anchor-link" href="#Make-message-passing-fail-on-purpose">¶</a></h1><p>Find an exact collision, fix one example, then measure the separate problem of a distant signal becoming tiny.</p>
+<p><strong>Working time:</strong> 210 minutes (3 hours 30 minutes). The four time budgets include implementation, debugging, discussion and writing.</p>
+<p><strong>Run locally:</strong> Download the notebook, open it in JupyterLab with a Python 3 kernel, and run cells from the top. The only additional Python package is NumPy. All datasets are included or generated from the displayed seeds. Add code and Markdown cells beneath each task.</p>
+<p>The graphs below contain six nodes and six edges. Their connectivity differs even though each node has two neighbors.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w07-cell-02">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">adjacency</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">edges</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">a</span>
+<span class="n">ring</span> <span class="o">=</span> <span class="n">adjacency</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="p">[(</span><span class="n">i</span><span class="p">,(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">%</span><span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)])</span>
+<span class="n">twins</span> <span class="o">=</span> <span class="n">adjacency</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">),(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">),(</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">),(</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"degree vectors:"</span><span class="p">,</span> <span class="n">ring</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">twins</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>degree vectors: [2. 2. 2. 2. 2. 2.] [2. 2. 2. 2. 2. 2.]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w07-cell-03"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><strong>Reading bench.</strong> <a href="https://arxiv.org/abs/1810.00826">P19 How Powerful are Graph Neural Networks?</a> · <a href="https://arxiv.org/abs/2006.05205">P25 On the Bottleneck of Graph Neural Networks and its Practical Implications</a> · <a href="https://doi.org/10.1137/1.9781611978742.5">P26 Control-based Conditions for Graph Distinguishability</a></p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w07-cell-04"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="1.-Trace-indistinguishable-inboxes-(40-min)">1. Trace indistinguishable inboxes (40 min)<a class="anchor-link" href="#1.-Trace-indistinguishable-inboxes-(40-min)">¶</a></h2><ol>
+<li><p>Use all-one node features. Apply h_new = h + A@h for four rounds and log every node value and graph sum.</p>
+</li>
+<li><p>Prove by induction why these graphs remain tied under any shared deterministic multiset update starting from identical features. List all assumptions.</p>
+</li>
+<li><p>Permute the IDs in one graph. Add a misleading ID feature, then explain why the apparent separation has lost relabeling invariance.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Node values progress 1,3,9,27,81. Both graph sums equal 54 after round two.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w07-cell-05">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first round:"</span><span class="p">,</span> <span class="n">h</span> <span class="o">+</span> <span class="n">ring</span> <span class="o">@</span> <span class="n">h</span><span class="p">)</span>
+<span class="c1"># Build a trace for both graphs through round four.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>first round: [3. 3. 3. 3. 3. 3.]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w07-cell-06"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="2.-Repair-the-collision-(55-min)">2. Repair the collision (55 min)<a class="anchor-link" href="#2.-Repair-the-collision-(55-min)">¶</a></h2><ol>
+<li><p>Implement node triangle counts by explicit neighbor intersections. Check with diag(A³)/2 for simple undirected graphs.</p>
+</li>
+<li><p>Compare a readout using degree, degree plus triangles, and degree plus a random ID. Evaluate stability under at least 20 permutations.</p>
+</li>
+<li><p>Find another graph pair where triangle counts and degrees still coincide. Try a 12-cycle and two 6-cycles. Propose one feature that distinguishes them and explain its cost.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Triangle counts are one per node on the twins and zero on the ring. The 12-node alternative has zero triangles in both graphs.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w07-cell-07">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">triangle_reference</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">a</span> <span class="o">@</span> <span class="n">a</span> <span class="o">@</span> <span class="n">a</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">triangle_reference</span><span class="p">(</span><span class="n">twins</span><span class="p">))</span>
+<span class="c1"># Implement an independent local counter and verify both fixtures.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>[1. 1. 1. 1. 1. 1.]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w07-cell-08"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="3.-Measure-a-bottleneck-(70-min)">3. Measure a bottleneck (70 min)<a class="anchor-link" href="#3.-Measure-a-bottleneck-(70-min)">¶</a></h2><ol>
+<li><p>Build two cliques of size k joined by one bridge. Put a unit signal at a nonbridge vertex and average over closed neighborhoods for T rounds.</p>
+</li>
+<li><p>Measure the influence at a fixed nonbridge vertex on the far side for k=4,8,16 and T=1..10. Compare with a graph having an extra cross-edge. Keep the initial signal fixed.</p>
+</li>
+<li><p>Record first arrival and amplitude after arrival. Derive the influence as an entry of the mean-transition matrix raised to T. Discuss distance, dilution, and why this test alone cannot isolate all mechanisms of oversquashing.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Before the shortest-path distance, influence is exactly zero. A small nonzero value after arrival is a different observation.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w07-cell-09">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">barbell</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">combinations</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="mi">2</span><span class="p">))</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">combinations</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="mi">2</span><span class="o">*</span><span class="n">k</span><span class="p">),</span><span class="mi">2</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">adjacency</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">k</span><span class="p">,</span> <span class="n">edges</span> <span class="o">+</span> <span class="p">[(</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">k</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"bridge endpoints in k=4:"</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="c1"># Compare source 0 and receiver 2*k-1 before and after a second cross-edge.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>bridge endpoints in k=4: (3, 4)
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w07-cell-10"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="4.-Audit-the-evaluation-claim-(45-min)">4. Audit the evaluation claim (45 min)<a class="anchor-link" href="#4.-Audit-the-evaluation-claim-(45-min)">¶</a></h2><ol>
+<li><p>Generate balanced families of rings and triangle unions at several sizes. Hold out entire graph instances and evaluate a degree-only and triangle-aware graph classifier.</p>
+</li>
+<li><p>Compare that protocol to one with class correlated with size. Write the confusion matrices and identify a shortcut the model could learn.</p>
+</li>
+<li><p>Design a midterm question asking when neighbor averaging helps under homophily. Provide two counterexamples and a marking guide with assumptions.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Every held-out size in the balanced experiment should contain both classes; graph labels belong to whole instances.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w07-cell-11">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">24</span><span class="p">]</span>
+<span class="c1"># Make a balanced size-by-class table before sampling your train/test IDs.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w07-cell-12"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Lab-record">Lab record<a class="anchor-link" href="#Lab-record">¶</a></h2><p>Hand in an induction, a relabeling test, an influence-by-depth table and a split audit.</p>
+<p>Save a copy with your code, outputs and interpretation. Restart the kernel and run all cells before sharing it with a partner.</p>
+</div>
+</div>
+</div>
+</main></div></body></html>

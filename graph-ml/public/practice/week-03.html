@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn from a reader’s route | CS4308 practice</title><link rel="stylesheet" href="reader.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="mast"><b>CS4308 / Graph Machine Learning</b><nav><a href="index.html">All weeks</a> <a class="download" download href="week-03.ipynb">Download .ipynb</a></nav></div></header>
+<div class="reader"><aside><nav aria-label="Notebook sections"><b>In this notebook</b><ul><li><a href="#cell-id=w03-cell-04">1. Sample and count contexts (40 min)</a></li><li><a href="#cell-id=w03-cell-06">2. Fit two embedding tables (55 min)</a></li><li><a href="#cell-id=w03-cell-08">3. Change the meaning of a neighbor (70 min)</a></li><li><a href="#cell-id=w03-cell-10">4. Test a structural alternative (45 min)</a></li><li><a href="#cell-id=w03-cell-12">Lab record</a></li></ul></nav></aside><main id="main"><p class="week">Week 03 / Practice</p><div class="cell border-box-sizing text_cell rendered" id="cell-id=w03-cell-01"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="Learn-from-a-reader%E2%80%99s-route">Learn from a reader’s route<a class="anchor-link" href="#Learn-from-a-reader%E2%80%99s-route">¶</a></h1><p>When can two papers with no direct link become a positive pair? Train a small embedding, then change only the sampler.</p>
+<p><strong>Working time:</strong> 210 minutes (3 hours 30 minutes). The four time budgets include implementation, debugging, discussion and writing.</p>
+<p><strong>Run locally:</strong> Download the notebook, open it in JupyterLab with a Python 3 kernel, and run cells from the top. The only additional Python package is NumPy. All datasets are included or generated from the displayed seeds. Add code and Markdown cells beneath each task.</p>
+<p>Begin with the Friday undirected graph. Use row order P,C,B,Q throughout.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w03-cell-02">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"P"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"Q"</span><span class="p">]</span>
+<span class="n">links</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">citing</span><span class="p">,</span> <span class="n">cited</span> <span class="ow">in</span> <span class="n">links</span><span class="p">:</span>
+    <span class="n">D</span><span class="p">[</span><span class="n">citing</span><span class="p">,</span> <span class="n">cited</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">D</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows:"</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="s2">"  undirected degrees:"</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>rows: ['P', 'C', 'B', 'Q']   undirected degrees: [3. 2. 2. 1.]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w03-cell-03"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><strong>Reading bench.</strong> <a href="https://arxiv.org/abs/1403.6652">P03 DeepWalk: Online Learning of Social Representations</a> · <a href="https://arxiv.org/abs/1607.00653">P04 node2vec: Scalable Feature Learning for Networks</a> · <a href="https://doi.org/10.1016/j.neucom.2020.12.075">P08 NetKI: A Kirchhoff Index Based Statistical Graph Embedding in Nearly Linear Time</a></p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w03-cell-04"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="1.-Sample-and-count-contexts-(40-min)">1. Sample and count contexts (40 min)<a class="anchor-link" href="#1.-Sample-and-count-contexts-(40-min)">¶</a></h2><ol>
+<li><p>Write a uniform walk sampler with a seeded generator and a fixed length. Sample five walks from every paper. Verify every consecutive pair is adjacent.</p>
+</li>
+<li><p>Build ordered center-context pairs with clipped symmetric windows of radii one and two. Preserve repeated IDs at different positions.</p>
+</li>
+<li><p>Compare observed counts from a short corpus with 100 times as many walks. Use three seeds and report the frequency of the nonedge (C,Q).</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> The fixed trace yields 10 pairs at radius 1 and 18 at radius 2. At radius 2, (C,P) occurs twice.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w03-cell-05">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">trace</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">])</span>
+<span class="c1"># Write pairs(trace, radius), then use Counter to tally the corpus.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>['Q', 'P', 'C', 'B', 'P', 'Q']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w03-cell-06"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="2.-Fit-two-embedding-tables-(55-min)">2. Fit two embedding tables (55 min)<a class="anchor-link" href="#2.-Fit-two-embedding-tables-(55-min)">¶</a></h2><ol>
+<li><p>Initialize two 4-by-2 tables with small seeded random entries. For each observed pair use stable full softmax over context rows and negative log probability.</p>
+</li>
+<li><p>Derive and implement one gradient step on the center row and all context rows. Copy the old center before updating the context table.</p>
+</li>
+<li><p>Check a derivative numerically with a centered finite difference. Train for several epochs; plot or tabulate mean loss and compare to uniform predictions.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Uniform loss is ln(4). For a positive context j the derivative with respect to logits is probabilities minus one_hot(j).</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w03-cell-07">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">Z</span><span class="p">,</span> <span class="n">H</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">probs</span><span class="p">(</span><span class="n">center</span><span class="p">):</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">H</span> <span class="o">@</span> <span class="n">Z</span><span class="p">[</span><span class="n">center</span><span class="p">]</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">scores</span> <span class="o">-</span> <span class="n">scores</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">e</span> <span class="o">/</span> <span class="n">e</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">probs</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="c1"># Implement update(center, context, rate) and a gradient check.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>[0.251 0.249 0.252 0.248]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w03-cell-08"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="3.-Change-the-meaning-of-a-neighbor-(70-min)">3. Change the meaning of a neighbor (70 min)<a class="anchor-link" href="#3.-Change-the-meaning-of-a-neighbor-(70-min)">¶</a></h2><ol>
+<li><p>Implement the second-order node2vec step on this unweighted graph. Give a return weight 1/p, a neighbor of the previous paper weight 1, and an outward candidate weight 1/q.</p>
+</li>
+<li><p>At C→P, compare exact and empirical next-step probabilities for 10,000 draws under three settings. Quote a sampling uncertainty for Q.</p>
+</li>
+<li><p>Train embeddings on uniform and biased corpora with matched starts, lengths, radius, dimension, epochs and seeds. Report context loss on one fixed held-out set of walks, plus model rankings for Q. Explain whose distribution that held-out set represents.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> For p=1,q=0.5, exits C,B,Q have probabilities 0.25,0.25,0.50. Generate train and validation walks with separate random streams.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w03-cell-09">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">previous</span><span class="p">,</span> <span class="n">current</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">current</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">ids</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">])</span>
+<span class="c1"># Normalize your weights and compare observed proportions across seeds.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>['C', 'B', 'Q']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w03-cell-10"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="4.-Test-a-structural-alternative-(45-min)">4. Test a structural alternative (45 min)<a class="anchor-link" href="#4.-Test-a-structural-alternative-(45-min)">¶</a></h2><ol>
+<li><p>Compute effective resistances R(i,j) from L’s pseudoinverse using diagonal_i + diagonal_j - 2*entry_ij. Verify Q-P and C-B by hand.</p>
+</li>
+<li><p>Compare resistance and one learned similarity for all six unordered pairs. Try another seed; compare pair rankings rather than raw axes.</p>
+</li>
+<li><p>Draft a provisional project question and feasibility estimate. With your partner identify five distinct focal papers across the portfolio and one executable claim for a first reproduction.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Q-P is a single unit bridge with resistance 1. C-B has a parallel two-edge route and resistance 2/3.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w03-cell-11">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">Lplus</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">-</span><span class="n">A</span><span class="p">)</span>
+<span class="c1"># Build the resistance matrix and rank pairs; log the embedding seed.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w03-cell-12"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Lab-record">Lab record<a class="anchor-link" href="#Lab-record">¶</a></h2><p>Keep your sampler tests, one gradient check, a matched comparison table and the question/feasibility note.</p>
+<p>Save a copy with your code, outputs and interpretation. Restart the kernel and run all cells before sharing it with a partner.</p>
+</div>
+</div>
+</div>
+</main></div></body></html>

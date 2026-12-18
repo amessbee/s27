@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer a representation to a new archive | CS4308 practice</title><link rel="stylesheet" href="reader.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="mast"><b>CS4308 / Graph Machine Learning</b><nav><a href="index.html">All weeks</a> <a class="download" download href="week-09.ipynb">Download .ipynb</a></nav></div></header>
+<div class="reader"><aside><nav aria-label="Notebook sections"><b>In this notebook</b><ul><li><a href="#cell-id=w09-cell-04">1. Price an edge stream (40 min)</a></li><li><a href="#cell-id=w09-cell-06">2. Create a contrastive pair (55 min)</a></li><li><a href="#cell-id=w09-cell-08">3. Run the transfer test (70 min)</a></li><li><a href="#cell-id=w09-cell-10">4. Defend reproduction two (45 min)</a></li><li><a href="#cell-id=w09-cell-12">Lab record</a></li></ul></nav></aside><main id="main"><p class="week">Week 09 / Practice</p><div class="cell border-box-sizing text_cell rendered" id="cell-id=w09-cell-01"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="Transfer-a-representation-to-a-new-archive">Transfer a representation to a new archive<a class="anchor-link" href="#Transfer-a-representation-to-a-new-archive">¶</a></h1><p>Profile a sparse stream, learn from two views of the same paper, and test what transfers to a second archive.</p>
+<p><strong>Working time:</strong> 210 minutes (3 hours 30 minutes). The four time budgets include implementation, debugging, discussion and writing.</p>
+<p><strong>Run locally:</strong> Download the notebook, open it in JupyterLab with a Python 3 kernel, and run cells from the top. The only additional Python package is NumPy. All datasets are included or generated from the displayed seeds. Add code and Markdown cells beneath each task.</p>
+<p>Use synthetic archives with the same three feature meanings and different citation preferences. Report transfer to an untouched target.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w09-cell-02">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">perf_counter</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">collection</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">same</span><span class="o">=</span><span class="mf">0.75</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Synthetic papers in publication order; row i can cite only earlier rows."""</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">topic</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">text</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">topic</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">cites</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">topic</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">topic</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">same</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">same</span><span class="p">)</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">weights</span><span class="o">/</span><span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">cites</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">text</span><span class="p">,</span> <span class="n">topic</span><span class="p">,</span> <span class="n">cites</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cites</span> <span class="o">=</span> <span class="n">collection</span><span class="p">()</span>
+<span class="n">train</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">120</span><span class="p">)])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">centroid_predictions</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">evaluate</span><span class="p">):</span>
+    <span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">features</span><span class="p">[</span><span class="n">fit</span><span class="p">][</span><span class="n">labels</span><span class="p">[</span><span class="n">fit</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">features</span><span class="p">[</span><span class="n">evaluate</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">centers</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text-only validation accuracy:"</span><span class="p">,</span> <span class="p">(</span><span class="n">centroid_predictions</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">train</span><span class="p">,</span> <span class="n">valid</span><span class="p">)</span> <span class="o">==</span> <span class="n">y</span><span class="p">[</span><span class="n">valid</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>text-only validation accuracy: 0.8
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w09-cell-03"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><strong>Reading bench.</strong> <a href="https://doi.org/10.1145/3591468">P09 Computing Graph Descriptors on Edge Streams</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/57faf5642eb06e0602b95f6aa989b38a-Abstract-Conference.html">P27 One For All: Towards Training One Graph Model For All Classification Tasks</a> · <a href="https://doi.org/10.23919/ACC60939.2024.10644876">P30 Control-Based Graph Embeddings with Data Augmentation for Contrastive Learning</a> · <a href="https://doi.org/10.1007/978-3-031-82427-2_8">P31 Learning Backbones: Sparsifying Graphs Through Zero Forcing for Effective Graph-Based Learning</a></p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w09-cell-04"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="1.-Price-an-edge-stream-(40-min)">1. Price an edge stream (40 min)<a class="anchor-link" href="#1.-Price-an-edge-stream-(40-min)">¶</a></h2><ol>
+<li><p>Write an iterator yielding three older references for each paper after the first three. Generate directly from a seeded RNG without building a dense matrix.</p>
+</li>
+<li><p>Maintain exact in-degree and a reservoir of k edges in one pass. Compare estimated degree histograms from the sample to the full stream for k=100,500,2000.</p>
+</li>
+<li><p>Profile time and peak Python allocations at 1,000, 5,000 and 20,000 nodes. Explain which maintained quantities grow with nodes, edges and reservoir size.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> A reservoir contains exactly min(k, edges_seen) edges. Sampling probabilities in a uniform final reservoir are equal across arrivals.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w09-cell-05">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">edge_stream</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">11</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="nb">min</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="n">i</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">edge_stream</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+<span class="c1"># Run independent streams with identical seeds when checking an estimate.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>[(1, 0), (2, 1), (2, 0), (3, 0), (3, 2), (3, 1)]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w09-cell-06"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="2.-Create-a-contrastive-pair-(55-min)">2. Create a contrastive pair (55 min)<a class="anchor-link" href="#2.-Create-a-contrastive-pair-(55-min)">¶</a></h2><ol>
+<li><p>Make two feature views per training node by independently dropping 10% of feature entries and perturbing its neighbor mean. Keep identities to define positives.</p>
+</li>
+<li><p>Implement a linear encoder and row normalization. Build cosine-similarity logits between the two batches at temperature 0.2; match diagonal pairs using cross-entropy.</p>
+</li>
+<li><p>Train the small projection by finite-difference gradients or autograd. Compare with a rank-one collapsed embedding and with shuffled positives. Record loss and matched-pair retrieval.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Uniform logits over B candidates give loss ln(B). Identity matches never consume topic labels.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w09-cell-07">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">train</span><span class="p">[:</span><span class="mi">24</span><span class="p">]]</span>
+<span class="n">view1</span> <span class="o">=</span> <span class="n">batch</span> <span class="o">*</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">.1</span><span class="p">)</span>
+<span class="n">view2</span> <span class="o">=</span> <span class="n">batch</span> <span class="o">*</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">.1</span><span class="p">)</span>
+<span class="n">W</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1"># Add graph context; keep each pair of views fixed during a gradient check.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w09-cell-08"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="3.-Run-the-transfer-test-(70-min)">3. Run the transfer test (70 min)<a class="anchor-link" href="#3.-Run-the-transfer-test-(70-min)">¶</a></h2><ol>
+<li><p>Train a projection and a labeled readout only on a source archive. Fit source-only feature scaling. Create three independent target archives at same=0.55 with the helper.</p>
+</li>
+<li><p>Compare raw text, a fixed neighbor mean and your pretrained representation with identical labeled source budgets. Report source validation and target accuracy; then add a separately labeled few-shot condition.</p>
+</li>
+<li><p>Change one axis of shift at a time: citation preference, text noise or feature channel order. Describe the assumption needed to align channels. Position your small encoder relative to OFA or GraphAny using one specific difference.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Zero-shot runs use no target labels for tuning or fitting. A few-shot run reports exactly how many target labels it consumed.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w09-cell-09">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">target_X</span><span class="p">,</span><span class="n">target_y</span><span class="p">,</span><span class="n">target_cites</span> <span class="o">=</span> <span class="n">collection</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="mi">101</span><span class="p">,</span><span class="n">same</span><span class="o">=</span><span class="mf">.55</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"target edges:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">target_cites</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="c1"># Freeze the source model before inspecting target labels for scoring.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>target edges: 354
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w09-cell-10"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="4.-Defend-reproduction-two-(45-min)">4. Defend reproduction two (45 min)<a class="anchor-link" href="#4.-Defend-reproduction-two-(45-min)">¶</a></h2><ol>
+<li><p>Choose one claim from a scaling or transfer paper. Report the reference metric and your observed result with scale and dataset clearly recorded.</p>
+</li>
+<li><p>Prepare a runtime-versus-edges table including preprocessing, sparsity and three repeats. State what was excluded from timing.</p>
+</li>
+<li><p>Have each partner explain one transfer failure and one resource bottleneck. Record a falsifying test and a smaller rerunnable command.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Avoid dense allocation in the largest streaming experiment. Inspect the maximum allocated shape or measured peak memory.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w09-cell-11">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">profile</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># append (n, edges, k, elapsed_seconds, peak_bytes) per run</span>
+<span class="c1"># Include a seed and machine description with the final table.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w09-cell-12"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Lab-record">Lab record<a class="anchor-link" href="#Lab-record">¶</a></h2><p>Deliver the stream profile, self-supervised sanity checks, a frozen-model transfer table and the defense record.</p>
+<p>Save a copy with your code, outputs and interpretation. Restart the kernel and run all cells before sharing it with a partner.</p>
+</div>
+</div>
+</div>
+</main></div></body></html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does a graph token remember? | CS4308 practice</title><link rel="stylesheet" href="reader.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="mast"><b>CS4308 / Graph Machine Learning</b><nav><a href="index.html">All weeks</a> <a class="download" download href="week-10.ipynb">Download .ipynb</a></nav></div></header>
+<div class="reader"><aside><nav aria-label="Notebook sections"><b>In this notebook</b><ul><li><a href="#cell-id=w10-cell-04">1. Tokenize the same archive twice (40 min)</a></li><li><a href="#cell-id=w10-cell-06">2. Bias a global attention head (55 min)</a></li><li><a href="#cell-id=w10-cell-08">3. Find a useful encoding (70 min)</a></li><li><a href="#cell-id=w10-cell-10">4. Register two pilot analyses (45 min)</a></li><li><a href="#cell-id=w10-cell-12">Lab record</a></li></ul></nav></aside><main id="main"><p class="week">Week 10 / Practice</p><div class="cell border-box-sizing text_cell rendered" id="cell-id=w10-cell-01"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="What-does-a-graph-token-remember?">What does a graph token remember?<a class="anchor-link" href="#What-does-a-graph-token-remember?">¶</a></h1><p>Give a transformer paper tokens and discover which structural clues it needs to distinguish two archives.</p>
+<p><strong>Working time:</strong> 210 minutes (3 hours 30 minutes). The four time budgets include implementation, debugging, discussion and writing.</p>
+<p><strong>Run locally:</strong> Download the notebook, open it in JupyterLab with a Python 3 kernel, and run cells from the top. The only additional Python package is NumPy. All datasets are included or generated from the displayed seeds. Add code and Markdown cells beneath each task.</p>
+<p>Build a single attention head in NumPy. Keep attention scores, token features and graph labels separately inspectable.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w10-cell-02">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"P"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"Q"</span><span class="p">]</span>
+<span class="n">links</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">citing</span><span class="p">,</span> <span class="n">cited</span> <span class="ow">in</span> <span class="n">links</span><span class="p">:</span>
+    <span class="n">D</span><span class="p">[</span><span class="n">citing</span><span class="p">,</span> <span class="n">cited</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">D</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows:"</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="s2">"  undirected degrees:"</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>rows: ['P', 'C', 'B', 'Q']   undirected degrees: [3. 2. 2. 1.]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w10-cell-03"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><strong>Reading bench.</strong> <a href="https://doi.org/10.1109/OJCSYS.2025.3599371">P23 Feature Construction Using Network Control Theory and Rank Encoding for Graph Machine Learning</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/fa1ef43326cfb8a808c0649708187f2a-Abstract-Conference.html">P39 Relational Graph Transformer</a> · <a href="https://arxiv.org/abs/2106.05234">P40 Do Transformers Really Perform Bad for Graph Representation?</a> · <a href="https://arxiv.org/abs/2205.12454">P41 Recipe for a General, Powerful, Scalable Graph Transformer</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2c0781f2ed2d8054d4f27a19bd8c380b-Abstract-Conference.html">P44 Graph Tokenization for Bridging Graphs and Transformers</a></p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w10-cell-04"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="1.-Tokenize-the-same-archive-twice-(40-min)">1. Tokenize the same archive twice (40 min)<a class="anchor-link" href="#1.-Tokenize-the-same-archive-twice-(40-min)">¶</a></h2><ol>
+<li><p>Use one token per paper with an identical scalar feature. Build a second tokenizer adding degree and a declared structural feature such as triangle count. Compare vocabulary and tensor shapes.</p>
+</li>
+<li><p>Implement all-pairs shortest-path distance by BFS. Specify a special bucket for disconnected pairs.</p>
+</li>
+<li><p>Permute IDs and test that both token rows and the distance matrix permute consistently. Construct two graphs with identical degrees but different triangle counts.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Distance Q-C is 2. Isolated pairs require their own code so they do not look like distance zero.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w10-cell-05">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">perm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">tokens</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">perm</span><span class="p">,</span><span class="n">perm</span><span class="p">)])</span>
+<span class="c1"># Compute distances on the permuted graph independently, then compare.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>[[0. 0. 1. 0.]
+ [0. 0. 1. 1.]
+ [1. 1. 0. 1.]
+ [0. 1. 1. 0.]]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w10-cell-06"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="2.-Bias-a-global-attention-head-(55-min)">2. Bias a global attention head (55 min)<a class="anchor-link" href="#2.-Bias-a-global-attention-head-(55-min)">¶</a></h2><ol>
+<li><p>Implement row softmax of QKᵀ/sqrt(d) plus a distance bias, followed by multiplication with V. Check each row sums to one.</p>
+</li>
+<li><p>Use zero content scores and bias minus shortest-path distance. With V equal to an impulse at Q compute the output at C with and without bias. Explain the denominator.</p>
+</li>
+<li><p>Compare a local mask, unbiased global attention and distance-biased global attention. Handle the diagonal explicitly. Test permutation equivariance and use a disconnected graph to test your masking rule.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> For C the distances to P,C,B,Q are 1,0,1,2. The Q weight is exp(-2)/(1+2*exp(-1)+exp(-2)).</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w10-cell-07">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">row_softmax</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">scores</span> <span class="o">-</span> <span class="n">scores</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)[:,[</span><span class="mi">3</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"unbiased:"</span><span class="p">,</span> <span class="p">(</span><span class="n">row_softmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">)))</span> <span class="o">@</span> <span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+<span class="c1"># Replace scores with a structural bias. Provide an allowed key in every row.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>unbiased: [0.25 0.25 0.25 0.25]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w10-cell-08"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="3.-Find-a-useful-encoding-(70-min)">3. Find a useful encoding (70 min)<a class="anchor-link" href="#3.-Find-a-useful-encoding-(70-min)">¶</a></h2><ol>
+<li><p>Generate 80 small labeled graphs with equal numbers of cycles and pairs of equal cycles at matched even sizes (e.g. 8, 12, 16). Preserve entire graph instances in the split.</p>
+</li>
+<li><p>Compare three graph features: pooled content-only outputs, pooled distance-biased outputs on constant values, and pooled tokens with a structural feature such as reachable fraction. Fit a simple classifier with a fixed split.</p>
+</li>
+<li><p>Explain the constant-value invariance of row-normalized attention. Add a nonconstant value channel and test whether distance bias helps. Compare node versus pair tensor storage at increasing n; report measured and predicted memory.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> If every value is v, each attention output is v for any normalized attention row. A reachable-fraction token exposes information the content-only input omits.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w10-cell-09">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cycle</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">,(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">%</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">%</span><span class="n">n</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">out</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pair tensor bytes for n=1000, float32:"</span><span class="p">,</span> <span class="mi">1000</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="mi">4</span><span class="p">)</span>
+<span class="c1"># Build paired sizes, a disjoint union constructor and label-balanced graph splits.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>pair tensor bytes for n=1000, float32: 4000000
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w10-cell-10"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="4.-Register-two-pilot-analyses-(45-min)">4. Register two pilot analyses (45 min)<a class="anchor-link" href="#4.-Register-two-pilot-analyses-(45-min)">¶</a></h2><ol>
+<li><p>Make a pilot results table with split, metric, budget and one model failure. State whether the structural input directly encodes your synthetic label.</p>
+</li>
+<li><p>Each partner registers a different analysis question before another run. One might test performance by diameter; another might study memory versus token count. Specify axes, units, comparator and a prediction for each figure.</p>
+</li>
+<li><p>Read one assigned tokenization or relational-model paper. Identify the unit of a token and one inductive bias it supplies. Explain precisely what your one-head diagnostic omits.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> The two plans should produce distinct figures or tables and specify in advance what evidence would challenge each prediction.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w10-cell-11">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">plans</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"partner"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"question"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">"comparator"</span><span class="p">:</span> <span class="s2">""</span><span class="p">}</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<span class="c1"># Complete both plans before inspecting the next pilot run.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w10-cell-12"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Lab-record">Lab record<a class="anchor-link" href="#Lab-record">¶</a></h2><p>Keep the equivariance tests, attention-weight calculation, matched pilot table and both registered analyses.</p>
+<p>Save a copy with your code, outputs and interpretation. Restart the kernel and run all cells before sharing it with a partner.</p>
+</div>
+</div>
+</div>
+</main></div></body></html>

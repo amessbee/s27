@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run a midterm rehearsal and research clinic | CS4308 practice</title><link rel="stylesheet" href="reader.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="mast"><b>CS4308 / Graph Machine Learning</b><nav><a href="index.html">All weeks</a> <a class="download" download href="week-08.ipynb">Download .ipynb</a></nav></div></header>
+<div class="reader"><aside><nav aria-label="Notebook sections"><b>In this notebook</b><ul><li><a href="#cell-id=w08-cell-03">1. Solve four closed-notes stations (40 min)</a></li><li><a href="#cell-id=w08-cell-05">2. Debug three plausible solutions (55 min)</a></li><li><a href="#cell-id=w08-cell-07">3. Build a miniature research defense (70 min)</a></li><li><a href="#cell-id=w08-cell-09">4. Turn mistakes into a pilot plan (45 min)</a></li><li><a href="#cell-id=w08-cell-11">Lab record</a></li></ul></nav></aside><main id="main"><p class="week">Week 08 / Practice</p><div class="cell border-box-sizing text_cell rendered" id="cell-id=w08-cell-01"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="Run-a-midterm-rehearsal-and-research-clinic">Run a midterm rehearsal and research clinic<a class="anchor-link" href="#Run-a-midterm-rehearsal-and-research-clinic">¶</a></h1><p>Practice the reasoning of weeks 1-7 and leave with a reproducible pilot plan. This is ungraded practice, independent of the actual midterm.</p>
+<p><strong>Working time:</strong> 210 minutes (3 hours 30 minutes). The four time budgets include implementation, debugging, discussion and writing.</p>
+<p><strong>Run locally:</strong> Download the notebook, open it in JupyterLab with a Python 3 kernel, and run cells from the top. The only additional Python package is NumPy. All datasets are included or generated from the displayed seeds. Add code and Markdown cells beneath each task.</p>
+<p>Do the first attempt individually with notes closed. Use the code for verification on your second pass.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w08-cell-02">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"P"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"Q"</span><span class="p">]</span>
+<span class="n">links</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">citing</span><span class="p">,</span> <span class="n">cited</span> <span class="ow">in</span> <span class="n">links</span><span class="p">:</span>
+    <span class="n">D</span><span class="p">[</span><span class="n">citing</span><span class="p">,</span> <span class="n">cited</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">D</span><span class="p">,</span> <span class="n">D</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows:"</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="s2">"  undirected degrees:"</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>rows: ['P', 'C', 'B', 'Q']   undirected degrees: [3. 2. 2. 1.]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w08-cell-03"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="1.-Solve-four-closed-notes-stations-(40-min)">1. Solve four closed-notes stations (40 min)<a class="anchor-link" href="#1.-Solve-four-closed-notes-stations-(40-min)">¶</a></h2><ol>
+<li><p>Allow ten minutes per station: list Monday’s available edges; derive one PageRank iteration on Friday; enumerate contexts of C for Q,P,C,B,P,Q at radius two; normalize the Q-P GCN coefficient.</p>
+</li>
+<li><p>For each answer give the convention, intermediate arithmetic and the unit being predicted. Mark confidence before running code.</p>
+</li>
+<li><p>Write one alternate answer that would be correct under a different convention and name the change.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> With uniform dangling redistribution and follow probability 0.8, the first iterate from uniform has B mass 0.40. The GCN Q-P coefficient with self-loops is 1/sqrt(8).</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w08-cell-04">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="c1"># After the timed attempt, use D and A to verify your answers.</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Friday arcs:"</span><span class="p">,</span> <span class="p">[(</span><span class="n">ids</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ids</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">D</span><span class="p">))])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Friday arcs: [('P', 'C'), ('P', 'B'), ('C', 'B'), ('Q', 'P')]
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w08-cell-05"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="2.-Debug-three-plausible-solutions-(55-min)">2. Debug three plausible solutions (55 min)<a class="anchor-link" href="#2.-Debug-three-plausible-solutions-(55-min)">¶</a></h2><ol>
+<li><p>Find the error in each line below. Construct a minimal fixture, repair the line, and add an assertion that fails on the original.</p>
+</li>
+<li><p>Explain how the mistakes affect an isolate, an endpoint in a walk, or a held-out label. Include expected and actual output before repair.</p>
+</li>
+<li><p>Swap solutions with a partner and find a case their assertions miss. Write one stronger test.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> A radius-one window at position 0 of Q,P,C has just P. Augmented degree of an isolated paper is one.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w08-cell-06">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">flawed_contexts</span><span class="p">(</span><span class="n">walk</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">walk</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">j</span><span class="o">-</span><span class="n">i</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">radius</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">flawed_degrees</span><span class="p">(</span><span class="n">adj</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">adj</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># used to normalize adj + I</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">flawed_training_rows</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">test_ids</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>  <span class="c1"># used for supervised loss</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">flawed_contexts</span><span class="p">([</span><span class="s2">"Q"</span><span class="p">,</span><span class="s2">"P"</span><span class="p">,</span><span class="s2">"C"</span><span class="p">],</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+<span class="c1"># Make corrected copies and test endpoints, isolates and nonempty holdouts.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>['Q', 'P']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w08-cell-07"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="3.-Build-a-miniature-research-defense-(70-min)">3. Build a miniature research defense (70 min)<a class="anchor-link" href="#3.-Build-a-miniature-research-defense-(70-min)">¶</a></h2><ol>
+<li><p>Choose one method from weeks 1-7. State a measurable claim, a simple comparator and a condition that could reverse the ranking.</p>
+</li>
+<li><p>Use the synthetic collection below to produce a paired validation result for three seeds. Record predictions and a small error analysis. Compare the proposed experiment to one published claim, documenting departures.</p>
+</li>
+<li><p>Exchange roles in a five-minute defense. The reviewer asks to see a split ID, one manually verified feature, and one case contradicting the broad claim. Revise the evidence table after the defense.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Every paired score uses the same evaluation IDs and metric. Name outcomes that are unavailable from this small synthetic study.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w08-cell-08">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">collection</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">same</span><span class="o">=</span><span class="mf">0.75</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Synthetic papers in publication order; row i can cite only earlier rows."""</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">topic</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">text</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">topic</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">cites</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">topic</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">topic</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">same</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">same</span><span class="p">)</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">weights</span><span class="o">/</span><span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">cites</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">text</span><span class="p">,</span> <span class="n">topic</span><span class="p">,</span> <span class="n">cites</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cites</span> <span class="o">=</span> <span class="n">collection</span><span class="p">()</span>
+<span class="n">train</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">120</span><span class="p">)])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">centroid_predictions</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">evaluate</span><span class="p">):</span>
+    <span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">features</span><span class="p">[</span><span class="n">fit</span><span class="p">][</span><span class="n">labels</span><span class="p">[</span><span class="n">fit</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">features</span><span class="p">[</span><span class="n">evaluate</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">centers</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text-only validation accuracy:"</span><span class="p">,</span> <span class="p">(</span><span class="n">centroid_predictions</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">train</span><span class="p">,</span> <span class="n">valid</span><span class="p">)</span> <span class="o">==</span> <span class="n">y</span><span class="p">[</span><span class="n">valid</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+<span class="c1"># Add your graph feature and build a matched results table.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>text-only validation accuracy: 0.8
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w08-cell-09"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="4.-Turn-mistakes-into-a-pilot-plan-(45-min)">4. Turn mistakes into a pilot plan (45 min)<a class="anchor-link" href="#4.-Turn-mistakes-into-a-pilot-plan-(45-min)">¶</a></h2><ol>
+<li><p>Sort mistakes into representation, propagation, training, and evaluation. Rewrite the highest-confidence wrong answer with a fresh graph.</p>
+</li>
+<li><p>Draft a project pilot card with a question, minimum dataset, split, resource estimate, metric and stop rule. Pick one failure case to log automatically.</p>
+</li>
+<li><p>Give the card to a partner for a dry run. Identify the first ambiguous instruction and rewrite it. Keep this rehearsal separate from the scheduled exam.</p>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> A partner should be able to name the prediction time and reproduce at least one baseline from the card.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=w08-cell-10">
+<div class="input">
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-python"><pre><span></span><span class="n">pilot</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">question</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">stop_rule</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="c1"># Fill the fields and add a testable failure condition.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing text_cell rendered" id="cell-id=w08-cell-11"><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h2 id="Lab-record">Lab record<a class="anchor-link" href="#Lab-record">¶</a></h2><p>Keep both your original station answers and corrections, the validation table, and one revised pilot card. Week 8 adds no portfolio deadline.</p>
+<p>Save a copy with your code, outputs and interpretation. Restart the kernel and run all cells before sharing it with a partner.</p>
+</div>
+</div>
+</div>
+</main></div></body></html>
