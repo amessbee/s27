@@ -1,0 +1,298 @@
+{
+  "slides": [
+    {
+      "layout": "custom",
+      "scene": "cover",
+      "title": "How far does a paper reach?",
+      "timing": "00:00-00:03",
+      "titleFirst": false,
+      "note": "Start with the four-paper Friday archive. Ask everyone to cover the arrowheads in their imagination. P touches C, B and Q. C and B also touch each other. Give partners half a minute to choose the single line they would cut to separate one paper from all the others. Let them point silently if they prefer. The line between P and Q is the only bridge.\n\nBring back last class's bet. B had the largest directed PageRank because readers repeatedly arrived there under our follow-and-restart rule. Today's question concerns the shape of the neighborhood around each paper. When direction is set aside, C and B play interchangeable roles. See whether someone can swap their names in the picture without changing any undirected edge.\n\nBefore teaching, rehearse toggling a signal at one paper, switching the map between one and two coordinates, and choosing a heat time. The exercises work on a sheet with four labeled dots. By the end, students will have built a coordinate for a paper and a numerical description of its surroundings at several scales.",
+      "lead": "Friday's archive has four papers. Imagine cutting just one citation link.",
+      "prompt": "Which cut leaves a paper on its own?",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    },
+    {
+      "layout": "custom",
+      "scene": "views",
+      "title": "What do the arrows buy us?",
+      "timing": "00:03-00:07",
+      "titleFirst": false,
+      "note": "Leave Friday selected for the main investigation. Read the citations out loud if anyone missed the previous class. Q cites P, P cites C and B, and C cites B. Switch between directed and undirected views. The second keeps a single unit-weight edge whenever the archive contains a citation in either direction. Explain that this choice makes it possible to ask how much a signal varies between linked papers.\n\nAsk which distinction disappears when the arrowheads go away. In the directed graph B has two incoming citations and C has one. In the undirected graph they each have degree two and the same structural role. Friday's directed PageRanks at alpha 0.8 were about 0.407 for B and 0.226 for C. We continue to use that directed graph whenever we ask about following references.\n\nAsk whether this Friday example is legitimate for predicting P at its Monday publication. The answer depends on the cutoff. It is a valid retrospective example on Friday. A Monday prediction uses only the triangle P,C,B. We will test whether our proposed features observe that distinction near the end.",
+      "lead": "Compare the archive used for PageRank with the simple undirected graph used for today's geometry.",
+      "exerciseId": "choose-view",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "matrix",
+      "title": "A matrix that compares neighbors",
+      "timing": "00:07-00:12",
+      "titleFirst": false,
+      "note": "Write the paper order P, C, B, Q above the matrix before doing arithmetic. Let A be the symmetric adjacency matrix and D the diagonal matrix of degrees. For a simple undirected graph with unit edges, the combinatorial Laplacian is L = D - A. Reconstruct the P row with the room. Three neighbors give a diagonal 3. Each of C, B and Q receives a minus one. The row sums to zero.\n\nGive the Q row to a student who has not spoken. Q touches only P. In the chosen order its row is [-1,0,0,1]. If someone puts the 1 in the first column, let them label the columns before calculating. Symmetry gives a second check because the P,Q and Q,P entries must agree.\n\nRead Lx at Q as x at Q minus x at P. At P it is three times x at P minus the three neighbor values. The operation measures a local difference signal. A constant input produces all zeros. Leave the matrix on the board and tell students they can test any binary signal they choose on the next slide.",
+      "lead": "Friday in paper order P, C, B, Q. Put each degree on the diagonal and -1 at each neighboring paper.",
+      "columns": [
+        "L = D - A",
+        "P",
+        "C",
+        "B",
+        "Q"
+      ],
+      "rows": [
+        [
+          "P",
+          "3",
+          "-1",
+          "-1",
+          "-1"
+        ],
+        [
+          "C",
+          "-1",
+          "2",
+          "-1",
+          "0"
+        ],
+        [
+          "B",
+          "-1",
+          "-1",
+          "2",
+          "0"
+        ],
+        [
+          "Q",
+          "-1",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "prompt": "What is (Lx) at Q when every paper has the same value?",
+      "answer": "Zero. Q's row subtracts P's value from its own. Every row annihilates a constant signal.",
+      "source": "U. von Luxburg, A Tutorial on Spectral Clustering, sections 3-5. https://arxiv.org/abs/0711.0189",
+      "exerciseId": "read-laplacian",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "signal",
+      "title": "How much does one bit cost?",
+      "timing": "00:12-00:18",
+      "titleFirst": false,
+      "note": "Start with B marked 1 and the other papers 0. Treat the marks as a signal the room may edit. Each edge pays the squared difference between its endpoints. The P-B and C-B edges pay one each. Everything else pays zero. Ask students to predict the displayed energy before anyone touches a node.\n\nTry the one-paper challenge. Clear the marks and select only Q. One edge crosses the boundary, so the energy is one. Try only P and it is three. Now mark all papers except Q and ask why the cost matches marking Q alone. Complementing a binary signal reverses each difference but leaves its square unchanged. If a student suggests marking every paper for energy zero, accept it and ask whether that signal distinguishes any papers.\n\nConnect the tally to the algebra. Expanding xᵀ(D-A)x counts each squared disagreement once per undirected edge. For real-valued signals the differences can be fractional. The next experiment asks for coordinates that stay close along edges, with constraints that rule out assigning one identical coordinate to everyone.",
+      "lead": "Select papers to toggle their value between 0 and 1. Each edge pays (xᵢ - xⱼ)². Their sum is xᵀLx.",
+      "exerciseId": "energy-game",
+      "source": "U. von Luxburg, A Tutorial on Spectral Clustering, sections 3-5. https://arxiv.org/abs/0711.0189",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "modes",
+      "title": "A smooth coordinate with a budget",
+      "timing": "00:18-00:22",
+      "titleFirst": false,
+      "note": "Invite the room to place the four papers on a line and imagine an elastic band along every edge. Squared stretch is the energy from the previous slide. Someone will place every paper at zero. Point out that we need a meaningful spread as well as small stretch. Set the sum of coordinates to zero to remove constant offsets, and set their squared length to one so the solution cannot shrink to the origin.\n\nFor this symmetric Laplacian the least energy under these constraints is the second-smallest eigenvalue. A minimizing coordinate vector is a corresponding eigenvector, often called a Fiedler vector for a connected graph. The constant vector belongs to the zero eigenvalue. Describe Lv = lambda v as a test: applying the local-difference operator must preserve the vector's direction and multiply it by one scalar.\n\nIf the room is comfortable with linear algebra, expand a unit vector in orthonormal eigenvectors. Its energy is the sum of eigenvalues weighted by squared coefficients. Removing the constant component leaves the smallest available positive eigenvalue as the minimum. Otherwise use the stretched bands and let the next slide provide the numerical check.",
+      "lead": "Give each paper a coordinate z. Linked papers pay for squared separation.",
+      "formula": "Minimize zᵀLz with Σ zᵢ = 0 and Σ zᵢ² = 1",
+      "prompt": "Why would minimizing stretch alone give a useless map?",
+      "answer": "Putting every paper at one point costs zero. Centering and fixing the spread let a nonconstant direction emerge.",
+      "source": "U. von Luxburg, A Tutorial on Spectral Clustering, sections 3-5. https://arxiv.org/abs/0711.0189",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "mystery",
+      "title": "Which signal is the gentler mode?",
+      "timing": "00:22-00:27",
+      "titleFirst": false,
+      "note": "Assign one row to each side of the room. The table gives two centered signals before normalization. Ask students to calculate their energies but also their squared lengths. For v = (0,1,1,-2) the four edge costs are 1,1,0,4. Energy is 6 and length squared is 6. For w = (0,1,-1,0) the costs are 1,1,4,0. Energy is also 6, but length squared is 2.\n\nAdvance only after both sides explain their denominator. The Rayleigh quotients are 1 and 3. Verify one eigenpair on the board by multiplying Friday's L into v. The result is (0,1,1,-2), exactly v. Lw gives (0,3,-3,0), three times w. Thus v can serve as the first nonconstant coordinate and w can contribute a second coordinate.\n\nAsk where each mode puts its variation. In v the triangle's C and B share a value and the leaf Q sits far away. In w the distinction is between C and B. This makes a natural bet before drawing the points: which two labels will initially land on top of each other?",
+      "lead": "Divide edge energy by squared length to compare signals at equal scale. Use the same Friday graph.",
+      "columns": [
+        "Signal (P,C,B,Q)",
+        "Edge energy",
+        "Squared length"
+      ],
+      "rows": [
+        [
+          "v = (0, 1, 1, -2)",
+          "6",
+          "6"
+        ],
+        [
+          "w = (0, 1, -1, 0)",
+          "6",
+          "2"
+        ]
+      ],
+      "prompt": "Which vector has less energy per unit of squared length?",
+      "answer": "v has quotient 1 and w has quotient 3. On this graph Lv = v and Lw = 3w.",
+      "exerciseId": "mode-bet",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "spectrum",
+      "title": "One spectrum for each snapshot",
+      "timing": "00:27-00:32",
+      "titleFirst": false,
+      "note": "Reveal the two eigenvalue lists together. Monday is a three-node triangle with spectrum 0,3,3. Friday has four nodes and spectrum 0,1,3,4. Each list sums to the trace of its Laplacian, which is the sum of degrees. Monday's sum is 6 and Friday's is 8. Both graphs are connected and each has one zero eigenvalue.\n\nGive partners a minute to predict Friday's spectrum if the P-Q link were removed but the Q paper were retained. The triangle remains intact and Q is an isolated node. The block for Q is a one-by-one zero, so the eigenvalues are 0,0,3,3. A second independent constant signal can now be supported on the isolated component. Distinguish this edit from returning to Monday, where Q is absent.\n\nPoint to the repeated 3 on Monday. A solver can choose different orthonormal directions within this two-dimensional eigenspace. A single coordinate selected from that tied pair need not be stable. Keeping the full tied subspace preserves its internal Euclidean geometry under a change of orthonormal basis. This matters when comparing maps from two runs.",
+      "lead": "The smallest eigenvalues measure the cost of smooth directions. Each connected component supplies one zero.",
+      "columns": [
+        "Undirected snapshot",
+        "Eigenvalues, smallest first",
+        "Sum of degrees"
+      ],
+      "rows": [
+        [
+          "Monday triangle",
+          "0, 3, 3",
+          "6"
+        ],
+        [
+          "Friday triangle plus Q",
+          "0, 1, 3, 4",
+          "8"
+        ]
+      ],
+      "prompt": "Keep Q but erase P-Q. How many zeros now?",
+      "answer": "Two. The isolated Q and the connected triangle each admit their own constant signal.",
+      "exerciseId": "spectrum-cut",
+      "source": "U. von Luxburg, A Tutorial on Spectral Clustering, sections 3-5. https://arxiv.org/abs/0711.0189",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "map",
+      "title": "Where did the fourth dot go?",
+      "timing": "00:32-00:39",
+      "titleFirst": false,
+      "note": "Show the one-dimensional Friday map first. We normalized v by its length, the square root of six. Q lies near -0.816, P is at zero, and C and B both lie near +0.408. All four papers are represented even though there are only three distinct positions. Ask pairs to identify the collision and predict whether it will survive a second coordinate.\n\nChoose Two coordinates. The vertical axis is w divided by the square root of two. C is now at +0.707 and B at -0.707 on that axis, with P and Q still at zero vertically. Their distance changes from zero to the square root of two. Have someone name what the first coordinate captured particularly well and what the second coordinate restored. The coordinates summarize structure at the resolution we selected.\n\nFlip the first axis while keeping the second. Each point reflects horizontally. The sign of an eigenvector can change between numerical runs and all pairwise distances stay the same. Ask someone to point to the same pair before and after the flip. On Monday the repeated eigenvalue additionally allows a rotation within its eigenspace. A chart orientation or a raw coordinate sign is a poor basis for comparing graphs computed independently.",
+      "lead": "Each paper gets a row of the nonconstant eigenvector matrix. Predict where C and B will sit when a second coordinate appears.",
+      "exerciseId": "spectral-map",
+      "source": "U. von Luxburg, A Tutorial on Spectral Clustering, sections 3-5. https://arxiv.org/abs/0711.0189",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "code",
+      "title": "A map you can reproduce in NumPy",
+      "timing": "00:39-00:44",
+      "titleFirst": false,
+      "note": "Read the first two lines as a precise data contract. The Friday node order is P, C, B, Q. The adjacency is binary, symmetric and loop-free. Show that the first row has three ones and that A equals its transpose. The next line forms D from row sums. Use eigh because L is real and symmetric. It returns ascending eigenvalues and orthonormal eigenvectors in columns.\n\nFind the line that makes the embedding. Python slice 1:3 keeps columns 1 and 2, skipping column 0. Then rows 1 and 2 refer to C and B. Have a pair predict the distance printed by norm from the preceding map. It rounds to 1.414. Solvers may return signs opposite to those on the slide, and the smallest eigenvalue may print as negative zero within numerical roundoff.\n\nFor a reproducibility check, compare L @ U with U multiplied columnwise by lam. Also check squared distances rather than requiring the same signed entries. Dense eigh is fine for this four-node class example. With a large sparse graph, computing only the needed eigenpairs is the natural extension. The seed of the next idea is that we can use all modes while assigning them different weights.",
+      "lead": "Friday's paper order is P, C, B, Q. Predict the C-B distance before running the final line.",
+      "code": "import numpy as np\nA = np.array([[0,1,1,1], [1,0,1,0], [1,1,0,0], [1,0,0,0]])\nL = np.diag(A.sum(axis=1)) - A\nlam, U = np.linalg.eigh(L)\nZ = U[:, 1:3]\nprint(np.round(lam, 3), round(np.linalg.norm(Z[1]-Z[2]), 3))",
+      "prompt": "Which column does the slice omit, and why?",
+      "answer": "It skips the constant mode. The spectrum is [0, 1, 3, 4] and C-B distance is 1.414.",
+      "exerciseId": "python-map",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "heat",
+      "title": "A warm page in a cold archive",
+      "timing": "00:44-00:50",
+      "titleFirst": false,
+      "note": "Imagine depositing one unit of heat at Q and zero at the other papers. Across each undirected link, heat flows from the hotter end toward the cooler end. State the model explicitly: continuous-time dynamics dx/dt = -Lx with rate one on every edge. Because the graph is symmetric, total heat is conserved. This is a different model from the directed, restarted reader of Lecture 3.\n\nAn eigenvector mode with eigenvalue lambda has its amplitude multiplied by exp(-t lambda) by time t. Constant heat survives unchanged. Higher-eigenvalue contrasts fade faster. On Friday, at time 1 the multipliers of the nonconstant modes are approximately 0.368, 0.050 and 0.018. Invite students to predict which detail of the map survives longest. The separation associated with Q in the lambda-one direction remains most visible.\n\nGive heat time a concrete meaning as a scale knob. At a short time a source mostly senses its immediate edges. Later the paths and bottlenecks farther away matter. For a connected finite graph with this particular combinatorial Laplacian the final heat at each node is one over the node count. Other operators can have a different equilibrium. Keep today's definition fixed as students build a descriptor.",
+      "lead": "Put one unit of heat on one Friday paper. Let it flow across each undirected edge at rate one.",
+      "formula": "Heat in mode k at time t = starting amplitude × exp(-tλₖ)",
+      "prompt": "Which Friday contrast lasts longer: λ = 1 or λ = 3?",
+      "answer": "At t = 1 the two multipliers are 0.368 and 0.050. The lower-energy contrast lasts longer.",
+      "exerciseId": "heat-vote",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "signature",
+      "title": "Can you recognize Q by its heat?",
+      "timing": "00:50-00:55",
+      "titleFirst": false,
+      "note": "Start at time zero. Each paper is a source in its own experiment. We plot how much of its original unit remains at that same paper. Explain why all four entries start at one. These four numbers belong to four separate launches, so they are not the four entries of one probability distribution.\n\nAt t = 0.25, before selecting the control, ask whether the leaf Q or the hub P will have the larger return value. Q has one route to shed heat and P has three. Select the time and inspect approximately 0.800 for Q and 0.526 for P. At t = 1 the values become 0.497 and 0.264. C and B match at all scales because swapping them preserves the undirected graph. It is possible for their embedding coordinates to differ while their intrinsic return profiles agree.\n\nChoose t = 4 and watch the values approach 0.25. For a given paper, concatenating its values at several declared times gives a multiscale node descriptor. Averaging the return values across nodes at one time gives the normalized heat trace, a graph-level statistic. On Friday the mean at t = 1 is 0.359. An entire collection shares a single trace, so that scalar alone cannot distinguish its papers.",
+      "lead": "For each paper, start heat there and measure how much is back there at time t. Compare the four separate experiments.",
+      "exerciseId": "heat-signature",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "compress",
+      "title": "What survives if the triangle becomes one dot?",
+      "timing": "00:55-01:01",
+      "titleFirst": false,
+      "note": "Give students a minute to count Friday's triangles, then imagine bundling the dense triangle P,C,B into a coarse node T. Q keeps its identity. In our classroom rule the internal edges disappear and the surviving edge is T-Q. The original graph has four vertices, four edges and one triangle. The coarse graph has two vertices, one edge and zero triangles. Ask which facts someone could still recover from the coarse picture alone.\n\nSwitch the view back to the original. One interpretable two-scale summary is the pair of triangle counts (1,0), along with the vertex and edge counts if desired. The zero at the second scale does not imply that the original archive had no triangle. Equally, once papers are bundled we cannot tell from the coarse edge alone which paper touched Q. A useful description records the compression rule along with the counts.\n\nConnect this exercise to the week's P06 reading by Ahmed, Hassan and Shabbir. Their Higher-Order Structure Descriptor extracts patterns across successively compressed graphs. Our single hand-selected triangle contraction illustrates the question a compression method asks. Reproducing their HOSD would require following the paper's actual compression and counting procedure. A good paper discussion asks how descriptors discriminate graphs, whether node relabeling matters and what computation each extra scale costs.",
+      "lead": "Bundle P, C and B into T. Drop internal edges and keep one edge for each connected pair of bundles.",
+      "exerciseId": "bundle-triangle",
+      "source": "A. Ahmed, Z. R. Hassan and M. Shabbir, Interpretable multi-scale graph descriptors via structural compression (2020). https://doi.org/10.1016/j.ins.2020.05.032",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "cutoff",
+      "title": "Which geometry was available on Monday?",
+      "timing": "01:01-01:06",
+      "titleFirst": false,
+      "note": "Ask pairs to audit two proposed features for classifying P on the day it appeared. Friday's map places P between Q and the triangle. But Q was unavailable on Monday. Hiding Q's row after eigendecomposition does not undo its effect on P's coordinates or on the heat operator. Return to the Monday snapshot first and rebuild its undirected adjacency.\n\nCompute a number students can take to the board. On the symmetric Monday triangle each diagonal heat return at t = 1 is (1 + 2 exp(-3))/3, about 0.367. Friday's P return is about 0.264. The difference survives even if one displays only P after fitting on Friday. In the Friday retrospective task the second value is admissible, provided P's topic remains masked.\n\nConnect this to handling sign changes and repeated eigenvalues. Heat return uses squared eigenvector entries and sums over all modes. Sign flips cancel, and a full tied eigenspace contributes a basis-independent sum. That makes it a convenient comparable node feature when the same units and operator are used across snapshots. Ask what might change if someone instead rescaled edge weights between dates.",
+      "lead": "The librarian wants P's topic at publication. A colleague computes Friday's map and drops the row for Q.",
+      "columns": [
+        "Heat return at P, t = 1",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Monday triangle",
+          "0.367"
+        ],
+        [
+          "Friday with Q",
+          "0.264"
+        ]
+      ],
+      "prompt": "Which value can go in P's publication-time feature row?",
+      "answer": "Use 0.367. Build Monday's graph before computing its spectrum or heat features.",
+      "exerciseId": "spectral-cutoff",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "studio",
+      "title": "Does scale help the librarian?",
+      "timing": "01:06-01:12",
+      "titleFirst": false,
+      "note": "Give pairs three minutes to design a comparison and one minute each to challenge and repair it. Ask them to choose one setting first. For an existing Friday collection, mask the same test labels for every model and keep Friday's eligible graph fixed. For a new-paper experiment, use earlier labels for training, tune on validation papers and compute each test paper's features from its publication-time snapshot.\n\nWrite a sequence of models that isolates the new contribution. Begin with text alone. Add directed PageRank from the eligible snapshot. Then add undirected heat returns at predeclared scales, for example t = 0.25 and 1. A matched single-scale model helps identify whether the second time adds value. Use the same held-out papers, metric and tuning budget. Choose any feature standardization or scale settings using only training and validation data.\n\nAsk one listener to try to break the proposal. A graph-wide trace copied to every paper cannot distinguish the papers of a fixed collection on its own. A signed spectral column re-estimated on a different graph can reverse orientation. Future edges can leak through every derived feature. Finish by asking what result would change their minds. A stable null result on enough held-out papers can be more informative than a change of one label on our tiny archive.",
+      "lead": "Design a paired test of the week-two question. What does a structural feature add to the same papers' abstracts?",
+      "rows": [
+        [
+          "Compare",
+          "Text alone, then text + PageRank, then add node heat returns at one or more scales."
+        ],
+        [
+          "Hold fixed",
+          "Prediction date, held-out papers, label mask, evaluation metric and tuning budget."
+        ],
+        [
+          "Challenge",
+          "Name one result or leakage check that would change your conclusion."
+        ]
+      ],
+      "exerciseId": "scale-ablation",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "exit",
+      "title": "A geometry receipt for one paper",
+      "timing": "01:12-01:15",
+      "titleFirst": false,
+      "note": "Ask students to write a receipt that a classmate can verify without seeing the lecture. One valid example is: I used the simple undirected Monday triangle, the combinatorial Laplacian and the heat return at P at time one. I expect about 0.367. A second example uses the full Friday graph, the first two nonconstant orthonormal modes, and the C-B distance of square root two. Both specify an object, an operator and a checkable value.\n\nInvite each pair to add a sentence about what the feature discards. Undirected geometry forgets who cited whom. A one-dimensional embedding merges C and B. Very late heat approaches the same constant on every node in a connected graph. Naming a loss often clarifies why a feature might complement the directed PageRank from the previous lecture.\n\nUse the last minute to connect the weeks. In week three a sequence of nodes visited by a walk becomes training data for a learned embedding. Ask which snapshot those walks may use when predicting at publication. The same Monday cutoff still applies even though the embedding procedure will change.",
+      "lead": "Choose a paper, a cutoff and a descriptor. Give a partner one value they could reproduce.",
+      "quote": "I used the ___ graph and kept ___ as my feature. One structural detail this loses is ___.",
+      "prompt": "Next week, what if a walk supplied the examples for learning coordinates?",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    }
+  ]
+}

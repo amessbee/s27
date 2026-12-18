@@ -34,5 +34,17 @@
     "includesTeachingTeam": false,
     "legacySources": [],
     "pdf": "/handouts/lecture-03.pdf"
+  },
+  {
+    "id": "04",
+    "slug": "lecture-04",
+    "title": "How far does a paper reach?",
+    "subtitle": "Laplacians, spectral embeddings and multiscale descriptors",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 15,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-04.pdf"
   }
 ]

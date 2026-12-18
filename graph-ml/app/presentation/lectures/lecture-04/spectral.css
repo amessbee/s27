@@ -1,0 +1,40 @@
+.gml-page .spectral-cover .gml-diagram {
+  width: 100%;
+  height: 22cqw;
+}
+.gml-page .spectral-cover figcaption {
+  width: 100%;
+  text-align: center;
+}
+.spectral-stack {
+  display: grid;
+  gap: 1.15cqw;
+}
+.gml-page .spectral-code {
+  font-size: 1.6cqw;
+  line-height: 1.5;
+}
+.gml-page .spectral-rows > div {
+  grid-template-columns: 1fr 4fr;
+}
+.spectral-bar {
+  display: grid;
+  grid-template-columns: 2cqw 1fr 5.8cqw;
+  gap: 1cqw;
+  align-items: center;
+  font:
+    600 1.6cqw/1.8 ui-monospace,
+    monospace;
+}
+.spectral-bar span {
+  height: 1cqw;
+  background: #e4e5d6;
+}
+.spectral-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gml-ink);
+}
+.spectral-bar output {
+  text-align: right;
+}
