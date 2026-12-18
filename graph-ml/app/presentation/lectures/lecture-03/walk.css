@@ -1,0 +1,47 @@
+.gml-page .walk-cover .gml-diagram {
+  width: 100%;
+  height: 22cqw;
+}
+.gml-page .walk-cover figcaption {
+  width: 100%;
+  text-align: center;
+}
+.gml-page .walk-controls {
+  margin-top: 1.5cqw;
+}
+.gml-page .walk-plot {
+  padding: 1.15cqw 0;
+}
+.gml-page .walk-plot figcaption {
+  margin-bottom: 0.8cqw;
+  text-align: left;
+}
+.walk-bar {
+  display: grid;
+  grid-template-columns: 2cqw 1fr 5.5cqw;
+  gap: 1cqw;
+  align-items: center;
+  font:
+    600 1.65cqw/1.8 ui-monospace,
+    monospace;
+}
+.walk-bar output {
+  text-align: right;
+}
+.walk-track {
+  background: #e4e5d6;
+  height: 1cqw;
+}
+.walk-track i {
+  display: block;
+  height: 100%;
+  background: var(--gml-ink);
+}
+.walk-stack {
+  display: grid;
+  gap: 1.2cqw;
+}
+.gml-page .walk-code {
+  font-size: 1.65cqw;
+  line-height: 1.35;
+}

@@ -1,0 +1,307 @@
+{
+  "slides": [
+    {
+      "layout": "custom",
+      "scene": "cover",
+      "title": "Where do the readers land?",
+      "titleFirst": false,
+      "timing": "00:00-00:03",
+      "note": "Start with Monday's three familiar papers on screen. P cites C and B, and C cites B. Give everyone an imaginary library card. They open P, choose a reference at random and continue reading references wherever they land. Ask which paper they expect to spend the most time holding. Take one guess and one reason. A quiet sketch works just as well as a public answer.\n\nIf someone points to B immediately, ask how long their reader can keep going once it gets there. Let that question sit. The bibliography tells us where readers may travel but leaves a gap in our instructions. Today the class will write the missing rule, measure where a population of readers goes, and try that measurement in a topic prediction.\n\nBefore class, try the Walk, Run one round and Settle buttons. A board with three columns headed P, C and B is enough to teach the session if nobody has a laptop. The fixed paper order will matter in the Python example. Use the rehearsal guide on a second device if sharing the lecture window.",
+      "lead": "Open paper P. Pick one of its references and follow it.",
+      "prompt": "Which paper would you bet a library card on visiting most often?",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    },
+    {
+      "layout": "custom",
+      "scene": "walker",
+      "title": "One reader and a coin",
+      "titleFirst": false,
+      "timing": "00:03-00:08",
+      "note": "Start with one reader at P. Assign heads to C and tails to B. Ask partners to guess the destination before pressing Follow a reference. The button samples uniformly from the current paper's outgoing references. If the reader lands at C, there is only one possible next move. If the coin gives B immediately, pause and ask anyone who got a different result to describe the route through C.\n\nRun a few short trails. Each restart places the reader at P again. Ask students which part of the rule depends on the past. Under this walk the next choice depends only on the current paper and its bibliography. That property is what we mean by a Markov walk here. A particular trail can skip C even though P gives C half the probability.\n\nOnce the trail ends at B, ask students to write the instruction they wish the librarian had provided. Keep two suggestions on the board, usually staying at B and starting somewhere else. Do not choose between them yet. First let the room work out how many readers would arrive there.",
+      "lead": "Start at P. Every outgoing reference has an equal chance. Predict a move, then draw it.",
+      "exerciseId": "sample-trail",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "crowd",
+      "title": "Where are twelve readers after one move?",
+      "titleFirst": false,
+      "timing": "00:08-00:12",
+      "note": "Invite the class to act as twelve readers starting at P. Each independently chooses C or B with equal probability. Ask for the expected count at each paper, then ask whether a real class must split six and six. The expected count at C is twelve times one half, or six. B has the same expectation. A particular set of twelve coin flips can be uneven.\n\nAdvance to the answer after two pairs have committed to a prediction. Contrast a sampled trail with the pencil calculation. For the latter, imagine one unit of probability split into two equal parts. Half sits at C and half at B after one step. Fractional probability can be tracked exactly even when a reader can occupy only one paper at a time.\n\nFor a quick extension, ask how much probability would be lost on the following move if readers at B simply vanished. Half would be lost and the half moving from C would arrive at B. To talk about a long-run fraction of visits, we need a rule that preserves the whole unit at every step.",
+      "lead": "Each reader flips a fair coin at P. Count positions immediately after the first step.",
+      "columns": [
+        "Paper",
+        "P",
+        "C",
+        "B"
+      ],
+      "rows": [
+        [
+          "At the start",
+          "12",
+          "0",
+          "0"
+        ],
+        [
+          "Expected after one move",
+          "?",
+          "?",
+          "?"
+        ]
+      ],
+      "prompt": "Would a group that splits 8 to 4 have broken the rule?",
+      "answer": "The expectations are 0, 6 and 6. An 8-to-4 split is a possible sample.",
+      "exerciseId": "twelve-readers",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "sink",
+      "title": "The empty bibliography",
+      "titleFirst": false,
+      "timing": "00:12-00:17",
+      "note": "Put everyone at B for a single step. Give pairs a minute to invent two ways to continue. One rule says to stay. It sends all probability back to B. In this particular citation graph a reader who starts anywhere eventually reaches B and then stays there. The other rule selects uniformly among the three available papers, including B itself. Starting from B, the next distribution becomes one third at each paper.\n\nUse the two buttons to compare the rules. Ask what it would mean in the raw data if we drew arrows from B to P and C. The archive has no such citations. We are specifying reader behavior at a dangling node, a node with zero outgoing links in this snapshot. Keep that modeling decision separate from the edge list.\n\nWe will use the uniform choice at an empty bibliography throughout our PageRank calculations. Ask a student to restate the choice as a probability row whose entries sum to one. When Friday's paper appears the size of that row will change, even though B's actual bibliography has stayed empty.",
+      "lead": "All readers are at B. Choose what they should do on the next move and inspect the consequences.",
+      "exerciseId": "dangling-policy",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "matrix",
+      "title": "Each row is a set of odds",
+      "titleFirst": false,
+      "timing": "00:17-00:22",
+      "note": "Keep the Monday paper order P, C, B. Read the first row aloud. A reader at P goes to C with probability one half and B with probability one half. Row C points entirely at B. Row B contains uniform thirds because we chose to start again uniformly at a dangling paper. These entries refer to the next position. They can include a return to the same paper.\n\nHave one partner check row sums and the other look for an entry that is positive even though there is no citation. Row B provides three examples. A zero row would silently make probability disappear when we multiply. A row summing to one preserves mass. Ask why an adjacency matrix of zeros and ones from last class could not be used directly for a probability update from P.\n\nUse a row vector for position probabilities throughout. Multiplying (1,0,0) by T selects the first row. Multiplying a mixed distribution by T averages rows according to the probability at their sources. A student using column vectors can obtain the same answer with the transpose on the left. The next slide adds a choice available even at papers with references.",
+      "lead": "T describes one citation-following step, including the uniform fallback at B. Rows are current papers and columns are destinations.",
+      "columns": [
+        "From / to",
+        "P",
+        "C",
+        "B"
+      ],
+      "rows": [
+        [
+          "P",
+          "0",
+          "1/2",
+          "1/2"
+        ],
+        [
+          "C",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "B",
+          "1/3",
+          "1/3",
+          "1/3"
+        ]
+      ],
+      "prompt": "Check a row sum. Which row would change if B acquired a reference?",
+      "answer": "Each row sums to 1. A new outgoing reference changes B's row.",
+      "exerciseId": "transition-rows",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "restart",
+      "title": "What if a reader starts browsing again?",
+      "titleFirst": false,
+      "timing": "00:22-00:26",
+      "note": "Offer two moves at every step. With probability 0.8 the reader uses T. With probability 0.2 the reader opens any Monday paper uniformly, including the one already open. Use the example of drawing one of five equally likely tickets, four marked follow and one marked browse. Alpha is the chance of following, so we set alpha to 0.8 here for arithmetic.\n\nRead the update aloud with a row vector p. The term pT gives the positions after following. The uniform vector u gives the positions after browsing. The weighted sum is the distribution after a single step. At B even the follow branch uses the uniform fallback, so the complete row for B stays uniform. A restart at P may lead back to P, even though P has no self-citation.\n\nAsk the room to predict the next distribution if alpha is zero. After one update it is uniform regardless of the starting location. This end case is a quick way to remember which coefficient belongs to following. Move to a complete update with enough counters to avoid fraction arithmetic.",
+      "lead": "With probability 0.8 follow T. With probability 0.2 choose uniformly among the papers in this snapshot.",
+      "formula": "p(next) = 0.8 pT + 0.2 u",
+      "prompt": "At B, where can either branch take you?",
+      "answer": "Both branches at B draw uniformly from P, C and B. The other papers retain their own citation choices.",
+      "source": "Page, Brin, Motwani and Winograd (1999), The PageRank Citation Ranking: Bringing Order to the Web. Course reading P01: https://amessbee.github.io/s27/#P01",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "counters",
+      "title": "Ninety counters, one update",
+      "titleFirst": false,
+      "timing": "00:26-00:32",
+      "note": "Draw three destination columns. Start with 30 counters at each paper, 90 total. Treat these as expected flows so the split is deterministic. Assign each pair one source paper. From P, 24 follow references and split 12 to C and 12 to B. Six browse, two per destination. P's contribution across the columns is therefore 2, 14, 14.\n\nHave the C group explain its row. Twenty-four follow the one citation into B. Six browse uniformly, yielding 2, 2, 26. For B both branches use the uniform distribution, giving 10, 10, 10. Have the room add columns before revealing the result. The next counts 14, 26 and 50 still sum to 90. These are expected amounts of probability scaled up, so no particular group of 90 people must reproduce them exactly.\n\nIf someone reports 30 at every paper, check whether they summed rows instead of columns. Rows tell us how much left each source. Columns tell us how much arrived. If someone wants to call 50/90 the PageRank of B, ask what happens when those 50 counters themselves take another step.",
+      "lead": "Start with 30 counters per paper. These are expected flows from each source. Count what arrives in each column.",
+      "columns": [
+        "Source",
+        "To P",
+        "To C",
+        "To B"
+      ],
+      "rows": [
+        [
+          "P",
+          "2",
+          "14",
+          "14"
+        ],
+        [
+          "C",
+          "2",
+          "2",
+          "26"
+        ],
+        [
+          "B",
+          "10",
+          "10",
+          "10"
+        ]
+      ],
+      "prompt": "Which destination gained the most? Check that all 90 counters survived.",
+      "answer": "P gets 14, C gets 26 and B gets 50. B holds 50/90 after one update.",
+      "exerciseId": "counter-room",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "iterate",
+      "title": "When does the distribution settle?",
+      "titleFirst": false,
+      "timing": "00:32-00:39",
+      "note": "Start with uniform mass and alpha set to 0.8. Ask a student to advance one round. The panel should show approximately 0.156, 0.289 and 0.556 for P, C and B, matching the counter exercise up to rounding. Before a second update, invite a prediction for B. It can lose some mass even though it will end up with the largest long-run share. Every reader at B gets redistributed.\n\nAdvance twice more, then choose Settle. The panel iterates until the sum of absolute changes between consecutive distributions falls below the displayed tolerance. A stationary distribution pi reproduces itself under the update: pi = alpha pi T + (1 - alpha)u. For uniform restart and alpha less than one, every destination can receive restart mass. The update contracts differences, so repeated updates approach a unique solution.\n\nRead the settled values in paper order: approximately 0.203, 0.285 and 0.512. They describe long-run visit shares under this reader policy. If the final displayed digits sum to 0.999 or 1.001, remind students that rounding is only for display. The algorithm uses the unrounded values. Reset to see how far the first-round estimate for B was from its settled value.",
+      "lead": "PageRank is the distribution that one more update reproduces. Begin uniformly on Monday and watch the mass move.",
+      "exerciseId": "iterate-mass",
+      "source": "Page, Brin, Motwani and Winograd (1999), The PageRank Citation Ranking: Bringing Order to the Web. Course reading P01: https://amessbee.github.io/s27/#P01",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "damping",
+      "title": "Who gets the browsing readers?",
+      "titleFirst": false,
+      "timing": "00:39-00:43",
+      "note": "Invite pairs to pick the winner and the gap between the largest and smallest shares when alpha is zero. All shares are one third because every move ignores location and picks a paper uniformly. Choose 0.5 to give following and browsing equal weight. The Monday scores become approximately 0.242, 0.303 and 0.455. At 0.8 the gap widens again.\n\nAsk which part of B's score comes from the graph. Two papers point into B, but their contributions differ: P splits the following part of its mass between two references, while C directs all of its following mass to B. The amount at each source is itself determined by incoming flow. This recursion is why raw in-degree alone is insufficient to calculate PageRank.\n\nAsk whether a high score means the librarian should classify B as transport. A score encodes a visit probability under the chosen walk. It contains no topic name. To use it in prediction we need to specify how it combines with evidence such as abstract text. Leave that question open until after we reproduce the numbers in Python.",
+      "lead": "Hold the Monday graph fixed. Change only the probability of following a citation.",
+      "exerciseId": "damping-choice",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "code",
+      "title": "A PageRank update in Python",
+      "titleFirst": false,
+      "timing": "00:43-00:49",
+      "note": "Read refs as Monday's three outgoing lists. Indices 0, 1 and 2 stand for P, C and B. Walk through the creation of out first. Every destination receives the same initial browsing mass, (1 - a)/n. This is the entire population's browsing contribution because the incoming distribution sums to one.\n\nAsk students to trace the loop for source 0 at a uniform starting distribution. Its following mass is 0.8 times one third, shared between destinations 1 and 2. At source 2 the empty list selects range(n), so the following part of B's mass is spread to all three destinations. That fallback prevents a division by zero and keeps all the mass inside the collection.\n\nGive partners thirty seconds to point to the line that keeps updates synchronous. The loop reads old values from p and writes into a separate out list. If they updated p in place, later sources would distribute mass from a partially updated round. The snippet uses only Python's built-in operations. Keep it in the same Python session as the next slide.",
+      "lead": "Run this cell first. The rows are Monday's outgoing references, in order P, C, B.",
+      "code": "refs = [[1, 2], [2], []]\ndef step(p, refs, a=0.8):\n    n = len(p)\n    out = [(1 - a) / n] * n\n    for i, row in enumerate(refs):\n        dest = row or range(n)\n        for j in dest:\n            out[j] += a * p[i] / len(dest)\n    return out",
+      "prompt": "Point to the instruction that keeps B's mass in circulation.",
+      "exerciseId": "python-update",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "check",
+      "title": "Three numbers another pair can check",
+      "titleFirst": false,
+      "timing": "00:49-00:54",
+      "note": "Ask one partner to run or read the loop and the other to predict the output to three decimal places. This short reproducibility example uses 40 rounds from a uniform start. That is sufficient for this tiny graph at the chosen precision. A larger or differently damped graph should use a convergence check and an iteration limit.\n\nThe first printed line is [0.203, 0.285, 0.512]. The second is True because the total mass differs from one by less than the tolerance. Explain why the final rank vector alone is an incomplete report. A classmate also needs the edge direction, the paper order, the publication cutoff, alpha, the fallback rule, and the starting and stopping conventions to reproduce the calculation.\n\nOffer an independent test while the code is still on the screen. Set a=0 in a call to step. Any normalized p should produce the uniform vector in one step. Another test sends all starting mass to B and checks that its next distribution is uniform even at a=0.8. If time is tight, keep the first test and use the published-paper reproduction as the bridge to the cutoff audit.",
+      "lead": "Run this cell after the previous one. Save the paper order with the result.",
+      "code": "p = [1 / 3] * 3\nfor _ in range(40):\n    p = step(p, refs)\nprint([round(x, 3) for x in p])\nprint(abs(sum(p) - 1) < 1e-10)",
+      "prompt": "What result would make you check the dangling row first?",
+      "answer": "Monday gives [0.203, 0.285, 0.512] and True. If mass disappears, inspect how B distributes its share.",
+      "exerciseId": "python-result",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "calendar",
+      "title": "Can Friday change Monday’s score?",
+      "titleFirst": false,
+      "timing": "00:54-00:59",
+      "note": "Put P's Monday score on the board before showing Friday. Q now exists and cites P. Its appearance adds an incoming link to P and changes the number of papers available for uniform browsing. At alpha 0.8 the scores on Friday in order P, C, B, Q are approximately 0.236, 0.226, 0.407 and 0.131. P now ranks above C even though P still cites exactly the same two works.\n\nAsk whether P's stored feature in a Monday publication-time experiment should be replaced by 0.236 now that we have a more complete graph. Let someone make the tempting argument for using all the data. The task defines what would have been available at the decision time. P must keep the Monday value of about 0.203 in that experiment. A Friday retrospective cataloging experiment may legitimately use the Friday value.\n\nGive pairs a data check they can implement in plain English. Append Q to the raw archive and rerun the feature builder for the Monday cutoff. P's Monday score should remain the same. Removing Q after computing Friday PageRank fails because mass has already flowed through the later graph. Keep this distinction visible for the two evaluation settings ahead.",
+      "lead": "P's reference list stays the same. Predict what happens to P's rank when Q arrives and cites it.",
+      "exerciseId": "rank-cutoff",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "rule",
+      "title": "A topic vote from the bibliography",
+      "titleFirst": false,
+      "timing": "00:59-01:04",
+      "note": "Return to Lecture 2's fictional word feature. B and Q contain the word 'bus' in the abstract. P and C do not. Freeze two deliberately small classifiers before looking at the test labels. The text-only rule guesses Transport when the target abstract contains the word and Networks otherwise. The second rule keeps a Transport guess and gives a paper with no such word a second chance using its bibliography.\n\nFor P, compute the fraction of outgoing-reference PageRank belonging to bus-word papers. Its cited papers are C and B. Only B has the word. On Monday the fraction is about 0.512 divided by (0.285 + 0.512), or 0.643. With a threshold strictly greater than one half, the graph rule predicts Transport. Friday's ranks change, but that fraction still rounds to 0.643 here. This agreement is particular to the example.\n\nQ's own word makes both rules predict Transport on Friday. If a target lacks both the word and references, define the reference vote as zero. No catalog topic is used to construct the vote. Ask the class to commit both settings' predictions before seeing the scoring key. A weighted majority rule is a teaching baseline. It has no training step or claim to optimality.",
+      "lead": "Our text rule guesses Transport if the target abstract contains 'bus'. Otherwise it guesses Networks.",
+      "detail": "The graph rule also guesses Transport if bus-word papers hold more than half of the PageRank among the target's references. An empty list contributes zero.",
+      "formula": "P's Monday vote = 0.512 / (0.285 + 0.512)",
+      "prompt": "Only B and Q have the word. What does each rule predict for P?",
+      "answer": "Text guesses Networks. The reference vote is 0.643, so the graph rule guesses Transport.",
+      "exerciseId": "reference-vote",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "score",
+      "title": "Did the citation vote earn its keep?",
+      "titleFirst": false,
+      "timing": "01:04-01:09",
+      "note": "Hold out P and Q in both settings. The answer key is fictional: P is Transport and Q is Networks, a paper that mentions a bus while investigating a computer network. Release Q's label for scoring only after its Saturday catalog entry. It was unavailable to both models at prediction time. Keep both target labels masked while constructing every feature.\n\nIn the existing-collection job, compute both predictions using the Friday archive. In the at-publication job, P gets the Monday graph and Q gets the Friday graph. The text model guesses Networks for P and Transport for Q, so it gets zero of two. The graph rule guesses Transport for both, so it gets one of two. These paired counts happen to agree across the two settings. Ask which individual example changed and which mistake remains.\n\nAsk whether PageRank weighting itself deserves credit. An unweighted fraction for P would be exactly one half, which misses the strict threshold, but the threshold and this tiny example heavily shape the conclusion. Invite students to design an ablation on further held-out papers, fixing splits, cutoff, metric and tuning budget. With fitted models, train and tune using only permissible data. Two illustrative labels are far too few to claim an improvement beyond this archive.",
+      "lead": "Score the same two hidden topics within each setting. The fictional scoring key is P = Transport and Q = Networks.",
+      "columns": [
+        "Setting",
+        "Snapshots for P, Q",
+        "Text guesses (P, Q)",
+        "Graph guesses (P, Q)"
+      ],
+      "rows": [
+        [
+          "Existing collection",
+          "Friday, Friday",
+          "Networks, Transport",
+          "Transport, Transport"
+        ],
+        [
+          "At publication",
+          "Monday, Friday",
+          "Networks, Transport",
+          "Transport, Transport"
+        ]
+      ],
+      "prompt": "Score both columns. Which paper accounts for the difference?",
+      "answer": "In each setting text gets 0/2 and text + citations gets 1/2. P changes. Both miss Q.",
+      "exerciseId": "score-pair",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "spectral",
+      "title": "Two ways to describe the same three papers",
+      "titleFirst": false,
+      "timing": "01:09-01:13",
+      "note": "Return to Monday so the next idea starts with exactly the graph everyone knows. For this slide alone, ignore citation directions and draw an undirected edge for each citation. The three edges make a triangle, so each vertex has degree two. The degree matrix D has twos along the diagonal. For the undirected adjacency A, the combinatorial Laplacian is L = D - A.\n\nUse the bus-word signal x in Monday order P, C, B, with values 0, 0, 1. Ask pairs to count the edges whose endpoints disagree. The P-B and C-B edges disagree, while P-C agrees. The Laplacian energy x-transpose L x is the sum of squared differences over undirected edges, counting each edge once. It equals 2. PageRank and the Laplacian use two different views of the same records in this illustration.\n\nMake the week's spectral connection briefly. The stationary PageRank row vector is a left eigenvector with eigenvalue one of the damped transition matrix. Laplacian eigenvectors give signals with different amounts of variation across an undirected graph. Later work can ask how local and larger-scale descriptors help prediction. P01 is the original PageRank reading and P06 explores interpretable multiscale structural descriptors. Both are specialist options on the week-two schedule.",
+      "lead": "For this comparison only, erase Monday's arrowheads. Color B for 'bus' and leave P and C uncolored.",
+      "detail": "The undirected graph Laplacian L = D - A measures variation of a signal across edges. D contains the node degrees.",
+      "prompt": "Count one point per edge whose endpoint colors differ. What is the total?",
+      "answer": "Two edges disagree: P-B and C-B. For this binary signal, xᵀLx = 2.",
+      "exerciseId": "laplacian-color",
+      "source": "https://amessbee.github.io/s27/#P06",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "exit",
+      "title": "Your reader’s receipt",
+      "titleFirst": false,
+      "timing": "01:13-01:15",
+      "note": "Give the room one minute to write a receipt for a colleague who will rebuild P's publication-time feature. A complete answer names the Monday snapshot with P, C and B, follows citations with probability 0.8, uses a uniform restart and uniform fallback at B, and gives P about 0.203 of the stationary mass. The colleague needs the paper ID to attach the score correctly.\n\nFor the final minute ask one student what would convince them that citations helped topic prediction. Look for a comparison on identical held-out papers under the same cutoff with hidden labels, and a concrete prediction changed by the added graph evidence. If someone proposes comparing Friday graph scores to a Monday text experiment, ask which librarian they want to serve.\n\nClose by returning to the first bet. B was the most visited paper under the chosen policy. Students now have both an explanation of the mechanism and a way to check it. Keep the time for the exit response even if a previous discussion ran long.",
+      "lead": "P needs a topic on Monday. Give a partner enough information to reproduce one graph feature.",
+      "quote": "My reader uses ___ for an empty bibliography. With a follow probability of ___, P's share on ___ is about ___.",
+      "prompt": "What comparison would tell you whether that feature helps?",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "slides": [
+    {
+      "layout": "custom",
+      "scene": "cover",
+      "title": "Which citations count?",
+      "timing": "00:00-00:02",
+      "note": "Leave the Friday citation drawing on screen while people settle. Name the papers for anyone who missed Monday's class. P is the newly published paper whose topic the librarian wants. C and B are older works that P cites, and Q is a paper that appears on Friday and cites P. Every record in this exercise is fictional. One finger on a drawing or one line of scratch paper is enough to join in.\n\nAsk everyone to imagine printing Friday's graph and taking it back to Monday. Which arrow would give the printout away? Let people point before anyone names an answer. Q citing P is the new arrow. Someone may also point out that the whole paper Q would be missing. Welcome that distinction. It is possible to remove a future edge while accidentally leaving a future paper's abstract in a dataset.\n\nPreview what the room will make by the end: a graph someone else can rebuild and a short account of what the librarian was allowed to see. If projecting this browser, close the notes with N and use the preparation page on another device.",
+      "titleFirst": false,
+      "lead": "Someone slipped Friday's bibliography into Monday's folder.",
+      "prompt": "Which arrow gives it away?",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    },
+    {
+      "layout": "custom",
+      "scene": "ledger",
+      "title": "Two editions of the bibliography",
+      "timing": "00:02-00:07",
+      "note": "Invite a volunteer to be the cataloger. On Monday, point to P and read its reference list as two ordered pairs. A second student supplies C citing B. Count the nodes, then the edges. Select Friday only after the room has predicted what will change. There are now four papers and four edges. The only extra edge is Q citing P.\n\nAsk what changed in P's own bibliography. The answer is nothing. P has two references on both days, yet its count of incoming citations grows from zero to one. Write the phrases 'papers P cites' and 'papers citing P' on opposite sides of the board. They will be the meanings of a row and a column later.\n\nUse the button to go back to Monday. If someone wants to erase the Q arrow but retain a dot for Q, ask what that dot would denote at publication time. In this archive the paper has yet to exist. Define the snapshot as the papers available at a stated time together with the citation edges available between them.",
+      "titleFirst": false,
+      "lead": "An arrow runs from a paper to a work in its reference list. Predict what changes in P's record when Q appears.",
+      "exerciseId": "snapshot-ledger",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "trail",
+      "title": "How far can a reader get from Q?",
+      "timing": "00:07-00:13",
+      "note": "Give each pair an imaginary library slip with Q on it. For one step they may open exactly one reference. For two steps they must open a reference of that reference. Start with Q selected and one step showing. Its only reference is P. Before switching to two steps, ask each person to write every possible destination. The two choices after P are C and B.\n\nLet the room choose another starting paper by clicking a node. From P, one step reaches C and B, while exactly two steps reach only B via C. Ask why B appears in both answers. A direct citation and a two-step chain can coexist. The display lists distinct endpoints for exactly the selected number of steps. Counting paths or collecting all destinations up to that number would answer different questions.\n\nChoose B to produce an empty list. A student might say the experiment broke because two papers cite B. Follow the arrowheads with them. This reader may move only into a bibliography. If time runs short, keep the Q and P examples and leave B as the prompt for the next slide.",
+      "titleFirst": false,
+      "lead": "Pick a starting paper. Before changing the step count, name every paper the reader could land on.",
+      "exerciseId": "exact-steps",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "connect",
+      "title": "Can B send a reader back to Q?",
+      "timing": "00:13-00:17",
+      "note": "Ask one partner to make the case that the Friday graph is connected. Ask the other to find a pair with no directed route. Allow about thirty seconds for them to point out their evidence. Both claims can be made precise. Erasing the arrowheads leaves one connected piece. In the directed graph Q reaches B, while B reaches only itself if we allow a path of length zero.\n\nIntroduce the two names after students have supplied examples. Weak connectivity means the underlying undirected graph is connected. Strong connectivity requires a directed path from every node to every other node. In this example the strong components are four singletons. To justify that last statement, order the papers Q, P, C, B and observe that every edge goes forward in that list.\n\nIf someone suggests adding a return arrow, ask which real-world event it would claim. A reverse traversal can be useful for finding citing papers, but inserting it into the bibliography would record a new citation. This distinction matters when a model aggregates across a graph. Next, the cataloger will hand us just one column of numbers.",
+      "titleFirst": false,
+      "lead": "A colleague says all four Friday papers are connected. Another says B cannot reach Q. Can both be right?",
+      "prompt": "Trace a route with the arrowheads. Then try again with the arrowheads covered.",
+      "answer": "Yes. Friday's graph is weakly connected. It has four strongly connected components, one per paper.",
+      "exerciseId": "connectivity",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "receipt",
+      "title": "An arrow with a missing label",
+      "timing": "00:17-00:22",
+      "note": "Show the signed incidence column alone and invite students to reconstruct the missing bibliography entry. We use one column per edge, with -1 at its source and +1 at its destination. Reading in order P, C, B, Q, the four entries are +1, 0, 0, -1. Q is the source and P the destination. Have a student say it as ordinary language before revealing.\n\nNow ask where to write a 1 in a directed adjacency matrix whose row cites its column. It belongs at row Q and column P. If the first answer is row P, use the library action: a person standing at Q opens its references and finds P. The two representations encode the same edge, even though their columns mean different things.\n\nA checksum is available for this loop-free graph. Each incidence column sums to zero, so a sum of one would signal an incomplete entry or a sign error. Zero alone cannot prove the endpoints are correct. Mention that some texts reverse the sign convention. A reader needs the declared convention and paper order to reconstruct the edge.",
+      "titleFirst": false,
+      "lead": "The cataloger kept one signed incidence column. Here -1 marks the citing paper and +1 marks the cited paper.",
+      "columns": [
+        "P",
+        "C",
+        "B",
+        "Q"
+      ],
+      "rows": [
+        [
+          "+1",
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      "prompt": "Recover the citation. Which adjacency cell becomes 1?",
+      "answer": "Q cites P. Put a 1 in row Q, column P.",
+      "exerciseId": "incidence-receipt",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "csr",
+      "title": "A bookshelf with an empty row",
+      "timing": "00:22-00:28",
+      "note": "Give the class the paper order P, C, B, Q, indexed from zero. Place P's destinations C and B in the first two slots. C contributes another B. B has an empty reference list. Q contributes P. The packed destination indices are therefore [1, 2, 2, 0]. These are the stored column indices of a compressed sparse row representation, often called CSR.\n\nUse the buttons to inspect one row at a time. The offsets [0, 2, 3, 3, 4] say where each row starts and where the last row ends. Select B and ask why there are two adjacent threes. Its slice begins at slot 3 and ends just before slot 3, so the row is empty. Then select Q. Its row begins at the same slot and ends at 4, which yields destination index 0, or P.\n\nAsk a partner to recover the out-degree using only two offsets. Subtract start from stop. In this binary graph each stored entry has value 1. A general CSR array also stores a value for every stored position. Resist claiming that four papers already save memory. The benefit comes when many possible pairs have no edge and the graph is large.",
+      "titleFirst": false,
+      "lead": "In compressed sparse row (CSR) storage, each paper owns a slice of one long reference list. Use the order P, C, B, Q.",
+      "exerciseId": "csr-rows",
+      "source": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_array.html",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "python",
+      "title": "Can Python find B's empty shelf?",
+      "timing": "00:28-00:33",
+      "note": "Read the code from top to bottom. Each position in src pairs with the same position in dst. The first pair is 0 to 1, meaning P cites C. The explicit 4 by 4 shape represents the entire Friday node set. Values [1]*4 assign unit weight to these four distinct citations. SciPy builds the row storage that the room just assembled.\n\nGive students a minute to calculate the two outputs on paper. The differences between neighboring offsets are 2, 1, 0, 1. These are outgoing counts by paper. The final line looks up row 3, column 0 and returns 1 for Q citing P. Advance to reveal. For a live demo, change only the lookup to A[0, 3] and predict 0. Both lookups involve the same papers in opposite roles.\n\nStudents can run the snippet in a Python environment containing NumPy and SciPy. A projector and a hand trace are sufficient in class. If someone asks about a paper with zero incoming and outgoing edges, explicit shape plus the index-to-paper mapping is what keeps an isolated node addressable. Keep that mapping beside any saved array.",
+      "titleFirst": false,
+      "lead": "Use Friday's paper order P, C, B, Q. Read each source and destination at the same position as one citation.",
+      "code": "import numpy as np\nfrom scipy.sparse import csr_array\nsrc, dst = [0, 0, 1, 3], [1, 2, 2, 0]\nA = csr_array(([1]*4, (src, dst)), shape=(4, 4))\nprint(np.diff(A.indptr).tolist())\nprint(A[3, 0])",
+      "prompt": "Predict both outputs before running the code.",
+      "answer": "The out-degrees are [2, 1, 0, 1]. The lookup returns 1 because Q cites P.",
+      "exerciseId": "python-sparse",
+      "source": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_array.html",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "feature",
+      "title": "Whose abstract reaches P?",
+      "timing": "00:33-00:38",
+      "note": "For this fictional archive, suppose the word 'bus' appears in the abstracts of B and Q. It does not appear in P or C. These are word features observed when a paper is available. They are separate from the librarian's topic labels. Hand each pair the feature vector [0, 0, 1, 1] in Friday order P, C, B, Q.\n\nAsk students to compute P's entry of A times x with the paper order still visible. P's row selects C and B, so the count is 0 + 1 = 1. Now switch to incoming citations and ask which paper supplied that evidence. Q alone cites P, and Q's feature is 1. The totals coincide on Friday for two quite different reasons. Use the on-screen controls to display both contributors.\n\nSwitch back to Monday with incoming citations selected. P has no incoming paper and the count becomes zero. Its outgoing count remains one, from B. If a student treats the input word as proof of the topic, ask how often a computer-network paper could mention a bus. This computation produces a feature that a predictive rule might use, not a guaranteed label.",
+      "titleFirst": false,
+      "lead": "In this example B and Q use the word 'bus' in their abstracts. P and C do not. Who supplies each count?",
+      "exerciseId": "direction-and-time",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "jobs",
+      "title": "Two jobs for the same librarian",
+      "timing": "00:38-00:43",
+      "note": "Ask two students to play librarians with different deadlines. One files P when it arrives on Monday. The other fills a missing topic in an existing Friday collection. Write their prediction times before discussing any features. In both jobs the target is the same missing topic of P. In both jobs its true label stays hidden while making the prediction.\n\nHave the Monday librarian list available abstracts and publication dates: B and C are older, and P has just appeared. Q is unavailable. The Friday librarian also has Q's abstract and date and may use Q citing P. For this exercise B and C already have known topic labels on Monday. Specify that Q's catalog topic will first be entered on Saturday. Publication and annotation can follow different clocks.\n\nGive pairs a minute to draw two columns headed Monday and Friday. Leave the columns on their paper for the evidence game. If someone asks when the evaluator gets P's answer, say it can be released after the prediction is recorded and then used to score it. The input table and the later scoring key serve different people.",
+      "titleFirst": false,
+      "lead": "Both jobs predict P's hidden topic. B and C have known topics by Monday. Q arrives Friday and receives its catalog topic on Saturday.",
+      "columns": [
+        "Librarian",
+        "Job",
+        "Snapshot"
+      ],
+      "rows": [
+        [
+          "Monday",
+          "Classify P when it appears",
+          "P, C and B"
+        ],
+        [
+          "Friday",
+          "Fill P's missing topic in an existing collection",
+          "P, C, B and Q"
+        ]
+      ],
+      "prompt": "Make two columns on paper. Which clues belong in each?",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    },
+    {
+      "layout": "custom",
+      "scene": "evidence",
+      "title": "Would you admit this clue?",
+      "timing": "00:43-00:51",
+      "note": "Assign a pair the job of defending each decision. The choices describe when a clue could be used as an input for P's topic. Use Both dates, Friday only, or Neither date. Read one clue aloud. Take a silent vote before choosing on the projector. The feedback explains the actual availability. A second click on another answer lets the room revise its decision. Use Next clue to continue.\n\nThe first clue, P's references to C and B, is available at both times. The stored Friday value of P's incoming citation count is usable only Friday. P's own gold topic must stay hidden both times. B's previously entered topic is available at both times. Q's Friday abstract is available only Friday. Q's topic, cataloged Saturday, is unavailable in both jobs. The last one separates the date of a document from the date of a label attached to it.\n\nIf discussion slows, ask the same two questions for each clue: when did the item exist, and would using it expose our target? Spend the most time on the stored count and the Saturday label. Ask one pair to change one timestamp so their answer would change. The class now has the ingredients for auditing a completed experiment.",
+      "titleFirst": false,
+      "lead": "You are classifying P. Choose when the clue can be used, then compare your reasoning with the archive record.",
+      "exerciseId": "clue-audit",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "repair",
+      "title": "The Friday fingerprint",
+      "timing": "00:51-00:56",
+      "note": "Read the lab partner's recipe as a debugging story. They computed incoming counts over the entire Friday graph. They joined the counts to the paper table and later removed papers with publication dates after Monday. Ask the class to point to the first operation that makes a Monday prediction unusable. Give people a full minute to write a corrected order.\n\nShow why the error survives the final filter. The Q row disappears, but the P row keeps the value 1 copied from Friday's incoming count. P is still present on Monday, so removing later rows never touches this stale value. The repaired Monday pipeline first selects the Monday papers and edges, then counts incoming edges, then joins counts by paper ID. P's Monday count is 0.\n\nInvite a student to propose a small regression check in ordinary English. One is that appending a future paper to the raw archive must leave every already-produced Monday feature identical. A second is to store the snapshot cutoff alongside the feature table. Ask whether selecting the right date also guarantees alignment by paper ID. That question leads to the next puzzle.",
+      "titleFirst": false,
+      "lead": "A colleague builds P's Monday features like this.",
+      "rows": [
+        [
+          "1",
+          "Count incoming citations on Friday's graph."
+        ],
+        [
+          "2",
+          "Attach each count to its paper."
+        ],
+        [
+          "3",
+          "Drop papers published after Monday."
+        ]
+      ],
+      "prompt": "Where does Q survive after its own row disappears?",
+      "answer": "P still carries Friday's count of 1. Filter papers and edges first, then recompute P's count. Monday gives 0.",
+      "exerciseId": "repair-cutoff",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "index",
+      "title": "The graph survived a sort. Did its features?",
+      "timing": "00:56-01:00",
+      "note": "Explain that a colleague alphabetized the Friday metadata. The adjacency matrix still has row and column order P, C, B, Q, while the new feature list uses B, C, P, Q. Ask the room to attach the new values by position and to compute P's outgoing 'bus' count. P's row selects positions 1 and 2. In the alphabetized feature list those positions contain C and P, both zero. The resulting count is 0.\n\nRebuild the vector by paper ID in matrix order. P, C, B, Q yields [0, 0, 1, 1]. P's row now selects 0 and 1 for C and B, and the corrected count is 1. If someone insists the order should always be alphabetical, agree that any declared order works when both axes and the feature rows follow it.\n\nHave a pair invent a test that needs no classifier. Permute the papers, reorder both axes and the features consistently, run the computation, then compare outputs by paper ID. The resulting values should agree. This is a different failure from time leakage. A dataset can pass the timestamp check and still attach the wrong abstract to a paper.",
+      "titleFirst": false,
+      "lead": "The matrix still uses P, C, B, Q. A spreadsheet sort changes the order of the word features.",
+      "columns": [
+        "Feature order",
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "rows": [
+        [
+          "P, C, B, Q",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "B, C, P, Q",
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "prompt": "Use P's matrix row [0, 1, 1, 0] with the sorted feature list. What goes wrong?",
+      "answer": "P's count falls from 1 to 0. Match each feature row to its paper ID before multiplying.",
+      "exerciseId": "paper-id",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "handoff",
+      "title": "Could another pair rebuild your Monday?",
+      "timing": "01:00-01:07",
+      "note": "Give each pair three minutes to write a handoff for a colleague who has never seen today's drawing. They can sketch it or write ordered pairs. Require a cutoff, a map between paper IDs and array indices, the eligible edges and the topic label that must be hidden. Ask them to include one expected feature value so a colleague can check the result. Students working alone can cover their drawing and reconstruct from their own instructions.\n\nSwap with a neighbor for two minutes. The receiving pair tries to rebuild the graph without asking what the author intended. A good Monday handoff contains IDs P, C, B in some declared order, the edges P to C, P to B and C to B, and a mask on P's topic. Useful tests include out-degree(P) = 2, in-degree(P) = 0 and outgoing bus-word count(P) = 1.\n\nUse the final two minutes to hear one ambiguity and its repair. An unspecified vector order, a Friday count copied into Monday's file or the accidental inclusion of P's label each gives a different repair. If you are running behind, skip public reporting and have every pair make one edit. Keep the handoff for the comparison on the next slide.",
+      "titleFirst": false,
+      "lead": "Write a handoff for a classmate who has never seen the picture. Swap sheets and see whether they can reconstruct yours.",
+      "rows": [
+        [
+          "Archive",
+          "Specify the cutoff, paper order and directed edge list."
+        ],
+        [
+          "Prediction",
+          "Name the hidden label and the available features."
+        ],
+        [
+          "Check",
+          "Include one expected count. Swap sheets and try it."
+        ]
+      ],
+      "exerciseId": "handoff",
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "comparison",
+      "title": "What would count as a fair test?",
+      "timing": "01:07-01:12",
+      "note": "Return to the course question for next week. Does graph structure help the librarian beyond the abstract alone? Keep today's protocol explicit. In a Friday collection, withhold the topics of a fixed group of existing papers. Both candidate models are evaluated on those same papers. Known non-target labels may be used only if the chosen protocol permits them. The admissible graph is the Friday collection.\n\nFor publication-time prediction, train and tune on earlier data and evaluate on later target papers. Rebuild the graph evidence up to each prediction time. Within this setting, give both models the same held-out papers, text, label policy and evaluation metric. The graph-aware version also receives features built from eligible citations. Select settings on validation papers and score the held-out papers after predictions are frozen.\n\nInvite students to challenge a comparison between a Friday graph model and a Monday text model. An apparent gain could come from the later evidence or easier target set. A complete reply proposes running both models within each setting. There is no measured winner in today's four-paper archive. Week two will add structural descriptors, random walks and PageRank that make the comparison worth running.",
+      "titleFirst": false,
+      "lead": "A paper claims that citations improve topic prediction. Give each model the same test inside each setting.",
+      "columns": [
+        "Setting",
+        "Text model",
+        "Text + graph model"
+      ],
+      "rows": [
+        [
+          "Existing collection",
+          "Friday abstracts",
+          "Same abstracts and Friday graph"
+        ],
+        [
+          "At publication",
+          "Abstracts available by the cutoff",
+          "Same abstracts and cutoff graph"
+        ]
+      ],
+      "prompt": "A colleague compares Friday's graph model with Monday's text model. What else changed?",
+      "answer": "The evidence date changed. Compare both models on the same held-out papers within each setting.",
+      "exerciseId": "matched-test",
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "revealSteps": 1,
+      "kind": "activity"
+    },
+    {
+      "layout": "custom",
+      "scene": "exit",
+      "title": "A receipt for one prediction",
+      "timing": "01:12-01:15",
+      "note": "Offer a sixty-second exit ticket. Ask students to complete the sentence for either job. One Monday answer is: I would give the librarian P's abstract and its two outgoing references, hide P's true topic, and check that P has zero incoming citations. One Friday answer allows Q citing P, still hides P's topic, and checks that P's incoming count is one.\n\nGive a second minute to someone who wants to challenge a partner's receipt. The challenge should name a concrete change, such as adding a Saturday label or sorting a feature table. Ask what single test would catch the change. A student who prefers to work privately can write the challenge on the back of the paper.\n\nInvite the class to the optional three-hour Saturday lab to explore graph machine learning together. Suggest swapping Monday handoffs with a classmate or inventing a different graph and testing one feature. Students can also come to hear someone else's question.\n\nClose by returning to the first drawing. Ask which graph a random reader should walk on if the prediction is due Monday. The class can now defend a precise answer before learning the walk itself. Next week takes up that walk, PageRank and other descriptions of graph structure. No specialist paper is required for this week's primer.",
+      "titleFirst": false,
+      "lead": "Choose Monday or Friday. Write a sentence that another student could check against the archive.",
+      "quote": "At this cutoff I would use ___, hide ___, and check that P's ___ equals ___.",
+      "prompt": "At the optional three-hour Saturday lab, bring your citation graph and explore a graph ML idea with classmates.",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    }
+  ]
+}

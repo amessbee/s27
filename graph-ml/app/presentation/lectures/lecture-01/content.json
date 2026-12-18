@@ -1,0 +1,457 @@
+{
+  "slides": [
+    {
+      "layout": "custom",
+      "scene": "cover",
+      "title": "What can a node know?",
+      "timing": "00:00-00:02",
+      "note": "Before students arrive, open this slide and keep a sheet of paper or a board marker handy. Rehearse the node selection on slide 2 and the Run one round button on slides 4 and 6. Reset each demonstration before showing it. If you project this browser window, close the notes panel first. The separate preparation view works well on another device.\n\nOpen with: \"Choose any dot. Imagine dragging a pencil along the lines. Is there a dot you can never get to?\" Give people twenty seconds with the drawings. They can point, sketch, or simply think. Ask someone for an observation they would make to a friend who has never taken a graph course. Take \"two little islands\" as seriously as \"disconnected components.\"\n\nHold back the explanation of neural networks. Say that by the end of class they will be able to explain why a person looking at this page and a node inside a drawing can reach different conclusions. Move on as soon as someone describes a difference in where the pencil can go.",
+      "titleFirst": false,
+      "lead": "Pick a dot in each picture. Where can you get to without lifting your finger?",
+      "source": "https://amessbee.github.io/blogs/a-graph-you-can-see/"
+    },
+    {
+      "layout": "custom",
+      "scene": "routes",
+      "title": "How many dots can you visit?",
+      "timing": "00:02-00:06",
+      "note": "Choose the top node of the ring. Before clicking, ask everyone to count the distinct dots their pencil could reach, including the one under its tip. Ask for the same count starting in the left triangle. Select both starting points to reveal six and three. Try another starting point in the right triangle so the room sees the highlighted set move while its size stays three.\n\nName what they just measured. A connected component is a maximal set of nodes that can reach one another by paths. The ring has one component and the second drawing has two. If someone counts five in the ring, ask whether they counted the starting node. A path of length zero makes it reachable from itself. If someone counts a return visit twice, circle each distinct destination once.\n\nAsk for a property the drawings share. Both have six nodes and six edges. Every node has degree two. Leave that last observation on the board. It is the only structural clue our next player will get in the first round.",
+      "titleFirst": false,
+      "lead": "A dot is a node. A line is an edge. A path follows edges from one node to another.",
+      "prompt": "Point to a starting node, predict the count, then select it.",
+      "kind": "activity",
+      "exerciseId": "reachable"
+    },
+    {
+      "layout": "custom",
+      "scene": "inbox",
+      "title": "You are one of the dots",
+      "timing": "00:06-00:09",
+      "note": "Give each side of the room a drawing in imagination. A student can play from their seat. Ask everyone to write the contents of the two slips arriving at their chosen node. Say explicitly that a slip has a value, with no sender name, return address or coordinates. Pause before pressing Next.\n\nReveal the two ones. Ask a student who chose a triangle to read their answer without naming the drawing. Ask a ring student whether they could have given exactly that answer. This lets the room discover the ambiguity through two voices. If nobody volunteers, read the two identical inboxes yourself.\n\nA likely objection is that the two neighbors in a triangle know each other. Agree that the edge is present. Ask the student to point to the part of either slip that reports that edge. The drawing supplied that information to us. Now ask whether a second round of anonymous slips could bring the missing clue.",
+      "titleFirst": false,
+      "lead": "Everyone starts with 1. Send a copy to each neighbor. You can open only the slips addressed to you.",
+      "prompt": "Could your two slips tell you which drawing you live in?",
+      "answer": "Both inboxes contain 1 and 1. Neither slip says whether its sender knows the other sender.",
+      "revealSteps": 1,
+      "kind": "activity",
+      "exerciseId": "inbox"
+    },
+    {
+      "layout": "custom",
+      "scene": "rounds",
+      "title": "Would another round help?",
+      "timing": "00:09-00:13",
+      "note": "Start at round zero. Work one update aloud at a single node: its old value is 1 and the two messages are 1 and 1. Write 1 + 1 + 1 = 3. Press Run one round. Have pairs predict the next value before pressing again. It is 9, then 27 after round three.\n\nIf a pair gets 5 or a mixture of values, ask which round their messages came from. In our protocol everyone reads the old values, computes privately, then reveals their new value together. Updating a neighbor from a value just written during the same round describes a different protocol.\n\nFor a quick argument that covers any number of rounds, let a student name the common value x. Every node would receive x twice and keep x once, so all would move together to 3x. The ring and triangles agree at the start and the update preserves agreement. Ask what part of that argument survives if the update itself can learn.",
+      "titleFirst": false,
+      "lead": "Keep your value and add the values your neighbors sent. Everyone updates at the same time.",
+      "kind": "activity",
+      "exerciseId": "uniform-rounds"
+    },
+    {
+      "layout": "custom",
+      "scene": "rule",
+      "title": "Where learning enters",
+      "timing": "00:13-00:17",
+      "note": "The classroom arithmetic had a fixed rule. For a concrete learning problem, imagine labeled training graphs whose target is whether they are connected. A message-passing graph neural network stores a vector at each node. At each layer it summarizes incoming messages, combines that summary with the node's old vector, and applies the same learned function at every node in that layer. A graph classifier might sum the final vectors and use the result to predict a label. Training adjusts parameters using errors on labeled examples.\n\nBefore revealing, ask whether more training examples can give these two specific inputs different predictions. If all starting features match and the only messages come from adjacent nodes, each node receives the same pair of vectors. A shared deterministic update gives each the same next vector. Both graphs then supply six copies of that vector to the same order-independent readout.\n\nLimit the claim to this setup. Node identifiers, marked inputs, triangle counts or another model family change the information available. If someone proposes one of these, invite them to design the smallest change. We will try marking just one node.",
+      "titleFirst": false,
+      "lead": "A graph neural network (GNN) can learn how to combine a node's own features with messages from its neighbors.",
+      "formula": "new state = update(own state, neighbor summary)",
+      "detail": "Training adjusts the shared update and prediction rules using labeled examples.",
+      "prompt": "If every node receives identical inputs, could training alone separate our two graphs?",
+      "answer": "Every node still gets the same new state. Summing six identical states gives the same graph summary in both drawings.",
+      "revealSteps": 1,
+      "source": "Xu et al., How Powerful are Graph Neural Networks? https://arxiv.org/abs/1810.00826"
+    },
+    {
+      "layout": "custom",
+      "scene": "beacon",
+      "title": "One dot gets a head start",
+      "timing": "00:17-00:22",
+      "note": "Check that round zero has one marked node in each drawing. Ask the room to predict how many nodes will hold a positive number after two rounds. A prediction of four in the ring often comes from counting only the recipients. Remind students that the source keeps its previous value. Run once. The source and its two neighbors are positive in both graphs.\n\nRun a second time. Trace the two new destinations around the ring. The positive counts are now five and three. At round three the last ring node receives a message, while the other triangle still has no path from the source. Click another node to move the source and return the experiment to round zero. Invite a student to predict which quantities will stay the same.\n\nFor your board sketch, number the ring clockwise from the source. After two rounds its values are 3, 2, 1, 0, 1, 2. In the marked triangle they are 3, 3, 3, and the other triangle stays zero. Hold onto these numbers for the next question.",
+      "titleFirst": false,
+      "lead": "One node starts at 1. The others start at 0. Keep the same update rule.",
+      "prompt": "After two rounds, how many nodes will have heard from the source?",
+      "kind": "activity",
+      "exerciseId": "beacon"
+    },
+    {
+      "layout": "custom",
+      "scene": "readout",
+      "title": "What would your counter count?",
+      "titleFirst": false,
+      "lead": "Same experiment, after two rounds. Choose a way to summarize each drawing.",
+      "columns": [
+        "Measurement",
+        "Ring",
+        "Two triangles"
+      ],
+      "rows": [
+        [
+          "Node values, sorted",
+          "0, 1, 1, 2, 2, 3",
+          "0, 0, 0, 3, 3, 3"
+        ],
+        [
+          "Sum of the values",
+          "9",
+          "9"
+        ],
+        [
+          "Nodes with a positive value",
+          "5",
+          "3"
+        ]
+      ],
+      "prompt": "Which summary would let you identify the ring?",
+      "answer": "Count the nodes with a positive value. Adding the values loses the difference.",
+      "revealSteps": 1,
+      "kind": "activity",
+      "exerciseId": "readout",
+      "source": "https://amessbee.github.io/blogs/a-graph-you-can-see/",
+      "timing": "00:22-00:25",
+      "note": "Tell the room that a colleague in another building can receive one number about each experiment. Let the class choose what number to send. The two sorted lists are the same values they just generated, now written without their drawing positions. Give partners twenty seconds to compute both candidate summaries.\n\nAdding gives 9 for the ring and 9 for the triangles. Counting entries greater than zero gives 5 for the ring and 3 for the triangles. Ask someone to explain which calculation preserves the spread of the signal. Advance to reveal the conclusion. A readout turns a set of node states into a graph-level summary. This example shows exactly how a poor choice can discard a distinction that the node states contain.\n\nIf a student proposes the maximum, try it: each list has maximum 3. The minimum is 0 in both as well. A different working answer is to count the zeros. Emphasize that we supplied the marked starting node as extra information. Move from the toy signal to a librarian who also has to decide which information is worth keeping."
+    },
+    {
+      "layout": "custom",
+      "scene": "abstract",
+      "title": "A paper lands on your desk",
+      "timing": "00:25-00:28",
+      "note": "Read the fictional abstract aloud once. Give everyone a moment to choose transport, computer networks, or undecided. Ask what the word \"connection\" meant to them. A missed bus transfer and a failed network connection are both defensible interpretations. This is a low-stakes way for someone to change their mind in public.\n\nBefore advancing, ask what single extra piece of evidence a librarian could reasonably inspect. Take two suggestions. Reveal the two cited titles, then ask who would change their guess. The fictional editor filed P under transport. A reference can identify a community or a method, but a paper can cite work from a different field. The neighbor evidence changes a guess without guaranteeing the target label.\n\nName the prediction unit now: the librarian wants one topic for paper P. The title and abstract are properties of P. The bibliography gives relations to other papers. Ask the room how it would record the direction of each relation on a page.",
+      "titleFirst": false,
+      "lead": "A librarian needs a topic for paper P. Which shelf would you try first?",
+      "quote": "We estimate how delays spread when one connection is missed.",
+      "prompt": "Transport, computer networks, or too little evidence?",
+      "answer": "P cites two papers about buses. Transport is a reasonable guess. What else might a paper cite across fields?",
+      "revealSteps": 1,
+      "kind": "activity",
+      "exerciseId": "topic"
+    },
+    {
+      "layout": "custom",
+      "scene": "citations",
+      "title": "Which way does a citation point?",
+      "timing": "00:28-00:31",
+      "note": "Use your finger to follow the arrowheads. P cites both older papers C and B, and C cites B. Ask one student to read the arrow P to C as a sentence. This prevents a common reversal when people interpret an arrow as the direction that influence travels. Here the arrow follows the bibliography.\n\nLet someone trace a two-step path. P to C to B is the only one from P in this tiny graph. The direct arrow from P to B gives a path of length one as well. A student may report one because that is the shortest path. Ask them to follow exactly two arrows with you.\n\nAt this snapshot P has two outgoing citations and zero incoming citations. Its abstract is a usable feature and its true topic is the label we want to predict. An older paper's known topic might be an input if the librarian genuinely has it. Keep P's label covered. The next representation should let us reconstruct the exact same arrows.",
+      "titleFirst": false,
+      "lead": "A node is a paper. An arrow runs from a paper to a work it cites.",
+      "prompt": "Start at P. Which paper can you reach in exactly two citation steps?",
+      "answer": "P cites C, and C cites B. The two-step path ends at B.",
+      "revealSteps": 1
+    },
+    {
+      "layout": "custom",
+      "scene": "matrix",
+      "title": "How would you store those arrows?",
+      "timing": "00:31-00:34",
+      "note": "Leave Adjacency selected first. Read the row and column labels aloud in order P, C, B. Ask for the cell in row P and column C. It contains 1 because P cites C. Reverse the lookup and the answer is 0. The first row is 0, 1, 1 and its sum is P's out-degree, 2.\n\nSwitch to Incidence. Rather than naming a destination paper, each column now names a particular arrow. In the P to C column, find -1 at P and +1 at C. Ask students where the third row's zero comes from: B is not an endpoint of this arrow. Summing this column gives zero because each arrow leaves one source and enters one destination.\n\nIf time is tight, demonstrate just that first column. The important preparation for Python is that the same graph can also be three ordered pairs. Students who want a software connection can revisit the matrix view after class. No packages or laptops are needed for the next trace.",
+      "titleFirst": false,
+      "lead": "Read the picture and its matrix together. Find the entry for P citing C.",
+      "kind": "activity",
+      "exerciseId": "matrix"
+    },
+    {
+      "layout": "custom",
+      "scene": "python",
+      "title": "Three citations in Python",
+      "titleFirst": false,
+      "lead": "Read each pair as (citing paper, cited paper). What will the last two lines print?",
+      "code": "edges = [(\"P\", \"C\"), (\"P\", \"B\"), (\"C\", \"B\")]\nrefs = [dst for src, dst in edges if src == \"P\"]\n\nprint(refs)\nprint(len(refs))",
+      "answer": "['C', 'B'] and 2. The length of P's reference list is its out-degree.",
+      "prompt": "Try changing P to B. Trace it on paper or in any Python 3 session.",
+      "kind": "activity",
+      "exerciseId": "python-trace",
+      "revealSteps": 1,
+      "source": "https://amessbee.github.io/s27/#basics",
+      "timing": "00:34-00:38",
+      "note": "Project the code long enough for a first-time Python reader to trace it. Read dst as destination and src as source. Each pass through the list unpacks one pair. Keep the destination only when the source equals P. The first two pairs qualify, in their original order. The third begins with C. Ask students to predict the list and then its length before revealing.\n\nThe output is ['C', 'B'] followed by 2. For B as source the result is [] and 0, although B has incoming citations. That contrast checks both the code and the arrow convention. If the comprehension is unfamiliar, describe a loop that starts with an empty list and appends a destination each time the condition holds. A student can perform that loop with a finger on the page.\n\nFor preparation, paste the five lines into any Python 3 interpreter. This example uses only built-in lists and tuples. The course links NetworkX for graph exercises and PyTorch Geometric for later implementations. Today's code works without either. Leave the longer software setup discussion for the course logistics."
+    },
+    {
+      "layout": "custom",
+      "scene": "targets",
+      "title": "What gets one prediction?",
+      "timing": "00:38-00:40",
+      "note": "Ask students to touch one dot, trace one candidate arrow between two dots, then circle the whole drawing in the air. Use those gestures as possible responses while you read the three questions. Collect all three guesses before advancing. Paper P gets a topic, the candidate Q-to-P link gets a score, and the collection gets one topic label.\n\nExplain why the second example can feel slippery. We can name two papers without knowing whether one cites the other. The model's output is attached to the pair. Treat the true edge as hidden when predicting it. If a student proposes predicting the number of citations P will receive in its first year, accept it as a node-level numerical target and ask when the guess must be made.\n\nIf there is one minute left, ask students to turn a node question into a graph question in their own words. Otherwise use the changing status of the Q-to-P edge to move directly to the time control.",
+      "titleFirst": false,
+      "rows": [
+        [
+          "Which topic fits paper P?",
+          "Node",
+          "One label per paper."
+        ],
+        [
+          "With Q's bibliography hidden, will Q cite P?",
+          "Link",
+          "One score for a candidate pair."
+        ],
+        [
+          "Is this bibliography about transport?",
+          "Graph",
+          "One label for the entire collection."
+        ]
+      ],
+      "revealSteps": 1,
+      "kind": "activity",
+      "exerciseId": "targets"
+    },
+    {
+      "layout": "custom",
+      "scene": "clock",
+      "title": "Which clues existed on Monday?",
+      "timing": "00:40-00:44",
+      "note": "Start on Monday with P newly published. Ask pairs to list three pieces of evidence on a blank page. Reasonable choices include its abstract, its outgoing bibliography, and the content or already-known topics of older papers. P's own true topic stays hidden. Now propose a tempting fourth clue: a future paper Q will cite P. Ask for a vote on using it today.\n\nSelect Friday. Q and its outgoing citation to P now exist. Ask students to argue both sides using the date in a complete sentence. On Friday this edge is admissible for retrospective cataloging. For a prediction we claim to have made on Monday, it leaks future information. Rewind to Monday so the edge disappears.\n\nA frequent question is whether removing the date column fixes leakage. The future edge itself carries information. So would a citation count computed from Friday's full graph. Rebuild the graph and derived features at the cutoff. Ask which rule must apply to both models in our comparison: each gets only evidence available when that paper appears.",
+      "titleFirst": false,
+      "lead": "P appears on Monday. Q appears on Friday and cites P. Choose the date when the librarian makes the prediction.",
+      "prompt": "Can the librarian use Q's citation to classify P?",
+      "kind": "activity",
+      "exerciseId": "cutoff",
+      "source": "https://amessbee.github.io/s27/#schedule"
+    },
+    {
+      "layout": "custom",
+      "scene": "score",
+      "title": "Did the citations help?",
+      "timing": "00:44-00:48",
+      "note": "Tell students these are four fictional, held-out test papers. The true-topic column is available to the evaluator after predictions have been recorded. Imagine both models trained on the same earlier labels, chose settings on a separate validation set, and predicted these four later papers. Only one model also received the citations available by publication time.\n\nHave pairs score one column each. Text alone is correct on H1 and H3. Text plus citations is correct on H1, H2 and H3. Both miss H4. The change from 2/4 to 3/4 is one additional correct paper, or 25 percentage points on this example. Press Next after the count and ask which specific paper explains the entire gain.\n\nIf someone concludes that citations always help, let them propose a harder test. More publication dates, a larger held-out set or a breakdown by papers with sparse references would all be reasonable. Keep the split, metric and tuning opportunity fixed. Now ask students to invent a setting where they could run their own fair comparison.",
+      "titleFirst": false,
+      "lead": "Two fitted models predict topics for the same four later papers. Which papers change the score?",
+      "answer": "Text alone gets 2 of 4. Adding citations gets 3 of 4. Only H2 changes. What would you check on a larger sample?",
+      "revealSteps": 1,
+      "kind": "activity",
+      "exerciseId": "score"
+    },
+    {
+      "layout": "custom",
+      "scene": "studio",
+      "title": "Your graph on a scrap of paper",
+      "timing": "00:48-00:53",
+      "note": "Give students one minute to pick a setting and another to draw four things. If someone is stuck, suggest four bus stops. An arrow could mean there is a scheduled direct trip from one stop to the other. A node prediction could be the delay at that stop in the next hour. Time and a precise edge rule turn a sketch into a possible dataset.\n\nIn pairs, give each person a minute to explain the drawing. Ask the listener to circle the target and cross out one tempting clue that would arrive too late. For the bus example, yesterday's timetable can be available at 8 am, the actual arrival at 8:45 cannot be used to predict that same arrival at 8. Working alone is fine: use a second color for the audit.\n\nSpend the last minute on one revision someone made after hearing a question. A change in direction, target or prediction time is worth hearing even if the drawing is unfinished. Keep the sketches for the project discussion. Students have just done an early version of scoping a research question.",
+      "titleFirst": false,
+      "lead": "Sketch four things from a place you know. Connect them using one rule you can say out loud.",
+      "rows": [
+        [
+          "Draw",
+          "What does one line mean?"
+        ],
+        [
+          "Predict",
+          "Circle the thing that gets a prediction."
+        ],
+        [
+          "Swap",
+          "Ask your partner what will be known when the guess is made."
+        ]
+      ],
+      "kind": "activity",
+      "exerciseId": "design"
+    },
+    {
+      "layout": "custom",
+      "scene": "research",
+      "title": "A small reproduction starts here",
+      "timing": "00:53-00:56",
+      "note": "Read the claim as if you were the second person trying to reproduce it tomorrow. Ask the class for directions precise enough to produce the number five. They should specify the six-cycle edge list, one marked source, zeros elsewhere, a synchronous sum including the old value, two rounds and the count of positive entries.\n\nTest one omission aloud. If the directions say only \"sum the messages,\" the reproducer might drop the old value. At round two on a six-cycle that different rule leaves three positive nodes. A disagreement can identify an ambiguous method before anyone blames the implementation. Invite a student to suggest one line that would resolve the ambiguity.\n\nConnect this to the paper portfolio. A useful reproduction states the reference claim, records exactly what ran, compares the observed result and investigates a difference. The same habit scales from a six-node graph to a published model. The course will ask students to do it with a partner and to defend their own interpretation.",
+      "titleFirst": false,
+      "lead": "Pick one claim from today's room. What would a classmate need to repeat your experiment?",
+      "quote": "With one marked node, the ring reaches five nodes in two rounds.",
+      "detail": "Give them the edges, starting values, update rule and the quantity you counted.",
+      "prompt": "This is the kind of question we'll take to a paper, a reproduction and a project.",
+      "source": "https://amessbee.github.io/s27/#assessment"
+    },
+    {
+      "layout": "custom",
+      "scene": "week",
+      "title": "A week in CS4308",
+      "titleFirst": false,
+      "lead": "Spring 2027 at LUMS. We meet on Mondays and Wednesdays, 2:00-3:15 pm.",
+      "rows": [
+        [
+          "Weekly rhythm",
+          "Two 75-minute meetings with discussion and practical work. Plan for 8-10 hours outside class, more around deadlines."
+        ],
+        [
+          "Saturday lab",
+          "Optional, three hours. Work with classmates to explore graph machine learning ideas."
+        ],
+        [
+          "Getting help",
+          "Dr. Mudassir Shabbir, office 47A-9G. Office hours and optional TA clinic times will be announced."
+        ]
+      ],
+      "source": "https://amessbee.github.io/s27/#basics",
+      "timing": "00:56-00:58",
+      "note": "Give students a concrete picture of a week. The Monday and Wednesday meetings each last 75 minutes. Expect graph reasoning, paper discussion and practical studios within those meetings. Invite students to the optional three-hour Saturday lab. They can bring a sketch from today, find a collaborator and try changing an edge or a starting feature together. A question is enough to start. The optional TA clinic has a time to be announced. The course is three credits across 16 weeks, including examinations.\n\nPoint to the 8-10 hours outside class as a planning estimate. A student could use part of that time to unpack a paper's assumptions, another part to reproduce one result, and the remainder to record what changed. The balance will vary, particularly around implementation or project checkpoints. Encourage students to raise compute constraints while choosing a question so scope can be calibrated early.\n\nFor contact, the course page gives office 47A-9G and Mudassir.shabbir@lums.edu.pk. Classroom, office hours, TA details and clinic timing are listed as pending on the posted outline. Check that page before presenting and give only confirmed updates. Invite individual scheduling or access questions after class."
+    },
+    {
+      "layout": "custom",
+      "scene": "prep",
+      "title": "What background will we use?",
+      "titleFirst": false,
+      "lead": "This CS elective is open to junior and senior undergraduates and graduate students.",
+      "rows": [
+        [
+          "Graph reasoning",
+          "Data structures and algorithms, basic discrete mathematics and graph terminology."
+        ],
+        [
+          "Learning models",
+          "Linear algebra, probability, calculus and introductory ML or equivalent experience."
+        ],
+        [
+          "Programming",
+          "Python experience helps. We will use NetworkX for graph exercises and PyTorch Geometric for graph learning."
+        ]
+      ],
+      "prompt": "If your preparation differs, speak with the instructor about permission.",
+      "source": "https://amessbee.github.io/s27/#basics",
+      "timing": "00:58-01:00",
+      "note": "Frame this as a map of the background that will get used. A data structures course helps when an edge list becomes too large to scan repeatedly. Discrete mathematics helps with paths and the short argument about identical node states. Linear algebra connects the adjacency matrix to computation, probability helps interpret uncertain predictions, and calculus underlies learning model parameters.\n\nIntroductory machine learning or equivalent experience is part of the listed preparation. Python programming experience is helpful. A student who has trained and evaluated a model in another language can discuss their preparation with you. If someone's background differs substantially, the course lists instructor permission as the route to eligibility. Have that conversation privately.\n\nOffer a gentle self-check: can you trace P's two references, read one matrix row, and explain why test labels should be hidden? A student can use any one of those questions to identify a specific topic to review. Point them to NetworkX for graph exercises, PyTorch Geometric for practical graph learning, and the optional Hamilton text for graph representation learning."
+    },
+    {
+      "layout": "custom",
+      "scene": "grades",
+      "title": "How the grade adds up",
+      "titleFirst": false,
+      "lead": "The posted weights total 100%. The course outline lists them for confirmation before the course begins.",
+      "columns": [
+        "Assessment",
+        "Weight",
+        "What earns credit"
+      ],
+      "rows": [
+        [
+          "Paper portfolio and presentations",
+          "25%",
+          "Five paper studies, with two live defenses"
+        ],
+        [
+          "Surprise quizzes",
+          "10%",
+          "Individual reasoning on shared class material"
+        ],
+        [
+          "Midterm exam",
+          "15%",
+          "Individual exam on weeks 1-7"
+        ],
+        [
+          "Research project",
+          "25%",
+          "Five milestones, including an individual paper"
+        ],
+        [
+          "Final exam",
+          "20%",
+          "Cumulative, with emphasis after the midterm"
+        ],
+        [
+          "Research participation",
+          "5%",
+          "Prepared discussion, reviews and questions grounded in evidence"
+        ]
+      ],
+      "source": "https://amessbee.github.io/s27/#assessment",
+      "timing": "01:00-01:05",
+      "note": "Give the room a moment to read the weights. Group them aloud if it helps: the portfolio and project contribute 25% each. The midterm and final contribute 35% together. Surprise quizzes contribute 10% and research participation contributes 5%. The posted outline says the weights will be confirmed before the course begins. Confirm the final scheme against the course announcement before teaching.\n\nExplain what is common to everyone. Quizzes ask about weekly anchor questions, shared activities and implementation reasoning. Specialist papers support students' portfolio and project choices. The individual midterm covers weeks 1-7 and is tentatively 90 minutes, preferably in week 8. The individual final is cumulative with emphasis on post-midterm work and is tentatively 120 minutes in the official exam period.\n\nMake participation concrete. Asking which timestamp was used for a citation count, or suggesting a better-matched baseline in a peer review, is evidence of research participation. Attendance alone earns no separate marks. Leave room for a question about the distinction between paired and individual work. Refer exact dates, exam aids, late-work rules and quiz make-ups to the announced university/course arrangements."
+    },
+    {
+      "layout": "custom",
+      "scene": "portfolio",
+      "title": "Five papers across the semester",
+      "titleFirst": false,
+      "lead": "Normally, a pair studies five distinct focal papers. Both partners should be ready to explain the evidence.",
+      "columns": [
+        "Week",
+        "Portfolio checkpoint"
+      ],
+      "rows": [
+        [
+          "4",
+          "Reproduce one central result and defend it live."
+        ],
+        [
+          "6",
+          "Implement a project-related paper for your baseline."
+        ],
+        [
+          "9",
+          "Reproduce a second claim and defend it live."
+        ],
+        [
+          "11",
+          "Compare a new paper with an earlier method under matched conditions."
+        ],
+        [
+          "13",
+          "Give a worked argument, counterexample or evaluation audit."
+        ]
+      ],
+      "source": "https://amessbee.github.io/s27/#assessment",
+      "timing": "01:05-01:08",
+      "note": "Talk through the workload with a hypothetical pair. In week 4 they choose one central published claim, declare a feasible scale, compare reported and observed results, and run one controlled test of the authors' explanation. They defend the evidence live. Week 9 repeats that standard with a second claim. At both defenses each partner should be able to explain results, deviations and limitations.\n\nIn week 6 one submission can support both the project-related portfolio paper and the project baseline. Mark the published component and its claim for portfolio credit. Separately identify the project split, comparator and metric for baseline credit. Disclose the reuse. Week 11 introduces a new focal paper and compares its method with an earlier portfolio method under the same split, metric and tuning budget.\n\nWeek 13 allows a proof argument, small counterexample or evaluation audit for another distinct paper. Remind students that these are five distinct focal papers. The three checkpoints outside the two live defenses receive written or poster feedback. A small study that another pair can run and explain is a feasible choice. Cite upstream papers, data, code and any AI assistance."
+    },
+    {
+      "layout": "custom",
+      "scene": "project",
+      "title": "A project you can defend",
+      "titleFirst": false,
+      "lead": "Here is one possible question. When does a paper's reference list help predict its topic?",
+      "columns": [
+        "Week",
+        "Milestone",
+        "Course weight"
+      ],
+      "rows": [
+        [
+          "3",
+          "Provisional question and feasibility check",
+          "3%"
+        ],
+        [
+          "6",
+          "Reproducible baseline",
+          "5%"
+        ],
+        [
+          "10",
+          "Pilot with a distinct analysis question per student",
+          "5%"
+        ],
+        [
+          "13-14",
+          "Artifact and draft, then a symposium demonstration",
+          "5%"
+        ],
+        [
+          "15",
+          "Individually authored paper, 6-8 pages",
+          "7%"
+        ]
+      ],
+      "source": "https://amessbee.github.io/s27/#projects",
+      "timing": "01:08-01:12",
+      "note": "Return to the Monday librarian. For a provisional week 3 question, a student might ask whether references help more for papers with short abstracts. A proposal of up to two pages identifies data, split, baseline, metric, available compute and a feasibility risk. At week 6 freeze the split and run simple and competitive baselines. Document any revision to the question or metric.\n\nIn week 10 each partner registers a distinct analysis question and owns a figure or table. One student might study abstract length and another the number of available references. Week 13 brings a runnable artifact, evaluation and draft for peer review. Week 14 is the symposium demo and response to feedback. These two weeks share one 5% milestone.\n\nIn week 15 every student submits an individually authored 6-8 page paper, excluding references and appendices. Attribute shared data and code, interpret your own figure or table, and explain a limitation and contribution. The percentages shown are points of the full course grade and sum to 25. A well-supported negative result can earn full credit. Invite one student to name a result that would make them revise their starting claim."
+    },
+    {
+      "layout": "custom",
+      "scene": "exit",
+      "title": "What can your node know?",
+      "timing": "01:12-01:15",
+      "note": "Offer two choices and give the room a full minute of writing time. For the ring prompt, ask students to say whether they mean the all-ones experiment or the marked-source experiment. That one phrase matters. With identical starting values, a node sees 9 after two rounds in either drawing. With a marked source, a positive value tells a node that it lies within two hops of the source.\n\nFor the library prompt, a strong response is \"On Monday I would hide Q's citation because Q is published on Friday.\" An even stronger response also mentions recomputing citation counts using only Monday's graph. If a student hides P's references as well, ask when P's own bibliography becomes available. That lets them revise an overly strict cutoff.\n\nInvite one volunteer to share a question for next time. A quiet written question counts as participation in this activity too. If the class is running late, give the writing minute priority over oral feedback. Close on their question, and leave the course page available for anyone who wants to revisit the logistics.",
+      "titleFirst": false,
+      "lead": "Finish either thought in your own words.",
+      "rows": [
+        [
+          "In the ring",
+          "My node could tell ___ after two rounds because ___."
+        ],
+        [
+          "In the library",
+          "On Monday I would hide ___ because ___."
+        ]
+      ],
+      "prompt": "Keep one question you would like to test next time.",
+      "kind": "activity",
+      "exerciseId": "exit"
+    }
+  ]
+}

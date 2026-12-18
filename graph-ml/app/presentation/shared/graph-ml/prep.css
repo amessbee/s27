@@ -1,0 +1,60 @@
+body:has(.gml-preparation) {
+  background: #faf5e9;
+  color: #153e36;
+  overflow: auto;
+}
+.gml-preparation {
+  max-width: 50rem;
+  margin: auto;
+  padding: 3rem 1.5rem 6rem;
+  font:
+    1.1rem/1.6 system-ui,
+    sans-serif;
+}
+.gml-preparation :is(h1, h2) {
+  font-family: Georgia, serif;
+  line-height: 1.12;
+  font-weight: normal;
+  margin: 0.4em 0;
+}
+.gml-preparation h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+.gml-preparation h2 {
+  font-size: 2rem;
+}
+.gml-preparation :is(p, ol) {
+  margin: 1rem 0;
+}
+.gml-preparation a {
+  color: #913b24;
+  text-decoration: underline;
+}
+.gml-preparation summary {
+  cursor: pointer;
+}
+.gml-preparation details {
+  margin: 2rem 0;
+}
+.gml-preparation section {
+  border-top: 1px solid #adb9a9;
+  padding: 2rem 0 1rem;
+}
+.gml-preparation small {
+  font:
+    600 0.9rem ui-monospace,
+    monospace;
+}
+@media print {
+  .gml-preparation {
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+  }
+  .gml-preparation :is(header a, details) {
+    display: none;
+  }
+  .gml-preparation section {
+    break-inside: avoid;
+  }
+}

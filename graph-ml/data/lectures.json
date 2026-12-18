@@ -1,0 +1,38 @@
+[
+  {
+    "id": "01",
+    "slug": "lecture-01",
+    "title": "What can a node know?",
+    "subtitle": "Graphs as data",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 22,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-01.pdf"
+  },
+  {
+    "id": "02",
+    "slug": "lecture-02",
+    "title": "Which citations count?",
+    "subtitle": "The citation archive",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 15,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-02.pdf"
+  },
+  {
+    "id": "03",
+    "slug": "lecture-03",
+    "title": "Where do the readers land?",
+    "subtitle": "Random walks and PageRank",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 16,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-03.pdf"
+  }
+]
