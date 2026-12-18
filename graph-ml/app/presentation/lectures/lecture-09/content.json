@@ -1,0 +1,212 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Can a new paper get a vector?",
+      "lead": "Q arrives after training. The librarian has its abstract and one reference to P.",
+      "note": "Start by hiding Q on the diagram. Train on the Monday archive in imagination, then uncover Friday’s paper. Give pairs thirty seconds to decide what can be computed without fitting another parameter. A table of learned vectors indexed by old paper IDs has no learned row for Q. A feature encoder with shared aggregation weights can run on Q if its required inputs are available.\n\nClarify the snapshot: throughout today’s numerical examples we explicitly symmetrize observed citations for exchange. The original citation still goes from Q to P. If time or direction is part of the prediction question, declare exactly which citation information the encoder may use.",
+      "timing": "00:00-00:04",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What should the librarian save after training?"
+    },
+    {
+      "scene": "contract",
+      "layout": "custom",
+      "title": "Send, collect, update",
+      "lead": "A message-passing layer has three jobs. Keep old states on the board until every new state is ready.",
+      "note": "Give three volunteers a sender card, an inbox and an update card. The sender constructs a message from the old states and any available edge feature. Neighbors send their messages, the inbox combines them, and the update rule mixes the combined message with the old state. Use P as receiver and Q as sender and read the indices aloud.\n\nGilmer and colleagues used this framework for molecular prediction. Our paper archive is a teaching example of the same abstraction. Ask a student how to include a citation type without introducing an arbitrary order on neighbors. An edge feature inside the message is one answer. A symmetric aggregate makes the inbox independent of arrival order.",
+      "timing": "00:04-00:11",
+      "titleFirst": false,
+      "source": "https://proceedings.mlr.press/v70/gilmer17a.html",
+      "formula": "mᵢ = Σⱼ M(hᵢ, hⱼ, eⱼᵢ)     hᵢ′ = U(hᵢ, mᵢ)",
+      "prompt": "Where could “survey citation” versus “method citation” enter?",
+      "answer": "Encode the citation type in e and let the message function use it.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "sage",
+      "layout": "custom",
+      "title": "Keep self and neighborhood side by side",
+      "lead": "Use a GraphSAGE-style mean aggregator. P has value 2; its neighbors C, B and Q have 0, 4 and 6.",
+      "note": "Have partners write a two-column record for P. Self goes in the left column. The mean of its three neighbor values goes in the right. Concatenation preserves the distinction between what P says and what its neighbors say. A learned matrix can weight the two columns differently before applying an activation. The original GraphSAGE algorithm also describes vector normalization.\n\nAsk for a graph where swapping the two columns would matter. Q with self six and neighbor P equal to two is a quick example. An inductive model reuses an operator across paper IDs; it still needs compatible features for the new paper and its neighbors.",
+      "timing": "00:11-00:19",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1706.02216",
+      "formula": "u(P) = [ x(P) ∥ mean{x(C), x(B), x(Q)} ]",
+      "prompt": "What vector is handed to the learned linear map?",
+      "answer": "[2, 10/3]. The self-value has its own coordinate.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "sample",
+      "layout": "custom",
+      "title": "You only have two library passes",
+      "lead": "Toggle the sampled papers in P’s inbox. Find the smallest and largest two-neighbor means.",
+      "note": "Start with all three neighbors selected. Ask groups to name the three possible samples of size two without replacement. C and B yield two; C and Q yield three; B and Q yield five. Averaging the three means gives ten thirds, equal to the full-neighbor mean. Click the toggles to match each prediction.\n\nNow pass those means through a threshold at four. Only the sample with mean five passes; the full mean does not. An unbiased estimate before a nonlinear update need not give an unbiased final embedding. Turn all neighbors off once to show the declared empty-inbox convention. That convention must be part of an implementation contract.",
+      "timing": "00:19-00:27",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1706.02216",
+      "lab": "sample",
+      "kind": "activity",
+      "exerciseId": "l9-sample"
+    },
+    {
+      "scene": "cold",
+      "layout": "custom",
+      "title": "Make a prediction the day Q arrives",
+      "lead": "For this rehearsal freeze the encoder at one-quarter self plus three-quarters neighbor mean.",
+      "note": "Let pairs audit three data contracts before pressing any buttons. In the Friday example Q can read its own feature six and the observed reference to P whose feature is two. In the redacted case the selected inbox is empty and our zero fallback applies. In the third scenario an additional arriving feature changes Q’s own value but leaves the graph unchanged.\n\nChallenge students to specify the unit being held out. Predicting an unseen node differs from keeping a label hidden on a node already used during training. For a temporal claim freeze the training snapshot, choose a realistic prediction time and list which inputs arrive by then. The drawing always shows Friday’s candidate graph.",
+      "timing": "00:27-00:35",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1706.02216",
+      "options": [
+        {
+          "label": "Observed reference",
+          "result": "Q encodes 3",
+          "why": "0.25 × 6 + 0.75 × 2 = 3.",
+          "focus": [
+            3,
+            0
+          ]
+        },
+        {
+          "label": "Redacted reference",
+          "result": "Q encodes 1.5",
+          "why": "The empty inbox contributes zero.",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "label": "Self feature becomes 10",
+          "result": "Q encodes 4",
+          "why": "The same weights act on a different abstract feature.",
+          "focus": [
+            3,
+            0
+          ]
+        }
+      ],
+      "kind": "activity",
+      "exerciseId": "l9-cold"
+    },
+    {
+      "scene": "fanout",
+      "layout": "custom",
+      "title": "Budget the second hop",
+      "lead": "Each seed samples two one-hop neighbors. Each sampled neighbor requests three more.",
+      "note": "Use sticky notes as node visits, not unique papers. Start with the seed. Give it two children, then give each child three request tokens. Count one plus two plus six for nine positions per seed under full fanout. A node revisited along two paths may be loaded once by a cache. A low-degree node may yield fewer neighbors when sampling without replacement.\n\nAsk each group to trade memory for reliability. Larger fanout tends to cover more neighbors but can cost more per batch. An experiment should report sample policy, repeated seeds, full-inbox comparison where feasible, and peak memory. Compare models at clearly declared training and inference budgets.",
+      "timing": "00:35-00:45",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1706.02216",
+      "headers": [
+        "Depth",
+        "Max sampled positions per seed"
+      ],
+      "rows": [
+        [
+          "Seed",
+          "1"
+        ],
+        [
+          "First hop",
+          "2"
+        ],
+        [
+          "Second hop",
+          "2 × 3 = 6"
+        ]
+      ],
+      "prompt": "Does nine positions imply nine distinct papers?",
+      "answer": "No. Repeated paths and shared neighbors can refer to the same paper.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "python",
+      "layout": "custom",
+      "title": "Freeze an encoder in four lines",
+      "lead": "Here is a runnable scalar encoder with a declared empty-inbox policy.",
+      "note": "Read the function as a tiny forward pass. It accepts a feature and the available neighbor values, which is enough to encode an unseen paper without looking up an ID parameter. Predict the two printed numbers first. Then ask a student to permute the neighbor list for P. The output should stay the same.\n\nReverse the roles: use a task where your own abstract is highly predictive and citations are weak. In a full model learning from training labels can change the relative self and neighbor weights. Our numeric example freezes them so the data flow is visible. Real encoders handle vectors, stacked layers, fitting and inference-time sampling explicitly.",
+      "timing": "00:45-00:54",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1706.02216",
+      "code": "def encode(own, inbox):\n    mean = sum(inbox) / len(inbox) if inbox else 0\n    return 0.25 * own + 0.75 * mean\nprint(encode(6, [2]), encode(6, []))",
+      "prompt": "Which operation makes the result invariant to inbox order?",
+      "answer": "The sum divided by its count is unchanged by reordering the neighbors.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "trace",
+      "layout": "custom",
+      "title": "Trade inboxes with another pair",
+      "lead": "Trace two aggregators on exactly the same received values.",
+      "note": "Give one pair [0,4] and another pair [0,0,4,4]. First write self, received multiset, aggregate and output as four separate columns. The averages are both two. The sums are four and eight. Ask both groups to name a possible target that needs multiplicity, such as how many supporting citations of a specified kind appear.\n\nIf time allows, let the groups replace a value with its negative. A large magnitude may disappear in the sum through cancellation. Neither rule preserves every possible multiset with scalar inputs. The next lecture asks under which conditions a more expressive learned aggregator can separate the cases. Save both traces for week 5 practice.",
+      "timing": "00:54-01:03",
+      "titleFirst": false,
+      "source": "https://proceedings.mlr.press/v70/gilmer17a.html",
+      "headers": [
+        "Received values",
+        "Mean",
+        "Sum"
+      ],
+      "rows": [
+        [
+          "0, 4",
+          "2",
+          "4"
+        ],
+        [
+          "0, 0, 4, 4",
+          "2",
+          "8"
+        ]
+      ],
+      "prompt": "Which rule keeps evidence that the inbox was duplicated?"
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Hold out the arrival, then defend it",
+      "lead": "Design a fair comparison between a feature-only model and a neighborhood encoder for new papers.",
+      "note": "Split each group into model builder and data steward. The builder wants a high score. The steward names the training cutoff, test arrivals and feature-release dates. Require exactly one fair baseline using the same available abstract features and supervision, plus a separate reference-removal ablation. Ask them to specify accuracy or another metric before inspecting the test labels.\n\nSwap protocols with another group and circle one place where information from the future could enter. Common examples include recomputing features on a complete future corpus or fitting preprocessing on test rows. Require one concrete fix. Revisit the initial Q example to explain what remains computable after the fix.",
+      "timing": "01:03-01:11",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "headers": [
+        "Declare",
+        "Record"
+      ],
+      "rows": [
+        [
+          "Prediction instant",
+          "First public version of Q"
+        ],
+        [
+          "Observable graph",
+          "References available by that instant"
+        ],
+        [
+          "Comparison",
+          "Same split, metric and feature policy"
+        ]
+      ],
+      "prompt": "What data would you need to replay Q’s first day?",
+      "kind": "activity",
+      "exerciseId": "l9-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "What information did your inbox throw away?",
+      "lead": "A neighbor mean of two is compatible with many different sets of citations.",
+      "note": "Use a one-minute exit ticket. Ask for two distinct nonempty multisets with the same mean and a graph prediction that would require telling them apart. Then ask for one sentence stating whether an inductive encoder could compute a vector for a future paper under their feature protocol. The two questions diagnose different ideas: availability and expressivity.\n\nPreview the next meeting by putting six paper cards in a ring. Ask whether a degree-two paper can tell, just by receiving two identical messages, whether it sits in a ring of six or a triangle. Resist revealing the answer until students have traced at least two rounds.",
+      "timing": "01:11-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "formula": "One shared update · two different inboxes · one collision",
+      "prompt": "Bring a pair of colliding inboxes to the next lecture."
+    }
+  ]
+}

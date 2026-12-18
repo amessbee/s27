@@ -30,7 +30,8 @@
 .gml-page .gml-folio {
   padding-bottom: 1cqw;
   border-bottom: 1px solid var(--gml-line);
-  background: linear-gradient(var(--lums-cyan), var(--lums-cyan)) left bottom / 5cqw 0.3cqw no-repeat;
+  background: linear-gradient(var(--lums-cyan), var(--lums-cyan)) left bottom /
+    5cqw 0.3cqw no-repeat;
 }
 .gml-page .gml-footer {
   margin-top: auto;
@@ -370,4 +371,49 @@
 .gml-page :is(.gml-rows-week, .gml-rows-prep) > div {
   grid-template-columns: 0.55fr 1.45fr;
   padding-block: 1.3cqw;
+}
+
+.gml-practice-links {
+  display: flex;
+  gap: 1.6cqw;
+  align-items: center;
+}
+.gml-practice-links a,
+.gml-page .gml-library a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.gml-page .gml-practice-links a:focus-visible,
+.gml-library a:focus-visible {
+  outline: 3px solid var(--gml-accent);
+  outline-offset: 2px;
+}
+.gml-page .gml-library {
+  display: flex;
+  gap: 1.6cqw;
+  flex-wrap: wrap;
+  color: var(--gml-accent);
+  font-size: 1.5cqw;
+}
+.gml-page .gml-lab-stack {
+  display: grid;
+  gap: 1cqw;
+  min-width: 0;
+}
+.gml-page .gml-lab-stack output {
+  font-size: 2.25cqw;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.gml-page .gml-workshop-cover .gml-diagram {
+  width: 100%;
+  height: 21cqw;
+}
+.gml-page .gml-workshop-cover figcaption {
+  width: 100%;
+  text-align: center;
+}
+.gml-page .gml-workshop-code {
+  font-size: 1.7cqw;
+  line-height: 1.45;
 }

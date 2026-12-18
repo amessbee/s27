@@ -1,0 +1,192 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "How far can one signal travel?",
+      "lead": "Only Q rings a bell. C is two links away. When can C hear anything?",
+      "note": "Ask students to tap once for a direct neighbor and twice for a two-hop neighbor. Trace Q-P-C. The dots stay fixed throughout the demonstration; their attached numbers change. Last class summed a graph into a scalar. Today the input and output each have one value per paper.\n\nHave everyone write a lower bound on the number of local exchanges needed before C could change. Make a distinction between being reachable in two steps and being guaranteed a nonzero value after two steps. A filter with a zero coefficient or cancellation can leave a reachable node unchanged. Keep that prediction for the polling experiment.",
+      "timing": "00:00-00:04",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Write the earliest possible round beside each paper."
+    },
+    {
+      "scene": "signal",
+      "layout": "custom",
+      "title": "Attach one number to each paper",
+      "lead": "Use P,C,B,Q order. A Friday impulse starts as x = (0,0,0,1).",
+      "note": "Draw the adjacency row for P. Its three neighbors are C, B and Q, so Ax at P is one. For the other three rows it is zero. Now replace summing messages by subtracting the neighbor sum from degree times the paper’s own signal. Q has degree one and sees zero; its Laplacian entry is positive one. P receives a negative one. Ask the room to check that the four outputs sum to zero.\n\nTry a constant signal as the partner check. Every node agrees with its neighbors, so L annihilates the constant even when degrees differ. This provides two cheap implementation tests and gives signs a physical interpretation: positive entries identify a surplus relative to adjacent values.",
+      "timing": "00:04-00:11",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "formula": "(Lx)ᵢ = dᵢxᵢ - Σⱼ∈N(i) xⱼ",
+      "prompt": "What is Lx for the impulse at Q?",
+      "answer": "(-1, 0, 0, 1). The bridge carries the entire disagreement.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "diffuse",
+      "layout": "custom",
+      "title": "Move one quarter of each difference",
+      "lead": "Each synchronous step computes x_new = x - Lx/4. Predict which entries first become positive.",
+      "note": "Start at round zero. Ask someone to change only Q on a paper sketch, then ask what would go wrong if neighbors were updated one at a time. All nodes must use the same old vector. At one step Q retains three quarters and sends one quarter to P. At two steps C and B each receive one sixteenth. P stays at one quarter because its incoming and outgoing contributions balance at that moment.\n\nChoose the three-step button, then return to one step. For every vector, verify that entries add to one, allowing for displayed rounding. On this graph the chosen step size keeps the mixing coefficients nonnegative. Let students propose a much larger step and explain why an algebraic filter could then produce negative values.",
+      "timing": "00:11-00:19",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "lab": "diffusion",
+      "kind": "activity",
+      "exerciseId": "l7-diffuse"
+    },
+    {
+      "scene": "spectrum",
+      "layout": "custom",
+      "title": "Hear one mode at a time",
+      "lead": "A Laplacian eigenvector u with eigenvalue λ is scaled by the filter g(λ).",
+      "note": "Hand out four imaginary volume knobs, one for each eigenvalue 0,1,3,4. For the filter from the experiment, g is one minus lambda divided by four. Let each table compute its mode’s volume after one step and after two. The constant survives with factor one; the highest mode vanishes immediately.\n\nAsk students to distinguish coordinates in the node basis from coordinates in the eigenbasis. The impulse contains a mixture of modes. One step can leave Q with nonzero signal while entirely suppressing the highest-frequency component. To reconstruct node values, decompose x into eigenvectors, scale the coefficients, and sum in the node basis. This dense spectral story motivates a cheaper local implementation.",
+      "timing": "00:19-00:27",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1606.09375",
+      "headers": [
+        "λ",
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "rows": [
+        [
+          "1 - λ/4",
+          "1",
+          "0.75",
+          "0.25",
+          "0"
+        ]
+      ],
+      "prompt": "What happens to the λ=3 component after two identical steps?",
+      "answer": "Its amplitude is multiplied by 0.25² = 1/16.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "polynomial",
+      "layout": "custom",
+      "title": "Read a radius from a polynomial",
+      "lead": "A learner can fit coefficients on x, Lx and L²x and share them across all nodes.",
+      "note": "Give pairs a pencil and the path Q-P-C. To form Lx at a node we need that node and its immediate neighbors. To form L²x, each node asks neighbors for their Lx. Induct on degree to show that a degree-k polynomial in L uses information from at most k hops away. The diagonal degree term allows shorter paths too.\n\nUse the choices to distinguish potential support and actual signal. At degree zero there is no communication. At degree one C cannot see Q. Degree two makes a Q-to-C contribution possible. Ask a volunteer for a coefficient setting which cancels it. Zeroing the quadratic coefficient suffices. Locality is a bound on dependence and says nothing by itself about the trained coefficient magnitudes.",
+      "timing": "00:27-00:35",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1606.09375",
+      "options": [
+        {
+          "label": "Degree 0",
+          "result": "Radius at most 0",
+          "why": "Only the source row can depend on its own impulse.",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "label": "Degree 1",
+          "result": "Radius at most 1",
+          "why": "Q and its neighbor P can respond.",
+          "focus": [
+            0,
+            3
+          ]
+        },
+        {
+          "label": "Degree 2",
+          "result": "Radius at most 2",
+          "why": "C and B can now receive a contribution through P.",
+          "focus": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "kind": "activity",
+      "exerciseId": "l7-polynomial"
+    },
+    {
+      "scene": "chebyshev",
+      "layout": "custom",
+      "title": "Compute a second-order filter locally",
+      "lead": "Scale the Laplacian to Ls = 2L/λmax - I. Friday has λmax = 4.",
+      "note": "Write T0=x and T1=Ls x on the board. Each pair computes T2 by applying Ls to T1, doubling and subtracting T0. There is no eigendecomposition inside this recurrence once the scale is known. With the Friday impulse, T1 is (-0.5,0,0,-0.5). Have one side find just the C entry of T2; C reads P’s negative half through the negative off-diagonal coefficient in Ls, giving positive one quarter before doubling.\n\nThe second side checks the result against the scalar polynomial 2s²-1 at an eigenvalue. Learned coefficients can weight all three terms. Explain that scaling places the spectrum in [-1,1], the interval for this Chebyshev basis. Cost grows with sparse multiplications and feature width; it avoids storing a dense spectral basis.",
+      "timing": "00:35-00:45",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1606.09375",
+      "formula": "T₀=x   ·   T₁=Ls x   ·   T₂=2 Ls T₁ - T₀",
+      "prompt": "What is the C entry of T₂ for the impulse at Q?",
+      "answer": "0.5. It first receives the signal through P.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "fixed",
+      "layout": "custom",
+      "title": "An older GNN waited for a fixed point",
+      "lead": "The original recurrent GNN repeatedly applied a shared state transition until states stabilized.",
+      "note": "Give students the scalar rehearsal h_next = 0.5 h + 1, starting from zero. Read the successive values aloud: one, one and a half, one and three quarters. A limit of two solves the fixed-point equation. A contraction pulls two candidate states closer after each update and supports convergence. In an actual graph model the transition also consumes local node and edge information.\n\nContrast the stopping decision in P12 with our polynomial evaluation. An unrolled two-step calculation has a fixed number of exchanges even if the state is still changing. Ask which design makes a runtime budget easier to specify and which needs a convergence tolerance. Avoid equating the scalar recurrence with the full original architecture; it isolates the distinction about repeated application.",
+      "timing": "00:45-00:54",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1109/TNN.2008.2005605",
+      "formula": "h₀ = 0     hₜ₊₁ = 0.5hₜ + 1",
+      "prompt": "What would “finished” mean for this update?",
+      "answer": "The fixed point is 2. A numerical run can stop when a declared residual is small.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "code",
+      "layout": "custom",
+      "title": "Verify the sparse and spectral stories",
+      "lead": "Check a graph filter on every impulse, one input column at a time.",
+      "note": "Ask pairs to treat each column of the identity matrix as an independent source signal. The matrix I-L/4 acts on all four test impulses in one multiplication. Compare it with the spectral reconstruction below; with correct eigenvector orientation the maximum entrywise error is close to floating-point roundoff. The test compares operators rather than just one favorite input.\n\nChallenge a partner to introduce one realistic error: swap U and its transpose, omit degree, or use directed adjacency in a symmetric eigensolver. Pick a test that detects each error. The constant-signal check catches a missing degree diagonal. An asymmetry check catches a directed operator. For large graphs this comparison belongs only on a small validation fixture.",
+      "timing": "00:54-01:03",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1606.09375",
+      "code": "import numpy as np\nA = np.array([[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]])\nL = np.diag(A.sum(1)) - A\nv, U = np.linalg.eigh(L)\nprint(np.allclose(np.eye(4)-L/4, (U*(1-v/4)) @ U.T))",
+      "prompt": "What does a True result establish about an arbitrary input x?",
+      "answer": "Both linear operators agree on the basis, so their actions agree up to numerical tolerance.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Design a two-hop witness",
+      "lead": "With a partner, invent a pair of inputs that look identical to C in one hop but differ at two.",
+      "note": "Let one student keep all values zero and the other place a single one at Q. Both show C the same old values at C, P and B. For one local application C sees identical input. For two steps of I-L/4, the second graph yields 1/16 at C and the first remains zero. Require partners to state that the topology and weights are the same.\n\nAsk for a counterexample to a stronger claim that more depth always helps prediction. Additional smoothing can erase a class signal in a high-frequency mode. Have each pair write a proposed class signal and predict which filter attenuates it. In the week 4 notebook they can verify the operator before adding weights, masks and labels.",
+      "timing": "01:03-01:11",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "headers": [
+        "Hold fixed",
+        "Change",
+        "Measure"
+      ],
+      "rows": [
+        [
+          "Friday topology",
+          "Only the value at Q",
+          "Value at C after one and two steps"
+        ]
+      ],
+      "prompt": "Pick a signal that the same filter would erase.",
+      "kind": "activity",
+      "exerciseId": "l7-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Pass the filter to a neighbor",
+      "lead": "Leave one check for the person implementing the first graph convolution.",
+      "note": "Ask students to exchange an index card containing one input, one operator and an expected output entry. A good card says that the impulse at Q gives C zero after one quarter-diffusion step and 1/16 after two. Another might check that applying the Laplacian to constants gives zero. Ask the recipient to point out any missing node-order convention.\n\nBridge to the next lecture: a practical GCN inserts self-loops, normalizes both ends of each edge, mixes feature channels with learned weights and applies a nonlinearity. The GCN normalization will produce a different coefficient on Q-P. Keep the impulse card so the class can explain exactly why that number changes.",
+      "timing": "01:11-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "formula": "One source · one operator · one verifiable entry",
+      "prompt": "Bring the coefficient on Q-P to the next meeting."
+    }
+  ]
+}

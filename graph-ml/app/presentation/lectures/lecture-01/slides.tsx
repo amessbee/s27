@@ -275,6 +275,7 @@ export function renderSlide({
     <LecturePage
       slide={slide}
       number={number}
+      week={1}
       section="Lecture 01 / Graphs as data"
       cover={slide.scene === "cover"}
     >

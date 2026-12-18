@@ -5,6 +5,11 @@ import * as lecture02 from "./lecture-02/slides";
 import * as lecture03 from "./lecture-03/slides";
 import * as lecture04 from "./lecture-04/slides";
 import * as lecture05 from "./lecture-05/slides";
+import * as lecture06 from "./lecture-06/slides";
+import * as lecture07 from "./lecture-07/slides";
+import * as lecture08 from "./lecture-08/slides";
+import * as lecture09 from "./lecture-09/slides";
+import * as lecture10 from "./lecture-10/slides";
 
 const baseLectureDecks = {
   "01": {
@@ -26,6 +31,26 @@ const baseLectureDecks = {
   "05": {
     slides: lecture05.slides,
     renderSlide: lecture05.renderSlide,
+  },
+  "06": {
+    slides: lecture06.slides,
+    renderSlide: lecture06.renderSlide,
+  },
+  "07": {
+    slides: lecture07.slides,
+    renderSlide: lecture07.renderSlide,
+  },
+  "08": {
+    slides: lecture08.slides,
+    renderSlide: lecture08.renderSlide,
+  },
+  "09": {
+    slides: lecture09.slides,
+    renderSlide: lecture09.renderSlide,
+  },
+  "10": {
+    slides: lecture10.slides,
+    renderSlide: lecture10.renderSlide,
   },
 } as const;
 
@@ -70,6 +95,51 @@ export const lectureDecks = {
     deckId: "graph-ml-lecture-05-v1",
     ...composeLectureDeck({
       primary: baseLectureDecks["05"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "06": {
+    deckId: "graph-ml-lecture-06-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["06"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "07": {
+    deckId: "graph-ml-lecture-07-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["07"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "08": {
+    deckId: "graph-ml-lecture-08-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["08"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "09": {
+    deckId: "graph-ml-lecture-09-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["09"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "10": {
+    deckId: "graph-ml-lecture-10-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["10"],
       includes: [],
       printOptions: [],
     }),

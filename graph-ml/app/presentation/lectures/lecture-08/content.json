@@ -1,0 +1,220 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "How much of Q reaches P?",
+      "lead": "On Friday, Q sends one unit of signal. Three librarians report three different amounts at P.",
+      "note": "Open with a silent vote. One librarian simply adds what arrives, one divides by the size of the receiving inbox, and one uses the degrees of both papers. Ask students to write a coefficient for each before naming the GCN. Give everyone ten seconds to check whether they counted the self-loop.\n\nKeep the annotated archive from Lecture 7 on the board. Today the topology is again undirected and binary, with exactly one added loop per node. Last time we used I-L/4. We will change the operator and keep the impulse fixed so that any difference can be traced to the normalization.",
+      "timing": "00:00-00:04",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "If Q has one neighbor, should P receive the whole unit?"
+    },
+    {
+      "scene": "loops",
+      "layout": "custom",
+      "title": "Give each paper a copy of itself",
+      "lead": "Start with a symmetric adjacency A and a zero diagonal. Add the identity once.",
+      "note": "Ask four volunteers to become P, C, B and Q. Each holds a card naming their neighbors. Have everyone add their own name. Read the lists aloud and count four, three, three and two entries. A frequent mistake is to add the identity to the numerator and continue using the old degrees in the denominator. Save that as a deliberate bug for the defense.\n\nAsk what would happen to an isolated paper. Its list would contain just itself and the normalized coefficient would be one. If the original adjacency already includes loops, declare a loop policy before applying this recipe.",
+      "timing": "00:04-00:11",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "headers": [
+        "Paper",
+        "Inbox after adding self",
+        "Size"
+      ],
+      "rows": [
+        [
+          "P",
+          "P, C, B, Q",
+          "4"
+        ],
+        [
+          "C and B",
+          "Self and both triangle neighbors",
+          "3 each"
+        ],
+        [
+          "Q",
+          "Q, P",
+          "2"
+        ]
+      ],
+      "prompt": "What coefficient should an isolated paper give itself?",
+      "answer": "One. Its augmented degree is one and its only message is its own.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "weight",
+      "layout": "custom",
+      "title": "Price a message at both ends",
+      "lead": "A GCN first weighs each allowed message by the inverse geometric mean of the two inbox sizes.",
+      "note": "Write the expression as a product of three factors. The right-hand diagonal scales a sender, adjacency sends its value, and the left-hand diagonal scales the receiver. With the impulse at Q only column Q contributes. Ask learners to identify the row and column before substituting the numbers.\n\nNow exchange the sender and receiver. The single-edge coefficient is unchanged because the augmented graph is symmetric. That does not turn a row into a probability distribution. Ask one group to total P’s row. They should get about 1.181. Have them label the row-mean alternative separately.",
+      "timing": "00:11-00:19",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "formula": "S = D̃⁻¹ᐟ² (A + I) D̃⁻¹ᐟ²",
+      "prompt": "S[P,Q] = ?   S[P,P] = ?",
+      "answer": "Q to P weighs 1/√8 ≈ 0.354. P to itself weighs 1/4.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "normalize",
+      "layout": "custom",
+      "title": "Run the three librarians",
+      "lead": "Predict the whole output vector before selecting a rule. The single unit starts at Q.",
+      "note": "Give pairs a minute to compute both nonzero entries. In a sum, P and Q each receive one. In a row mean P receives one quarter and Q receives one half. Under GCN normalization P receives about 0.354 and Q still receives one half. C and B stay zero because neither is directly adjacent to Q.\n\nClick among the three rules and ask which comparison isolates sender scaling. Challenge a claim that total mass must stay one by summing the displayed entries. A random-walk transition acting on probabilities has a specific orientation; this operation acts on node features.",
+      "timing": "00:19-00:27",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "lab": "normalize",
+      "kind": "activity",
+      "exerciseId": "l8-normalize"
+    },
+    {
+      "scene": "snapshot",
+      "layout": "custom",
+      "title": "Friday changes an old coefficient",
+      "lead": "Keep P’s feature fixed. Add Q-P to Monday’s triangle. Predict the change in P’s self-message.",
+      "note": "Ask one partner to reason from Monday’s graph while the other uses Friday’s. The drawing on screen is the Friday reference. Cover Q on paper for Monday and recalculate the augmented degree at P. Separate the isolate scenario, where P has no neighbors. Each displayed comparison treats a self-loop as a single entry in the adjacency row.\n\nUse the difference between one third and one quarter to discuss temporal leakage. Even fitting the weight matrices using only old labels cannot undo a normalization that already saw a future edge. For a Monday prediction, reconstruct degrees from the allowed Monday graph.",
+      "timing": "00:27-00:35",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "options": [
+        {
+          "label": "Monday triangle",
+          "result": "P keeps 1/3",
+          "why": "Its augmented inbox has three entries.",
+          "focus": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "label": "Friday archive",
+          "result": "P keeps 1/4",
+          "why": "Q-P enlarges the inbox.",
+          "focus": [
+            0,
+            3
+          ]
+        },
+        {
+          "label": "P in isolation",
+          "result": "P keeps 1",
+          "why": "Only the self-loop remains.",
+          "focus": [
+            0
+          ]
+        }
+      ],
+      "kind": "activity",
+      "exerciseId": "l8-snapshot"
+    },
+    {
+      "scene": "layers",
+      "layout": "custom",
+      "title": "Turn a filter into a classifier",
+      "lead": "Each paper carries a row of features. A second propagation lets Q influence C through P.",
+      "note": "Give each group a sheet of four rows and two feature columns. S moves information between rows. W mixes channels within every row using shared weights. A ReLU applies elementwise. Label the output axes, then ask where the number of classes first appears. It is the output width of the final weight matrix.\n\nFor transductive classification, features and edges for unlabeled nodes can participate when the task permits them. Only labeled training rows enter the supervised loss. At evaluation freeze parameters, disable training-time dropout and score held-out labels. For a time-based claim additionally restrict graph and features to what was available at the cutoff.",
+      "timing": "00:35-00:45",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "formula": "H = ReLU(S X W₀)     logits = S H W₁",
+      "prompt": "If W₀ is d × h and W₁ is h × c, how many logits does Q receive?",
+      "answer": "One row of c logits. The same two weight matrices serve every node.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "loss",
+      "layout": "custom",
+      "title": "Mark the rows allowed to teach",
+      "lead": "You know four feature rows. On training day only P and C have released topic labels.",
+      "note": "Hand out four mock label slips. Keep B and Q face down. Let the class compute logits for all four while only P and C supply supervised feedback. Ask a pair to write the mean cross-entropy over those two examples. If they include predictions for B or Q in accuracy, ask which stage of the experiment they are running.\n\nA strong evaluation record names the split, random seed, feature availability and when labels were revealed. Do not tune stopping time on the test labels. Compare against a feature-only classifier trained on the same rows. If it ties the GCN, the experiment gives a narrower conclusion about the usefulness of edges.",
+      "timing": "00:45-00:54",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "headers": [
+        "Object",
+        "Allowed use in this exercise"
+      ],
+      "rows": [
+        [
+          "Train labels: P, C",
+          "Select their logits for training loss"
+        ],
+        [
+          "Validation labels",
+          "Choose settings or stopping epoch"
+        ],
+        [
+          "Test labels",
+          "Score the frozen choice"
+        ]
+      ],
+      "prompt": "Can an unlabeled node send its abstract vector in this task?",
+      "answer": "Yes, if that feature and edge are available under the declared prediction protocol.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "python",
+      "layout": "custom",
+      "title": "Audit the actual propagation matrix",
+      "lead": "One impulse and one symmetry check can catch normalization mistakes before training.",
+      "note": "Invite a student to trace the broadcast axes. A column vector of inverse square roots scales each row; the final vector scales each column. The last expression reads one column of S by applying a one-hot signal. Expect roughly 0.354 at P and 0.5 at Q.\n\nHave partners inject the bug from the second slide: compute d before adding loops. The result may still be symmetric, so a symmetry assertion alone is insufficient. On a four-node fixture compare the actual numeric entries with hand-derived fractions. At scale replace dense adjacency with sparse operations while keeping this fixture as a reference.",
+      "timing": "00:54-01:03",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "code": "import numpy as np\nA = np.array([[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]])\nT = A + np.eye(4)\ns = 1 / np.sqrt(T.sum(axis=1))\nS = s[:,None] * T * s\nprint(S[:,3].round(3), np.allclose(S, S.T))",
+      "prompt": "Which assertion would catch degrees computed before adding loops?",
+      "answer": "Check S[0,3] against 1/√8 and S[3,3] against 1/2.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "defense",
+      "layout": "custom",
+      "title": "Defend a one-entry reproduction",
+      "lead": "One partner presents the result. The other changes one implementation choice and predicts the effect.",
+      "note": "Treat this as rehearsal for the week 4 reproduction defense. Allow a minute to select one claim from the GCN reading and specify a modest supporting check. A one-entry verification validates part of the implementation; reproducing predictive performance requires the dataset, split, training procedure and metric. Ask students to distinguish these claims in their own words.\n\nGive the critic a choice of changing self-loops, normalization, or access to Friday edges. Require a signed prediction before recalculating. Then exchange roles. Collect a compact record with the source, expected value, actual result and the one limitation that most affects interpretation.",
+      "timing": "01:03-01:11",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1609.02907",
+      "headers": [
+        "Presenter brings",
+        "Partner challenges"
+      ],
+      "rows": [
+        [
+          "Claim, equation and snapshot",
+          "Change one assumption"
+        ],
+        [
+          "Expected entry and observed entry",
+          "Predict the new number"
+        ],
+        [
+          "Split, baseline and limitation",
+          "Which conclusion survives?"
+        ]
+      ],
+      "prompt": "Which part of the paper have you actually reproduced?",
+      "kind": "activity",
+      "exerciseId": "l8-defense"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Can this trained rule travel?",
+      "lead": "A new paper arrives after training. You have its features and its references.",
+      "note": "Ask learners to leave two sentences. The first explains why the learned weight matrix has no row reserved for Q. The second names the pieces of graph information needed to compute its embedding. For a GCN the augmented edge weights depend on degrees, and a second layer needs a neighborhood of intermediate states.\n\nNext week the librarian will explicitly sample a neighborhood and apply a learned aggregator to a paper that did not exist at training time. Carry forward the question of what is observable at that moment. Point to the week 4 notebook on the cover for a hands-on rehearsal of the operator and defense.",
+      "timing": "01:11-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "formula": "Q-P coefficient: 1/√8   ·   loss rows: P and C",
+      "prompt": "What would you have to recompute after adding Q?"
+    }
+  ]
+}

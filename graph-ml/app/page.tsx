@@ -12,6 +12,9 @@ export default function Home() {
           </li>
         ))}
       </ol>
+      <p>
+        <a href="/practice/index.html">Weekly practice notebooks</a>
+      </p>
       <a href="/editor">Open slide editor</a>
     </main>
   );

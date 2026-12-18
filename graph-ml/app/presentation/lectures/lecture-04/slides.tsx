@@ -83,6 +83,7 @@ export function renderSlide({
     <LecturePage
       slide={s}
       number={number}
+      week={2}
       section="Lecture 04 / Spectral graph geometry"
       cover={cover}
     >

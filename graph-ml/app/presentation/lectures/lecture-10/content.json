@@ -1,0 +1,217 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Which graphs sound the same?",
+      "lead": "Every paper whispers its current number to its neighbors. Can you identify the graph from the replies?",
+      "note": "Start with everyone holding a one. Ask six volunteers to form a cycle and six others to form two groups of three, with each triangle fully connected. For a seated alternative use two drawings and sticky notes. No one may read paper IDs, geometry or component labels. Each paper hears only the two values delivered by its neighbors.\n\nBefore announcing the graph-level question, return to P’s inbox in Friday’s archive. A librarian can count how many messages arrived or take an average. Keep this distinction visible. Students will build a graph classifier and try to defeat it with a pair of examples from the first lecture.",
+      "timing": "00:00-00:04",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "If the order of replies changes, should the prediction change?"
+    },
+    {
+      "scene": "bags",
+      "layout": "custom",
+      "title": "What did the mean forget?",
+      "lead": "Set every Friday paper’s feature to one. Compare the neighbor bags at Q, C and P, excluding self.",
+      "note": "Have partners list the actual neighbors before choosing a paper. Q receives a single one from P. C receives ones from P and B. P receives ones from C, B and Q. Their means all equal one, while their sums count the arrivals. Geometric placement on the drawing is irrelevant to the calculation.\n\nInvite an objection: a degree feature supplied to the model could distinguish these papers even with a mean aggregator. Agree and write the feature assumption explicitly. We are testing the information carried by this operation on these inputs. Later we will deliberately change the initial features on the six-node examples for exactly this reason.",
+      "timing": "00:04-00:11",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "options": [
+        {
+          "label": "Read Q",
+          "result": "Mean 1 · sum 1",
+          "why": "Q receives {1} from P.",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "label": "Read C",
+          "result": "Mean 1 · sum 2",
+          "why": "C receives {1,1} from P and B.",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "label": "Read P",
+          "result": "Mean 1 · sum 3",
+          "why": "P receives {1,1,1} from C, B and Q.",
+          "focus": [
+            0
+          ]
+        }
+      ],
+      "kind": "activity",
+      "exerciseId": "l10-bags"
+    },
+    {
+      "scene": "lift",
+      "layout": "custom",
+      "title": "A sum can forget things too",
+      "lead": "Two different bags, {0,2} and {1,1}, both sum to two. Choose a feature map before adding.",
+      "note": "Write the inputs on opposite sides of the board. Ask a volunteer to square the total and another to square each input before summing. Squaring after the sum gives four for both; the collision is already irreversible. Mapping each input to the pair (x, x²) first preserves an additional statistic. The two pooled pairs become (2,4) and (2,2).\n\nStress the scope of this check. These two moments separate this example, but may collide on larger bags. The theoretical expressivity result uses conditions on the multiset domain and injective functions. A finite trained network can still behave like a poor feature map. Ask students to design a test fixture for any expressivity claim.",
+      "timing": "00:11-00:19",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "formula": "φ(t) = [t, t²]     bag code = Σ φ(t)",
+      "prompt": "Which operation has to happen before the sum?",
+      "answer": "Compute φ on each member. The pooled second coordinates then differ: 4 versus 2.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "gin",
+      "layout": "custom",
+      "title": "Let the center keep its identity",
+      "lead": "A Graph Isomorphism Network mixes a weighted self-state with a neighbor sum, then applies an MLP.",
+      "note": "Assign P the center card and use unit neighbor features to rehearse the update. With epsilon zero and identity MLP, P’s new number is four while Q’s is two. The MLP and the encoding of previous states matter to the power of a learned model. A scalar sum with arbitrary weights is not automatically an injective representation of every possible neighborhood.\n\nLink to color refinement: one iteration forms a new color from the old color and the multiset of neighbor colors. With appropriate injective aggregation, update and graph readout, GIN can match the distinguishing power of one-dimensional Weisfeiler-Lehman refinement on the relevant graph inputs. Even that refinement leaves some non-isomorphic graphs tied.",
+      "timing": "00:19-00:27",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "formula": "hᵢ′ = MLP((1 + ε) hᵢ + Σⱼ∈N(i) hⱼ)",
+      "prompt": "With identical ones, ε = 0 and identity MLP, what are P and Q?",
+      "answer": "P becomes 4; Q becomes 2. The self-state contributed one in each case.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "readout",
+      "layout": "custom",
+      "title": "Try to separate the mystery graphs",
+      "lead": "Toggle the six-cycle and two disjoint triangles. Before each round, predict one node value and the graph sum.",
+      "note": "Keep all ones selected. With two neighbors per node, every node updates from one to three and then nine. Sum readout gives six, eighteen and fifty-four on both graphs. Ask someone to argue by induction: if all states have one common value on both graphs, every update receives the same center and the same two-element bag.\n\nNow change only the initialization to one plus local triangle count. A ring node remains one while a triangle node starts at two. After two rounds the sums are fifty-four and one hundred eight. Ask where the distinguishing information entered. A preprocessing routine supplied a structural feature; extra training rounds on constant inputs did not supply it.",
+      "timing": "00:27-00:35",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "lab": "readout",
+      "kind": "activity",
+      "exerciseId": "l10-readout"
+    },
+    {
+      "scene": "pool",
+      "layout": "custom",
+      "title": "Use a readout that fits the label",
+      "lead": "A graph readout combines node representations into one prediction input. Duplicating a component is a test.",
+      "note": "Draw one disconnected copy of the same graph alongside the original, with no edges joining the two. Under shared message passing, every new node has a counterpart with the same state. Let partners predict what happens to the sum, mean and maximum readouts. For a nonempty graph, doubling it doubles the sum and preserves the mean and elementwise maximum.\n\nAsk for two targets: total number of active sites and fraction of active sites. A sum fits the first target when the per-node representation is the activity indicator. A mean fits the second. If graph size correlates with the training label, a sum may inadvertently exploit size, so compare size-matched evaluation groups.",
+      "timing": "00:35-00:45",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "headers": [
+        "Readout",
+        "One graph",
+        "Two identical disconnected copies"
+      ],
+      "rows": [
+        [
+          "Sum",
+          "s",
+          "2s"
+        ],
+        [
+          "Mean",
+          "m",
+          "m"
+        ],
+        [
+          "Maximum",
+          "v",
+          "v"
+        ]
+      ],
+      "prompt": "Which readout would preserve a fraction under duplication?",
+      "answer": "Mean pooling of node indicators gives the same fraction in both cases.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "code",
+      "layout": "custom",
+      "title": "Attempt to falsify your explanation",
+      "lead": "Pass the six-cycle edges or the two triangle edge lists to this function. Predict both returned totals.",
+      "note": "Ask learners to predict the returned totals, then to test one modification at a time. The comprehension uses the previous list h throughout the assignment, so the rounds are synchronous. Reusing in-place updated values as you visit nodes introduces order dependence and can falsely appear to distinguish the examples.\n\nChallenge the implementation with a random permutation of node IDs. A graph-level sum should stay fixed. A second test replaces the initial constant with one plus triangle counts; then the result should depend on which graph supplied the features. Together the two checks separate a genuine additional input from an accidental implementation artifact.",
+      "timing": "00:45-00:54",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "code": "def run(edges):\n    inbox = [[] for _ in range(6)]\n    for a,b in edges:\n        inbox[a].append(b)\n        inbox[b].append(a)\n    h = [1]*6\n    for _ in range(2):\n        h = [h[i]+sum(h[j] for j in inbox[i]) for i in range(6)]\n    return sum(h)",
+      "prompt": "What should happen if the node IDs are randomly permuted?",
+      "answer": "The two graph sums remain 54 and 54.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "diagnosis",
+      "layout": "custom",
+      "title": "Decide which failure you observed",
+      "lead": "Your model predicts the same label for both graphs. One failed fit is not enough to diagnose the cause.",
+      "note": "Create a quick role play. The architect argues that no choice of weights separates the two constant-feature graphs under the stated one-dimensional message-passing scheme and invariant readout of the resulting node states. Their evidence is the identical multiset at every round. The trainer instead shows two distinguishable graphs on which one particular run failed. Ask for an experiment to distinguish the claims.\n\nRecord controls: features, graph sizes, readout, labels and train/test policy. If someone suggests unique node IDs, ask whether those IDs carry transferable information and whether renaming the graph can change the prediction. In the benchmark notebook students can test both a structural-feature fix and a split-induced shortcut.",
+      "timing": "00:54-01:03",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "headers": [
+        "Observation",
+        "Evidence you still need"
+      ],
+      "rows": [
+        [
+          "One fitted model ties",
+          "Try a known separable pair and verify optimization"
+        ],
+        [
+          "All runs tie",
+          "Trace the inputs to every layer"
+        ],
+        [
+          "Changed features break the tie",
+          "Identify which new feature differs"
+        ]
+      ],
+      "prompt": "Which claim can you prove without training a model?",
+      "answer": "With uniform inputs, both degree-two graphs present identical bags at every round.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Build a witness for the week 5 trace",
+      "lead": "Design a pair of inboxes or graphs. Predict a tie under one rule, then change exactly one assumption.",
+      "note": "Give each pair four minutes to build a witness. A minimal answer uses the Friday archive, all-one features, and Q versus P. The mean ties and the sum separates them. A stronger answer uses the two regular graphs, names one-dimensional color refinement’s limitation, then introduces triangle counts as an extra input. Require a predicted numerical output before anyone runs code.\n\nSwap the evidence sheet with a neighbor. The checker must reproduce the two outputs and name what would have to be held fixed in a larger experiment. Save these traces with the notebook. They make a starting point for week 6, when a learned attention weight changes how much each neighbor contributes.",
+      "timing": "01:03-01:11",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "headers": [
+        "Write down",
+        "Then change one thing"
+      ],
+      "rows": [
+        [
+          "Two inputs and features",
+          "Aggregator, readout or features"
+        ],
+        [
+          "Two predicted outputs",
+          "One new prediction"
+        ],
+        [
+          "What the witness proves",
+          "A larger claim it leaves open"
+        ]
+      ],
+      "prompt": "Can another pair reproduce your witness without asking you for the missing assumptions?",
+      "kind": "activity",
+      "exerciseId": "l10-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Choose the next experiment",
+      "lead": "Start with the week 5 inbox trace. These later notebooks carry the same questions into attention, evaluation and graph tokens.",
+      "note": "Close with a quick vote. Which should the librarian fund first: a learned attention coefficient, an evaluation audit, or a richer structural input? Ask each voter for one falsifiable prediction. Bring the conversation back to a graph, a feature contract and a measured outcome. A sensible result can be a tie if the prediction explained why the tie must occur.\n\nThe cover links the week 5 practice and the full library. These links preview weeks 6 through 10 in course order. Week 8 is a midterm practice and project clinic. All practice pages support reading in a browser and downloading a notebook to run locally. Invite students at the optional Saturday lab to swap witness graphs before they share their code.",
+      "timing": "01:11-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which assumption would you change in your project?",
+      "library": true
+    }
+  ]
+}

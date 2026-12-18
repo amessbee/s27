@@ -58,5 +58,65 @@
     "includesTeachingTeam": false,
     "legacySources": [],
     "pdf": "/handouts/lecture-05.pdf"
+  },
+  {
+    "id": "06",
+    "slug": "lecture-06",
+    "title": "What survives the edge stream?",
+    "subtitle": "Statistical graph representations",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 10,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-06.pdf"
+  },
+  {
+    "id": "07",
+    "slug": "lecture-07",
+    "title": "How far can one signal travel?",
+    "subtitle": "Graph signals and localized filters",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 10,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-07.pdf"
+  },
+  {
+    "id": "08",
+    "slug": "lecture-08",
+    "title": "How much of Q reaches P?",
+    "subtitle": "Graph convolutional networks",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 10,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-08.pdf"
+  },
+  {
+    "id": "09",
+    "slug": "lecture-09",
+    "title": "Can a new paper get a vector?",
+    "subtitle": "Inductive learning and message passing",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 10,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-09.pdf"
+  },
+  {
+    "id": "10",
+    "slug": "lecture-10",
+    "title": "Which graphs sound the same?",
+    "subtitle": "Multisets and graph isomorphism networks",
+    "status": "published",
+    "deckSource": "custom",
+    "slideCount": 10,
+    "includesTeachingTeam": false,
+    "legacySources": [],
+    "pdf": "/handouts/lecture-10.pdf"
   }
 ]

@@ -87,6 +87,7 @@ export function renderSlide({
     <LecturePage
       slide={s}
       number={number}
+      week={1}
       section="Lecture 02 / The citation archive"
       cover={cover}
     >

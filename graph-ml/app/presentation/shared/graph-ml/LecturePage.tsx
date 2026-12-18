@@ -7,6 +7,7 @@ type Props = {
   slide: SlideMeta;
   number: number;
   section: string;
+  week: number;
   cover?: boolean;
   children: ReactNode;
 };
@@ -15,6 +16,7 @@ export function LecturePage({
   slide,
   number,
   section,
+  week,
   cover,
   children,
 }: Props) {
@@ -36,6 +38,20 @@ export function LecturePage({
             ? course.instructor + " / " + course.institution
             : course.term + " / " + course.code}
         </span>
+        {cover && (
+          <nav className="gml-practice-links" aria-label="Practice notebooks">
+            <a
+              href={`/practice/week-${String(week).padStart(2, "0")}.html`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Week {week} notebook
+            </a>
+            <a href="/practice/index.html" target="_blank" rel="noreferrer">
+              All 10 notebooks
+            </a>
+          </nav>
+        )}
         <span>{String(number).padStart(2, "0")}</span>
       </footer>
     </article>

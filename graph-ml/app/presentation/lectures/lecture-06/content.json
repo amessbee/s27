@@ -1,0 +1,220 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "What survives the edge stream?",
+      "lead": "The archive can keep one number after Friday. Which number would let a colleague detect the triangle?",
+      "note": "Ask partners to sketch the four papers from memory. Reveal the graph and invite them to cross out the names. Last class a window turned a walk into examples for learning a vector per paper. Today the librarian wants to compare entire archives, even if the second archive uses different paper IDs.\n\nHand out four citation slips, or write P-C, P-B, C-B, Q-P on the board. Tell the room to expect the edges one at a time. Each pair should nominate one person to keep the running statistic and one to challenge it with another possible graph. Return to their proposed statistic at the end.",
+      "timing": "00:00-00:04",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Would the same number work if every paper were renamed?"
+    },
+    {
+      "scene": "unit",
+      "layout": "custom",
+      "title": "Choose the unit before the feature",
+      "lead": "The librarian has two prediction requests. Match each request to a training example.",
+      "note": "Give pairs ninety seconds to draw the two learning tables. For a topic label the rows index papers and can include an abstract and a walk embedding. For an archive category the rows index graphs. A degree histogram or a pooled descriptor supplies one row for each graph. Ask who owns the label in each table.\n\nNow let a partner shuffle the order of P,C,B,Q. A histogram should stay the same; an array of degrees in arbitrary ID order will be permuted. If someone proposes averaging independently trained walk coordinates across archives, ask how they aligned the axes. A rotation can preserve a run’s dot products while moving its coordinate mean.",
+      "timing": "00:04-00:11",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1016/j.future.2021.02.005",
+      "headers": [
+        "Prediction",
+        "Candidate input"
+      ],
+      "rows": [
+        [
+          "Topic of P",
+          "Abstract plus the learned row z(P)"
+        ],
+        [
+          "Archive contains tightly linked topics",
+          "Distribution of degrees and local patterns"
+        ]
+      ],
+      "prompt": "Which representation can be compared after arbitrary relabeling?",
+      "answer": "The degree histogram is invariant. A node table needs its rows remapped with the node IDs.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "circuit",
+      "layout": "custom",
+      "title": "Give a citation link one ohm",
+      "lead": "Imagine each undirected edge is a unit resistor. Two routes can carry current between the same papers.",
+      "note": "Use two volunteers as C and B. Connect them directly, then trace the longer route through P. For one ampere injected at C and removed at B, the voltage drop equals the effective resistance. The two-edge path has resistance two in series. In parallel with the direct unit edge the conductances add to one plus one half. Invert to get two thirds.\n\nLet pairs choose a button and derive its number before showing the next pair the result. Q has only one exit. Current between C and B never needs to enter the dangling branch. Current injected at Q must cross that bridge first. This yields a reproducible paper-only check for the notebook pseudoinverse.",
+      "timing": "00:11-00:19",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1016/j.neucom.2020.12.075",
+      "options": [
+        {
+          "label": "C to B",
+          "result": "2/3 ohm",
+          "why": "One unit edge in parallel with a two-edge path.",
+          "focus": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "Q to P",
+          "result": "1 ohm",
+          "why": "Every unit of current crosses the bridge.",
+          "focus": [
+            3,
+            0
+          ]
+        },
+        {
+          "label": "Q to C",
+          "result": "5/3 ohm",
+          "why": "The Q-P bridge is in series with the P-C effective resistance.",
+          "focus": [
+            3,
+            1
+          ]
+        }
+      ],
+      "kind": "activity",
+      "exerciseId": "l6-circuit"
+    },
+    {
+      "scene": "index",
+      "layout": "custom",
+      "title": "Add up all six paper pairs",
+      "lead": "The Kirchhoff index sums effective resistance over unordered pairs in a connected graph.",
+      "note": "Assign the three within-triangle pairs to one side of the room. Their total is two. Give the other side the three pairs involving Q. Q-P contributes one; Q-C and Q-B each contribute five thirds. Their subtotal is thirteen thirds. Combine the two subtotals to get nineteen thirds. Ask a student to catch the factor-of-two error that would result from including both orders.\n\nFor a second check use Friday’s Laplacian spectrum from Lecture 4. Multiply four by the sum of the reciprocals of the three positive eigenvalues. It yields the same result. P08 uses Kirchhoff-index-based graph information; this exact calculation on four nodes is a diagnostic for its building block. Ask what must be specified for disconnected archives before applying this connected-graph formula.",
+      "timing": "00:19-00:27",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1016/j.neucom.2020.12.075",
+      "formula": "Kf(G) = Σᵢ<ⱼ R(i,j) = n Σₖ₌₂ⁿ 1/λₖ",
+      "prompt": "Friday’s positive eigenvalues are 1, 3 and 4. What is the index?",
+      "answer": "4 × (1 + 1/3 + 1/4) = 19/3. The node order has disappeared.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "stream",
+      "layout": "custom",
+      "title": "When does the first triangle close?",
+      "lead": "Watch only the arriving edges. Predict the earliest prefix that certifies a triangle.",
+      "note": "Give each group four slips. Students may keep degree counters freely, but they must announce a triangle at the moment the evidence is sufficient. Reveal two edges. P has two neighbors and no closing link has appeared. At edge three the endpoints C and B already share neighbor P. The final edge adds a leaf. On the screen switch directly between two, three and four edges to test the predictions.\n\nTo count exactly, intersect the endpoints’ previously seen neighbor sets before inserting the new link. Degree counters alone cannot identify that intersection. Ask how much storage is hidden in the exact neighbor sets and what students might retain if the archive were too large. P05 motivates this resource question.",
+      "timing": "00:27-00:35",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1007/978-3-030-47426-3_60",
+      "lab": "stream",
+      "kind": "activity",
+      "exerciseId": "l6-stream"
+    },
+    {
+      "scene": "estimate",
+      "layout": "custom",
+      "title": "Can one missing slip erase the triangle?",
+      "lead": "A uniform reservoir keeps exactly three of Friday’s four edges. Estimate the original triangle count.",
+      "note": "Deal the four possible omitted edges to four pairs. Each pair counts triangles in its remaining three-edge graph. Only omitting Q-P preserves the triangle. The observed count is usually zero. Averaging the raw observations across the four equally likely cases gives one quarter. Let each group multiply its count by four. The mean of those rescaled results is one, while a single run can still report four.\n\nFor the live defense distinguish bias and variance. Uniform reservoir membership concerns edges; a triangle requires the joint inclusion of three particular edges. Multiplying by the inverse of that inclusion probability gives an unbiased estimator on this toy. This is a classroom estimator, not a reproduction of the full P05 algorithm. Ask for a resource and an error measure a larger study should report.",
+      "timing": "00:35-00:45",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1007/978-3-030-47426-3_60",
+      "headers": [
+        "Omitted edge",
+        "Triangles retained"
+      ],
+      "rows": [
+        [
+          "Q-P",
+          "1"
+        ],
+        [
+          "P-C, P-B or C-B",
+          "0 in each case"
+        ]
+      ],
+      "prompt": "If the sample contains a triangle, what value makes the estimator unbiased?",
+      "answer": "Report 4 when it survives and 0 otherwise. Its expectation is 1.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "partition",
+      "layout": "custom",
+      "title": "Two librarians count in separate rooms",
+      "lead": "Worker A holds P and C. Worker B holds B and Q. Each sees edges internal to its own partition.",
+      "note": "Draw a vertical line separating the workers. Inside the left partition P-C is visible. B and Q share no internal edge. Ask both counters to report local triangles: both report zero. Then allow them to exchange boundary information and reconstruct the triangle P-C-B. Require a group to name all three cross-partition links, including Q-P, even though the last one is irrelevant to the triangle.\n\nHave students contrast this with global degrees computed before partitioning. A histogram of those degrees can be added across workers because each vertex belongs to one worker. Histograms of internal degrees answer a different question. P07 studies distributed statistical representations; use this counterexample to ask what each worker knows and what messages it must send.",
+      "timing": "00:45-00:54",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1016/j.future.2021.02.005",
+      "headers": [
+        "Worker",
+        "Internal links",
+        "Local triangles"
+      ],
+      "rows": [
+        [
+          "A: P, C",
+          "P-C",
+          "0"
+        ],
+        [
+          "B: B, Q",
+          "None",
+          "0"
+        ]
+      ],
+      "prompt": "What would you need to exchange to verify one missing motif?",
+      "answer": "A boundary witness: B is adjacent to both P and C, and P-C exists.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "python",
+      "layout": "custom",
+      "title": "Check a pair with a pseudoinverse",
+      "lead": "Use a short exact-size reference before trusting an approximate graph descriptor.",
+      "note": "Work through the code in pairs. The input adjacency is symmetric, binary and has no self-loops. The Laplacian subtracts adjacency from its degree diagonal. Its constant null mode prevents an ordinary inverse; the pseudoinverse assigns the zero singular direction a zero inverse. The two diagonal terms and the off-diagonal term give one pair resistance.\n\nAsk the group to implement the full pair matrix by broadcasting and sum its upper triangle. A good test permutes the adjacency, repeats the computation and undoes the permutation before comparing the pair matrices. Only the aggregate should be identical without undoing the permutation. On a large graph this dense code is expensive; record its job as a small-graph reference.",
+      "timing": "00:54-01:03",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1016/j.neucom.2020.12.075",
+      "code": "import numpy as np\nA = np.array([[0,1,1,1],[1,0,1,0],[1,1,0,0],[1,0,0,0]])\nL = np.diag(A.sum(1)) - A\nM = np.linalg.pinv(L)\nprint(round(M[2,2] + M[1,1] - 2*M[2,1], 3))",
+      "prompt": "Which pair does this line measure?",
+      "answer": "B and C, in paper order P,C,B,Q. The output is 0.667.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Write the experiment before the result",
+      "lead": "One pair wants to classify papers. Another wants to classify archives under a memory limit.",
+      "note": "Give the first pair a walk-window or degree baseline on Monday’s graph. Give the second a streaming motif estimate and exact small-graph counts. Each pair writes the prediction unit, baseline, split and computation limit on one card. Ask them to exchange cards and identify a comparison that mixes graph-level and node-level labels.\n\nBring out the week 3 milestone: a provisional question and feasibility check, plus a choice of five distinct focal papers. Ask for one actual size estimate, such as number of edges held in a reservoir, and one pilot they can finish during the optional Saturday lab. Each partner should be able to say what an unpromising result would look like. Refer to P05, P07 and P08 as options for distinct questions.",
+      "timing": "01:03-01:11",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "headers": [
+        "Study",
+        "Evidence to bring"
+      ],
+      "rows": [
+        [
+          "Paper topics",
+          "Fixed paper IDs, time cutoff and text comparator"
+        ],
+        [
+          "Archive labels",
+          "Whole-graph split, exact diagnostic and memory budget"
+        ]
+      ],
+      "prompt": "Exchange cards. Circle the row that owns the label.",
+      "kind": "activity",
+      "exerciseId": "l6-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Leave the archive a receipt",
+      "lead": "Your colleague receives the number 19/3 and no graph. Write the missing context.",
+      "note": "Allow a minute for individual writing. A checkable receipt names Friday’s connected undirected graph, one ohm per link, and the sum over six unordered paper pairs. Accept another correct descriptor if the student includes its unit, definition and comparison rule.\n\nClose by asking how much of the graph that scalar can reconstruct. A single global sum discards pair identities; it cannot tell a reader which two papers produced the largest resistance. Next session we keep values attached to nodes and ask how an operator changes those values. Point students back to the week 3 notebook’s resistance calculation and ask for one independently derived pair in their record.",
+      "timing": "01:11-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "formula": "Snapshot + operator + aggregation + one check",
+      "prompt": "Which fact about a particular paper did the sum discard?"
+    }
+  ]
+}
