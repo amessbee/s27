@@ -10,6 +10,16 @@ import * as lecture07 from "./lecture-07/slides";
 import * as lecture08 from "./lecture-08/slides";
 import * as lecture09 from "./lecture-09/slides";
 import * as lecture10 from "./lecture-10/slides";
+import * as lecture11 from "./lecture-11/slides";
+import * as lecture12 from "./lecture-12/slides";
+import * as lecture13 from "./lecture-13/slides";
+import * as lecture14 from "./lecture-14/slides";
+import * as lecture15 from "./lecture-15/slides";
+import * as lecture16 from "./lecture-16/slides";
+import * as lecture17 from "./lecture-17/slides";
+import * as lecture18 from "./lecture-18/slides";
+import * as lecture19 from "./lecture-19/slides";
+import * as lecture20 from "./lecture-20/slides";
 
 const baseLectureDecks = {
   "01": {
@@ -51,6 +61,46 @@ const baseLectureDecks = {
   "10": {
     slides: lecture10.slides,
     renderSlide: lecture10.renderSlide,
+  },
+  "11": {
+    slides: lecture11.slides,
+    renderSlide: lecture11.renderSlide,
+  },
+  "12": {
+    slides: lecture12.slides,
+    renderSlide: lecture12.renderSlide,
+  },
+  "13": {
+    slides: lecture13.slides,
+    renderSlide: lecture13.renderSlide,
+  },
+  "14": {
+    slides: lecture14.slides,
+    renderSlide: lecture14.renderSlide,
+  },
+  "15": {
+    slides: lecture15.slides,
+    renderSlide: lecture15.renderSlide,
+  },
+  "16": {
+    slides: lecture16.slides,
+    renderSlide: lecture16.renderSlide,
+  },
+  "17": {
+    slides: lecture17.slides,
+    renderSlide: lecture17.renderSlide,
+  },
+  "18": {
+    slides: lecture18.slides,
+    renderSlide: lecture18.renderSlide,
+  },
+  "19": {
+    slides: lecture19.slides,
+    renderSlide: lecture19.renderSlide,
+  },
+  "20": {
+    slides: lecture20.slides,
+    renderSlide: lecture20.renderSlide,
   },
 } as const;
 
@@ -140,6 +190,96 @@ export const lectureDecks = {
     deckId: "graph-ml-lecture-10-v1",
     ...composeLectureDeck({
       primary: baseLectureDecks["10"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "11": {
+    deckId: "graph-ml-lecture-11-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["11"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "12": {
+    deckId: "graph-ml-lecture-12-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["12"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "13": {
+    deckId: "graph-ml-lecture-13-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["13"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "14": {
+    deckId: "graph-ml-lecture-14-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["14"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "15": {
+    deckId: "graph-ml-lecture-15-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["15"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "16": {
+    deckId: "graph-ml-lecture-16-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["16"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "17": {
+    deckId: "graph-ml-lecture-17-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["17"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "18": {
+    deckId: "graph-ml-lecture-18-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["18"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "19": {
+    deckId: "graph-ml-lecture-19-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["19"],
+      includes: [],
+      printOptions: [],
+    }),
+    mathematicianId: null,
+  },
+  "20": {
+    deckId: "graph-ml-lecture-20-v1",
+    ...composeLectureDeck({
+      primary: baseLectureDecks["20"],
       includes: [],
       printOptions: [],
     }),

@@ -1,0 +1,151 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Could P tell which room it is in?",
+      "lead": "Two archives send exactly the same local messages. One is connected and the other has two components.",
+      "note": "Recall C and B in the Friday triangle. Exchanging their names preserves the undirected archive. Ask what a shared, permutation-equivariant update can infer about them from identical inputs. Have someone suggest a distinguishing feature and write down whether it came from the graph or from an external label.\n\nNow replace the archive with the six chairs from Lecture 10. Arrange them as a cycle, then as two triangles. This time students must explain a persistent tie and find a separate reason a distant signal can become weak even when it is theoretically visible.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Is an identical output evidence of identical graphs?"
+    },
+    {
+      "scene": "witness",
+      "layout": "custom",
+      "title": "Replay the witness with a skeptic",
+      "lead": "Start all six nodes at one. Each round adds self to the sum of the two neighbor states.",
+      "note": "Assign one partner to the six-cycle and the other to the disjoint triangles. They write down all six states after two synchronous rounds. Both obtain six nines and a graph sum of 54. Switch to triangle counts only after both partners commit to that answer.\n\nAsk what extra computation broke the tie. Initializing at one plus incident triangle count starts the twin triangles at two, so their second-round sum becomes 108. If a learner credits another iteration, switch back to all ones. The new information entered through the input, before propagation.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1810.00826",
+      "lab": "readout",
+      "kind": "activity",
+      "exerciseId": "l13-witness",
+      "readings": [
+        {
+          "label": "P19 · How Powerful are Graph Neural Networks?",
+          "url": "https://arxiv.org/abs/1810.00826"
+        }
+      ]
+    },
+    {
+      "scene": "proof",
+      "layout": "custom",
+      "title": "Make the argument survive one more layer",
+      "lead": "Assume every node in both graphs carries the same state h at round t. What can the next update see?",
+      "note": "Give pairs time to write a base case, an induction step and a readout argument. Each center has the same h and receives the multiset containing h twice. Every node applies the same deterministic update. At the end, any invariant readout of the six identical node states gets the same multiset on both graphs.\n\nAsk for an assumption that can be removed and one that cannot. The update can be nonlinear and the induction still works. Different initial structural features can invalidate the base case. Supplying global connectivity to the readout changes what the readout receives. P26 is a route into control-based distinguishability beyond this witness.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1137/1.9781611978742.5",
+      "prompt": "Would a wider shared MLP alone separate the graphs?",
+      "answer": "Both calls still have identical inputs at every node. Width alone cannot break this tie.",
+      "formula": "hₜ₊₁ = Uₜ(hₜ, {hₜ, hₜ})",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P26 · Control-based Conditions for Graph Distinguishability",
+          "url": "https://doi.org/10.1137/1.9781611978742.5"
+        }
+      ]
+    },
+    {
+      "scene": "repair",
+      "layout": "custom",
+      "title": "Break your own repair",
+      "lead": "Give each node its triangle count. Now compare a 12-cycle with two disjoint 6-cycles.",
+      "note": "Let partners sketch the new graphs. Each node has degree two and triangle count zero. Repeat the induction using the richer initial feature. The tie persists. Count reachable vertices instead. In the connected cycle each node reaches twelve including itself; in either component of the other graph it reaches six.\n\nAsk students what computing this new feature costs and whether it encodes the target directly. On a task labeled by connectivity it nearly supplies the answer. It is an informative positive control but poor evidence that the network learned long-range reasoning. Record both the repair and its boundary.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which invariant would distinguish the second pair?",
+      "answer": "Component size, provided the observable graph includes the whole component.",
+      "headers": [
+        "Pair",
+        "Degrees",
+        "Triangles per node"
+      ],
+      "rows": [
+        [
+          "6-cycle vs two triangles",
+          "Both 2",
+          "0 vs 1"
+        ],
+        [
+          "12-cycle vs two 6-cycles",
+          "Both 2",
+          "Both 0"
+        ]
+      ],
+      "revealSteps": 1
+    },
+    {
+      "scene": "bridge",
+      "layout": "custom",
+      "title": "How much of Q can C feel?",
+      "lead": "Return to Friday. Put a unit at Q and zero elsewhere. Average each node’s old closed neighborhood synchronously.",
+      "note": "Have one student trace Q to P and another trace P to C. P has four entries including self, so after one round it holds one quarter. C has three entries including self and sees P’s quarter on the next round, giving one twelfth. C and B remain zero after one round. Different normalization rules give different numbers.\n\nAsk for the derivative of C’s final value with respect to the initial value at Q. In this linear example it is one twelfth. A small sensitivity is different from two inputs provably colliding for every set of weights. This distinction will matter when interpreting a failed model.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2006.05205",
+      "prompt": "What is that influence after only one round?",
+      "answer": "Zero. The two-hop path cannot deliver its message in one round.",
+      "formula": "Q → P → C       influence after two means = (1/4)(1/3)",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P25 · On the Bottleneck of Graph Neural Networks and its Practical Implications",
+          "url": "https://arxiv.org/abs/2006.05205"
+        }
+      ]
+    },
+    {
+      "scene": "bottleneck",
+      "layout": "custom",
+      "title": "Send many reports through one bridge",
+      "lead": "Two k-cliques share one bridge edge between their designated bridge vertices. Start at a nonbridge source.",
+      "note": "Draw triangles for k=3 before generalizing. Pick a target on the opposite side away from its bridge endpoint. The shortest path has three steps. Under closed-neighborhood means each bridge vertex has k+1 entries in its inbox, and the target has k. Exactly one length-three path contributes, so its coefficient is 1 divided by k times (k+1) squared.\n\nFor k=4 the coefficient is 1/100. Ask students to separate three effects: zero influence before reaching the target, dilution on this path, and many distinct remote inputs competing for a fixed-width representation. The last motivates oversquashing. A single attenuation measurement is a diagnostic, not a general proof of it.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2006.05205",
+      "prompt": "As k grows, what stays fixed and what shrinks?",
+      "answer": "The shortest distance stays three. The first nonzero influence shrinks as 1/[k(k+1)²].",
+      "formula": "source → left bridge → right bridge → target",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P25 · On the Bottleneck of Graph Neural Networks and its Practical Implications",
+          "url": "https://arxiv.org/abs/2006.05205"
+        }
+      ]
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Order a diagnostic before a bigger model",
+      "lead": "One model ties on two regular graphs. Another loses a signal across a bridge. Design a different test for each.",
+      "note": "Give each team six minutes and two columns headed collision and attenuation. In the first column require the actual node-state multisets at two rounds and a relabeling test. In the second require a source-target pair, a perturbation size, a depth and a measured response. Plot influence against k at fixed depth.\n\nLet another pair propose a targeted intervention. Adding triangle counts can break the first specific collision. Adding a bridge changes the path geometry of the second. Match model capacity across comparison runs and record which graph statistics the intervention changes. Reject any diagnosis based solely on a lower training loss.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What pattern in your measurements would make your diagnosis wrong?",
+      "kind": "activity",
+      "exerciseId": "l13-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Name the failure precisely",
+      "lead": "Write one sentence beginning “Both graphs must tie because...” and another beginning “The signal is weak when...”",
+      "note": "Listen for universal versus empirical language. The induction supports a statement under specified feature, update and readout assumptions. The bridge experiment has an exact early coefficient under one averaging rule; later depths and nonlinear updates may behave differently.\n\nThe notebook lets students vary clique size and depth and check both ideas on new fixtures. Ask them to carry a single annotated plot into the next meeting, where a split or sampling choice can create a misleading success just as easily as an architecture can create a failure.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 7 notebook · Measure a bottleneck",
+        "anchor": "w07-cell-08"
+      }
+    }
+  ]
+}

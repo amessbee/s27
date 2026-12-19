@@ -1,0 +1,171 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Would you erase the loudest citation?",
+      "lead": "The librarian thinks B matters most because it got half of P’s attention. Design a test.",
+      "note": "Let students choose their prediction privately before sharing. Give C, B and Q values 0,2,4 this time. Keep the earlier attention shares one quarter, one half and one quarter. The baseline weighted output is two. B is the highest-weight paper, yet its value equals the pooled output.\n\nAsk the room what erasing a citation means in this experiment. We remove one sender from P’s inbox and renormalize the remaining weights, keeping model parameters fixed. Global graph edits can affect other layers and features. Write down which operation the room is actually about to perform.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Whose removal would change P’s value most?"
+    },
+    {
+      "scene": "delete",
+      "layout": "custom",
+      "title": "Try all three erasures",
+      "lead": "Keep the scores fixed. Remove a sender, then divide the remaining votes by their new total.",
+      "note": "Ask a student to calculate dropping B. C and Q now split the vote equally, giving two again. Dropping Q leaves weights one third and two thirds on zero and two, giving four thirds. Dropping C gives eight thirds. The latter two changes have equal magnitude and opposite signs.\n\nUse the buttons to check each prediction. Invite someone who initially picked B to explain which step changed their mind. A large normalized coefficient measures a share of this weighted sum. The perturbation also depends on the sender value and on the alternatives that remain.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1710.10903",
+      "lab": "deletion",
+      "kind": "activity",
+      "exerciseId": "l12-delete",
+      "readings": [
+        {
+          "label": "P17 · Graph Attention Networks",
+          "url": "https://arxiv.org/abs/1710.10903"
+        }
+      ]
+    },
+    {
+      "scene": "identity",
+      "layout": "custom",
+      "title": "Explain the tie without three reruns",
+      "lead": "For fixed remaining logits, erase one sender j from a non-singleton inbox. Let m be the full weighted mean.",
+      "note": "Write m as the sum of the removed contribution and the surviving contributions. The latter have total weight one minus alpha. Divide the remaining weighted sum by that weight. Rearranging gives the expression on the slide. Return to B: the difference m minus its value is zero, so the entire shift vanishes.\n\nAsk a pair to inspect the denominator for a singleton. That case needs a separately defined fallback. The derivation also assumes surviving logits stay fixed. Recomputing structural features after deleting an edge can change the logits and must be described as a different intervention.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which two quantities determine the size of the change?",
+      "answer": "The sender’s share and the distance of its value from the pooled value.",
+      "formula": "m₋ⱼ - m = αⱼ (m - vⱼ) / (1 - αⱼ)",
+      "revealSteps": 1
+    },
+    {
+      "scene": "features",
+      "layout": "custom",
+      "title": "Hand both models the same structural clue",
+      "lead": "On Friday, count the links among each paper’s neighbors. P has one closed neighbor pair and Q has none.",
+      "note": "Ask students to draw only P’s neighbors C,B,Q. The C-B edge closes the sole triangle touching P. C and B also touch that triangle. Q’s only neighbor cannot form a pair. These counts are local structural inputs computable from the chosen snapshot.\n\nUse the ego-centric spectral augmentation reading to motivate examining a larger neighborhood descriptor. The count on the board is a cheap classroom control. The attribution and network-control readings P10, P21 and P22 offer other feature families. Have students name what adjacency, time and computation each candidate would require before claiming an advantage.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1109/ICMLA58977.2023.00341",
+      "prompt": "What changes for P if Q-P is removed?",
+      "answer": "Its degree falls to two. Its triangle count stays at one.",
+      "headers": [
+        "Paper",
+        "Degree",
+        "Incident triangles"
+      ],
+      "rows": [
+        [
+          "P",
+          "3",
+          "1"
+        ],
+        [
+          "C and B",
+          "2",
+          "1 each"
+        ],
+        [
+          "Q",
+          "1",
+          "0"
+        ]
+      ],
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P20 · Enhanced Graph Neural Networks with Ego-Centric Spectral Subgraph Embeddings Augmentation",
+          "url": "https://doi.org/10.1109/ICMLA58977.2023.00341"
+        },
+        {
+          "label": "P10 · On Augmenting Topological Graph Representations for Attributed Graphs",
+          "url": "https://doi.org/10.1016/j.asoc.2023.110104"
+        },
+        {
+          "label": "P21 · Improving Graph Machine Learning Performance Through Feature Augmentation Based on Network Control Theory",
+          "url": "https://doi.org/10.1109/MED61351.2024.10566241"
+        },
+        {
+          "label": "P22 · Network Controllability Perspectives on Graph Representation",
+          "url": "https://doi.org/10.1109/TKDE.2023.3331318"
+        }
+      ]
+    },
+    {
+      "scene": "ablation",
+      "layout": "custom",
+      "title": "Read a four-cell result",
+      "lead": "Illustrative validation accuracy on one frozen split. Compare cells that differ in exactly one choice.",
+      "note": "Ask pairs to compute the effect of attention without structure, then with structure. The differences are two points and one point. Adding structure gives four points to the mean model and three to the attention model. A comparison of 70 to 75 mixes both changes.\n\nThese numbers are classroom fixtures. Invite a skeptic to request per-seed differences, variability, parameter counts and matched tuning time. If structure took longer to precompute, include this cost in the reported comparison. Ask which cell is the strongest baseline for the combined model and why.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "How much does attention add once both models receive structure?",
+      "answer": "One percentage point on this split. Replication determines how stable that difference is.",
+      "headers": [
+        "Inbox rule",
+        "Text only",
+        "Text + structure"
+      ],
+      "rows": [
+        [
+          "Mean",
+          "70%",
+          "74%"
+        ],
+        [
+          "Learned attention",
+          "72%",
+          "75%"
+        ]
+      ],
+      "revealSteps": 1
+    },
+    {
+      "scene": "baseline",
+      "layout": "custom",
+      "title": "Catch the split before it drifts",
+      "lead": "Two partners reproduce a baseline but their test sets contain 41 and 43 papers.",
+      "note": "Ask one partner to imagine reporting the two accuracies and the other to stop the comparison. Trace the mismatch back through missing abstracts, duplicate IDs and the publication cutoff. A repair might require regenerating the eligibility list. Justify that revision, freeze the resulting IDs, and evaluate both methods on the same examples.\n\nAsk groups to write down the preprocessing version, feature fit scope, seeds, environment, prediction file and runtime. If only a pooled score survives, a later disagreement will be hard to diagnose. A simple text model and a competitive graph comparator answer different parts of the baseline question.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which artifact would let your partner find the first disagreement?",
+      "answer": "A per-paper prediction file keyed by stable IDs, paired with the frozen split and preprocessing record.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Run a blind baseline handoff",
+      "lead": "Hand a partner the run instructions and the split. Keep the expected score folded over until they finish the trace.",
+      "note": "Spend four minutes preparing a minimal handoff: identify the input snapshot, the train and validation IDs, an executable command and a metric. If laptops are closed, substitute the four-cell paper exercise and calculate a prediction by hand. The reviewer checks one named example all the way from its input to its scored output.\n\nSwitch roles and ask the reviewer to state one discrepancy or uncertainty. Record the diagnosis alongside the result. The week 6 milestone combines the project-related paper and the reproducible baseline. Distinguish the evidence for the published claim from the evidence for the project-specific split and metric.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Could the other pair recover your score without seeing it first?",
+      "kind": "activity",
+      "exerciseId": "l12-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Freeze the comparison",
+      "lead": "Leave a claim, a frozen split, a simple comparator and a result that would change your mind.",
+      "note": "Ask each team to read a one-sentence claim aloud to its partner. A testable version names what improves, under which metric and budget, on which prediction setting. Replace a vague claim that attention is better with a specific contrast from their ablation table.\n\nUse the linked lab record to carry the reproduction into the joint week 6 submission. The highest-weight deletion is a diagnostic they can rerun after fitting. Next week the class will ask which distinctions an entire family of message-passing rules can make.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 6 notebook · Freeze a reproducible baseline",
+        "anchor": "w06-cell-10"
+      }
+    }
+  ]
+}

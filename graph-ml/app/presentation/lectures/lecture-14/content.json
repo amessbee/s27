@@ -1,0 +1,151 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "What did P know on Monday?",
+      "lead": "You have a model that classifies papers correctly on Friday. A librarian wants to use it at publication.",
+      "note": "Ask the room to draw the archive visible at the instant P is classified. Let a second group draw the complete Friday graph. Both drawings can be legitimate datasets, but they support different claims. Mark features, labels and edges separately so that hiding a label cannot be mistaken for removing a future citation.\n\nInvite students to write a single sentence beginning “At prediction time we have...” before they name an architecture. The session ends with a split audit that someone else can apply to their project.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Can a hidden test label still have a future neighbor?"
+    },
+    {
+      "scene": "snapshot",
+      "layout": "custom",
+      "title": "Switch the archive clock",
+      "lead": "P is scored on Monday. The feature is the number of citations P has received by the time of prediction.",
+      "note": "Use the buttons to reveal the extra edge. In the directed archive P cites C and B. Neither link is incoming to P. The later paper Q cites P on Friday. Its arrival changes the in-degree from zero to one. The direct feature difference is enough to audit leakage without seeing any model score.\n\nAsk whether a random split of papers could make Friday’s value legitimate. The claim, rather than the random seed, determines this. For classifying missing labels in a fixed Friday archive the edge can be available. For Monday publication it is unavailable. Have students propose a cutoff assertion for each setting.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "lab": "snapshot",
+      "kind": "activity",
+      "exerciseId": "l14-snapshot"
+    },
+    {
+      "scene": "splits",
+      "layout": "custom",
+      "title": "Pick a split that tests the promise",
+      "lead": "Three librarians want help with different predictions. Write what has to be held out in each case.",
+      "note": "Assign one scenario per table. For a fixed archive, mask test labels while specifying which features and edges are available. For future arrivals, order by release time and build each feature as of the prediction horizon. For cross-venue transfer, reserve whole venues and check duplicates across venues.\n\nOGB provides dataset-specific splits and evaluators, including splits intended to capture shifts relevant to a task. A random row split can answer a weaker question if repeated or related items cross the boundary. Ask a group to identify a valid split that nevertheless answers the wrong deployment question.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2005.00687",
+      "prompt": "If the same preprint appears in two venues, which audit is missing?",
+      "answer": "Group related versions before splitting, or explicitly quantify their overlap.",
+      "headers": [
+        "Promise",
+        "Holdout"
+      ],
+      "rows": [
+        [
+          "Recover unknown labels in Friday’s archive",
+          "Labeled rows"
+        ],
+        [
+          "Predict the next arriving cohort",
+          "Later time interval"
+        ],
+        [
+          "Generalize to a new venue",
+          "Entire venue"
+        ]
+      ],
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P48 · Open Graph Benchmark: Datasets for Machine Learning on Graphs",
+          "url": "https://arxiv.org/abs/2005.00687"
+        }
+      ]
+    },
+    {
+      "scene": "mix",
+      "layout": "custom",
+      "title": "Measure who cites whom",
+      "lead": "Toy topic labels are P=A, C=A, B=B, Q=B. Use the four simple undirected Friday links.",
+      "note": "Ask students to mark agreeing edges. P-C agrees. P-B, C-B and Q-P cross the labels. Edge homophily on this fixture is one out of four. Average node-level agreement gives a different quantity because Q and P receive equal importance as nodes even though they have different degrees.\n\nCalculate those four local fractions: one third for P, one half for C, zero for B and zero for Q. Their unweighted mean is five twenty-fourths. Ask what happens to the reported value if citation direction or self-loops change. Keep true evaluation labels out of prediction features.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Should 1/4 automatically make every neighborhood model fail?",
+      "answer": "No. A consistent cross-topic pattern can itself be predictive. Test the feature and mixing assumptions.",
+      "formula": "edge homophily = agreeing observed edges / observed edges",
+      "revealSteps": 1
+    },
+    {
+      "scene": "controls",
+      "layout": "custom",
+      "title": "Interrogate a five-point gain",
+      "lead": "Two runs differ in model, split, seed and stopping rule. Decide which single contrast you can defend.",
+      "note": "Have students cross out any causal claim in the original comparison. Put the same split, features, seed policy, metric, tuning budget and stopping procedure on both sides. Choose a feature-only comparator and a graph-aware baseline with comparable capacity. Only then change the aggregator.\n\nA useful second test shuffles or rewires observed edges while preserving an appropriate degree pattern. Explain what that intervention changes and what it retains. Report variation over matched seeds as paired differences. Seeds on one split do not measure uncertainty over future venues or future populations.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which choices must be fixed before opening test predictions?",
+      "answer": "Model selection, preprocessing, stopping rule and the intended metric.",
+      "headers": [
+        "Control",
+        "Evidence to keep"
+      ],
+      "rows": [
+        [
+          "Sampling and split",
+          "IDs and cutoff"
+        ],
+        [
+          "Optimization",
+          "Budget and validation rule"
+        ],
+        [
+          "Scoring",
+          "Same evaluator and predictions"
+        ]
+      ],
+      "revealSteps": 1
+    },
+    {
+      "scene": "slices",
+      "layout": "custom",
+      "title": "Read the failure hidden by an average",
+      "lead": "A hypothetical model gets 18 of 20 old papers right and only 2 of 5 new arrivals right.",
+      "note": "Read the three possible summaries aloud and ask what each estimates. Overall accuracy is 20/25 or 80 percent. New-arrival accuracy is 40 percent and old-paper accuracy is 90 percent. If a future deployment gets equal numbers of old and new papers, a mixture using these group rates predicts 65 percent, assuming the rates transfer.\n\nInvite a student to change the deployment mix and recalculate. Require counts alongside rates: two of five gives little precision. A result from this tiny illustrative slice can justify collecting more arrivals, but cannot support a broad claim that the method always fails on new papers.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What accuracy describes an equal mix of old and new, using these rates?",
+      "answer": "(0.90 + 0.40)/2 = 0.65.",
+      "formula": "old 18/20     new 2/5     pooled 20/25",
+      "revealSteps": 1
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Audit another team’s prediction contract",
+      "lead": "Trade a split description. Circle one place the evaluation could use information unavailable to the librarian.",
+      "note": "Give reviewers five specific items to check: the unit held out, timestamp of each input, duplicates across boundaries, scope of fitted transforms, and how settings were chosen. For every objection request a named paper or data row as a witness. Ask builders to repair the protocol and state which earlier scores would have to be recomputed.\n\nUse the remaining minutes for midterm review. Pairs choose one derivation from weeks 1-7 and explain which convention changes its answer. Useful examples are the direction of PageRank flow, the window at a walk endpoint or the self-loop in a normalized GCN. Collect one unresolved question for the rehearsal.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which comparison would you rerun first after the repair?",
+      "kind": "activity",
+      "exerciseId": "l14-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Hand in a claim someone could challenge",
+      "lead": "Leave with an observable snapshot, a held-out unit and one result broken down by a relevant slice.",
+      "note": "Ask for a compact spoken defense: when the prediction happens, who is evaluated, what information is available, and one reason the score might change elsewhere. A bare percentage is insufficient. Use the Q-P edge to make any vague temporal answer concrete.\n\nDirect the class to the evaluation audit in week 7. Week 8 covers individual examination of weeks 1-7 and a research clinic. Students can practice using the existing notebook and revisit mistakes afterward. Announce any confirmed exam arrangements from the course staff separately.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 7 notebook · Audit the evaluation claim",
+        "anchor": "w07-cell-10"
+      }
+    }
+  ]
+}

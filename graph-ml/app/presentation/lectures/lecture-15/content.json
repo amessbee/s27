@@ -1,0 +1,108 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Week 8 · Individual midterm",
+      "lead": "Weeks 1-7: graph reasoning, derivations, model comparisons and experiment interpretation.",
+      "note": "On the examination day, hold this screen or use the official examination materials. Announce the confirmed room, start and finish times, allowed materials and submission procedure from the official notice. The syllabus lists 90 minutes tentatively and leaves the exact date to be announced. The timings in this guide describe the separate 75-minute practice session.\n\nFor rehearsal, tell students that the following examples are public practice. Ask them to work individually before advancing to each answer and to keep their confidence estimates. If the scheduled meeting is used for the exam, finish with the official procedure and save the practice slides for independent review or debrief.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "For the scheduled examination, follow the instructor’s announced arrangements."
+    },
+    {
+      "scene": "ledger",
+      "layout": "custom",
+      "title": "Rehearsal 1 · Rebuild the ledger",
+      "lead": "Without looking at your notes, draw P→C, P→B, C→B and Q→P. Put Q’s arrival on Friday.",
+      "note": "Allow three quiet minutes. Ask students to mark one fact known on Monday and one first observable on Friday. Then show the answer and ask them to circle the arrowhead that supports it. Many mistakes arise from interpreting an edge as knowledge flow rather than as a citation from a paper to a reference.\n\nFor a stronger check ask which directed distance changes for a source already on Monday. Distances among the original three do not change when the newly arrived Q has only an outgoing link to P. The in-degree of P nevertheless changes. Award confidence to a justified convention in this rehearsal.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "On Friday, how far is Q from B along references? What is P’s in-degree?",
+      "answer": "Q reaches B in two steps through P. P has one incoming citation, from Q.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "rank",
+      "layout": "custom",
+      "title": "Rehearsal 2 · Follow a quarter of a reader",
+      "lead": "Start uniform on Friday. Redistribute B’s dangling mass uniformly. Use 0.8 follow probability and uniform teleportation.",
+      "note": "Give students four columns labeled P,C,B,Q and space for a mass ledger. Before damping, B receives one eighth from P, one quarter from C and one sixteenth from its own redistributed mass. Q gives its follow mass to P. Multiplying B’s seven sixteenths by 0.8 and adding 0.05 yields 0.40.\n\nAsk students to check all four entries sum to one. They should get 0.30, 0.20, 0.40 and 0.10. A different result can arise from treating edges as undirected or dropping dangling mass. Require an explicit convention before grading a numerical disagreement in the practice discussion.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "How much mass is at B after one iteration?",
+      "answer": "0.40, including a share of the redistributed dangling mass and teleportation.",
+      "formula": "r₁ = 0.8 Tᵀ r₀ + 0.2 (1/4)1",
+      "revealSteps": 1
+    },
+    {
+      "scene": "window",
+      "layout": "custom",
+      "title": "Rehearsal 3 · Stop a wraparound",
+      "lead": "A sampled walk is Q,P,C,B,P. For radius one, write the positive contexts at positions 0 and 4.",
+      "note": "Give students two index cards for the endpoints. At zero only the next position exists and it contains P. At four only the previous position exists and it contains B. Positive pairs are ordered center and context, so the answer for the final P is B. Do not count another occurrence merely because it has the same ID.\n\nHave a student write the clipping bounds max(0,i-r) and min(length,i+r+1) for a half-open slice, then exclude i. In a five-position trace there are eight ordered radius-one pairs in total. Use that count as an independent check of the endpoint reasoning.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What would negative indexing silently add at the first position?",
+      "answer": "It would treat the final P as an extra context for Q. The trace has no wraparound.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "gcn",
+      "layout": "custom",
+      "title": "Rehearsal 4 · Audit an operator",
+      "lead": "Start with an impulse at Q. On paper compute the P entry for sum, row mean and GCN with one self-loop per paper.",
+      "note": "Give students a full two minutes before using the buttons. Ask them to put the degrees four and two beside P and Q. A straight sum contributes one. A row mean divides by P’s augmented degree, yielding one quarter. Symmetric GCN normalization gives one over the square root of eight.\n\nInvite students to change only the sender degree in their calculation and explain why a symmetric coefficient has both ends. Ask which operator from week 2 would annihilate a constant signal; the unnormalized Laplacian does. The current propagation operator is a different matrix. Record a distinct unit test for each.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "lab": "normalize",
+      "kind": "activity",
+      "exerciseId": "l15-gcn"
+    },
+    {
+      "scene": "verdict",
+      "layout": "custom",
+      "title": "Rehearsal 5 · Read the experiment",
+      "lead": "A model wins on a random split of Friday labels. The report claims it predicts unseen papers at publication.",
+      "note": "Give everyone two minutes to name the gap and one concrete repair. A good answer specifies a temporal holdout, prediction-time features and a simple comparator under identical inputs. Merely renaming a validation split as test leaves the availability problem untouched.\n\nInvite students to write a claim the existing result might support: performance on held-out labels within the known Friday archive under the declared protocol. Then ask which experiment would distinguish a strong text baseline from a benefit of citation aggregation. This station checks interpretation alongside calculation.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What specific piece of Friday evidence could invalidate a Monday prediction?",
+      "answer": "Q’s later citation changes P’s incoming-neighbor count. Recompute features at the publication cutoff.",
+      "revealSteps": 1
+    },
+    {
+      "scene": "repair",
+      "layout": "custom",
+      "title": "Build a miniature oral answer key",
+      "lead": "Pick the answer you gave with the highest confidence that turned out to be wrong. Change the example and try again.",
+      "note": "Leave several minutes for independent revisions. A student who reversed citations can introduce R citing Q and recompute one in-degree and one path. A student who used old degrees for a GCN can add an isolate and show that its self-loop coefficient should be one. Require a tiny verification that fails under the previous reasoning.\n\nIn a practice meeting, let partners exchange only after the individual retry. Ask each reviewer to identify the earliest divergent line and a single assumption that explains it. During an actual examination, keep this entire activity for a subsequent debrief. The exercise is diagnostic and creates no portfolio deadline.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What is the smallest changed input that proves your repair worked?",
+      "kind": "activity",
+      "exerciseId": "l15-repair"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Keep the correction with the prediction",
+      "lead": "For the research clinic, bring one checked computation and one claim that still needs an experiment.",
+      "note": "Close the rehearsal by having each learner keep the original answer, the revised answer and one sentence explaining the difference. A good correction is specific enough for another student to check with a different graph. A change of convention is a legitimate observation when stated explicitly.\n\nThe linked week 8 notebook contains additional independent practice. It is separate from the scheduled individual examination. In the clinic we will apply this habit of locating the first discrepancy to baseline predictions and project plans. There is no new portfolio deadline in week 8.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 8 notebook · Solve four closed-notes stations",
+        "anchor": "w08-cell-03"
+      }
+    }
+  ]
+}

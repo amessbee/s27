@@ -1,0 +1,146 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Who gets P’s attention?",
+      "lead": "P has three neighbors and one question. Give C, B and Q four votes to share.",
+      "note": "Hand each pair four counters. The Friday drawing treats each citation as an undirected link, so Q can send a message to P. Put three envelopes on the board labeled C, B and Q. Ask pairs to allocate the counters before anyone sees the message values.\n\nInvite two allocations and ask what evidence could justify them. Last week a sum or mean treated arrivals identically. Today a score determines a share, and a weighted sum determines the message. Keep those as separate columns on the board.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Can B get half the votes without sending half the answer?"
+    },
+    {
+      "scene": "scores",
+      "layout": "custom",
+      "title": "Write the guest list first",
+      "lead": "P listens to C, B and Q. Exclude self for this example. Set their scores to 0, ln 2 and 0.",
+      "note": "Have the room exponentiate the scores on three separate cards. The unnormalized votes become one, two and one. Divide each by four. Ask why P does not receive a fourth share. The mask specifies who is allowed into the denominator before any scores are normalized.\n\nFor an isolated paper, softmax over an empty list is undefined. The notebook makes the policy explicit by allowing a self-only inbox. With directed outgoing references P would also lose Q, which cites P. Circle the graph convention each time someone changes it.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1710.10903",
+      "prompt": "At temperature T = 1, what are the three shares?",
+      "answer": "C gets 1/4, B gets 1/2 and Q gets 1/4.",
+      "formula": "α(P,j) = exp(sⱼ / T) / Σₖ exp(sₖ / T)",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P17 · Graph Attention Networks",
+          "url": "https://arxiv.org/abs/1710.10903"
+        }
+      ]
+    },
+    {
+      "scene": "temperature",
+      "layout": "custom",
+      "title": "Warm up the inbox",
+      "lead": "C sends 2, B sends 0 and Q sends 4. Change the temperature while holding every score and value fixed.",
+      "note": "Before clicking, ask one student to predict the direction of change and another to calculate it. At T=1 the weighted message is 1.5. At T=0.5 the votes are proportional to 1,4,1, so P receives one. B had the highest score and the smallest value.\n\nTry T=2 and ask the room to predict the limit as the temperature grows. The output tends toward the ordinary mean of two. A small temperature can give a more decisive distribution without yielding a larger message. Ask pairs for a different value assignment that reverses the trend.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1710.10903",
+      "lab": "attention",
+      "kind": "activity",
+      "exerciseId": "l11-temperature",
+      "readings": [
+        {
+          "label": "P17 · Graph Attention Networks",
+          "url": "https://arxiv.org/abs/1710.10903"
+        }
+      ]
+    },
+    {
+      "scene": "head",
+      "layout": "custom",
+      "title": "Where do the scores come from?",
+      "lead": "A GAT head transforms each feature, scores adjacent pairs, then normalizes at the receiver.",
+      "note": "Write Wh for C and for P on separate cards. In the original head the learned vector acts on their concatenation and the result passes through LeakyReLU. The receiver softmax compares among admissible neighbors. The final weighted messages use transformed sender features. The earlier log scores were supplied so the arithmetic could be checked by hand.\n\nAsk students where the supervision enters. A loss on the final prediction can update both the value transform and the scoring parameters. Multiple heads can learn different combinations. Hold their widths and total cost in view when comparing to a one-head model.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/1710.10903",
+      "prompt": "What happens if every admissible score increases by seven?",
+      "answer": "The common factor exp(7) cancels at T = 1. Every normalized weight stays the same.",
+      "formula": "eᵢⱼ = LeakyReLU(aᵀ [Whᵢ ∥ Whⱼ])",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P17 · Graph Attention Networks",
+          "url": "https://arxiv.org/abs/1710.10903"
+        }
+      ]
+    },
+    {
+      "scene": "gradient",
+      "layout": "custom",
+      "title": "Find the direction to move one dial",
+      "lead": "In the notebook’s scalar head, the score is b times the value. Start b at zero.",
+      "note": "Use the three values 2,0,4. At b=0 all three have equal weight and the output is two. Differentiate the softmax weight with respect to b: each derivative is its weight times its value minus the weighted mean, with parentheses around that difference. Summing value times derivative gives the weighted variance.\n\nAt b=0 it is (4+0+16)/3 minus four, or eight thirds. Ask a partner to estimate the slope by running the head at b=0.001 and b=-0.001. If it differs by a factor of three, inspect the denominator before discussing gradient descent.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which inbox makes the gradient exactly zero?",
+      "answer": "A constant-value inbox. Changing the shares cannot change its weighted value.",
+      "formula": "d pooled / db = Eα[v²] - Eα[v]²",
+      "revealSteps": 1
+    },
+    {
+      "scene": "permutation",
+      "layout": "custom",
+      "title": "Shuffle the envelopes",
+      "lead": "Exchange C and Q’s places on the table. Decide what has to move with each envelope.",
+      "note": "Give a pair three score cards and three value cards. In the first shuffle keep each paper’s own pair together. The individual weights follow the permutation and the pooled number stays 1.5. In the second shuffle swap only B and Q’s values. The largest weight now lands on four and the output becomes 2.5.\n\nAsk students to describe a bug that would produce the second result. One example is sorting an edge index without sorting its attached values. Have the partner specify an assertion that permutes rows, recomputes, and checks both the permuted weights and invariant output.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which test would catch an edge-ordering bug?",
+      "headers": [
+        "Test",
+        "Expected observation"
+      ],
+      "rows": [
+        [
+          "Add one constant to all scores",
+          "Same weights"
+        ],
+        [
+          "Shuffle score-value pairs",
+          "Same pooled message"
+        ],
+        [
+          "Shuffle only values",
+          "Pairing changes"
+        ]
+      ],
+      "kind": "activity",
+      "exerciseId": "l11-permutation"
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Design a contest a mean could win",
+      "lead": "With a partner, write two tasks on the same inbox. Make uniform weights sensible for one and selective weights sensible for the other.",
+      "note": "Allow five minutes to define both labels without giving the attention model extra input. For example one target could be total contribution per reference, expressed as a mean; a second could be the value at references flagged as methods. Both models receive flags and values. Reserve a validation set before inspecting predictions.\n\nTrade tasks and ask the other pair to propose the strongest simple comparator. If a linear readout on the flag already solves the second task, acknowledge it and design an interaction where routing by flag matters. Save the split, budget, and a falsifying result for the next lecture.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What result would persuade you that the extra learned score bought nothing?",
+      "kind": "activity",
+      "exerciseId": "l11-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Leave a three-number unit test",
+      "lead": "Write the scores, the values, and the expected scalar output. Pass them to someone implementing the head.",
+      "note": "Collect one unit test from each side of the room. Good records include P as receiver, C,B,Q order, exclusion of self, temperature one and the expected 1.5. Changing the order of both arrays should leave that answer unchanged.\n\nPoint to task one for the temperature sweep and task two for the tiny trained head. Ask each student to keep one prediction made before running code. Next time they will remove a high-weight neighbor and see whether the model’s output actually changes.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 6 notebook · Normalize inside an inbox",
+        "anchor": "w06-cell-04"
+      }
+    }
+  ]
+}

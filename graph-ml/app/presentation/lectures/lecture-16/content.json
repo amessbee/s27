@@ -1,0 +1,172 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Which result would you trust on Friday?",
+      "lead": "Bring one baseline prediction you can trace. If your project has no run yet, use the four-paper clinic fixture.",
+      "note": "Start with a show of hands for three stages: a runnable baseline, a run with surprising results, or a question still being narrowed. Seat pairs so someone can inspect a prediction without having written the code. The practice fixture on the next slide gives everyone the same starting line.\n\nAsk each group to write its prediction time, unit and intended metric on a card. An apparently broken result sometimes follows from a different set of evaluated examples. We will first compare two prediction files, then turn one discrepancy into a feasible pilot.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Can your partner identify the first row on which two models disagree?"
+    },
+    {
+      "scene": "records",
+      "layout": "custom",
+      "title": "Open the prediction files",
+      "lead": "Four fictional validation rows. Truth and predictions are fixed across the next experiment.",
+      "note": "Have each partner mark correctness independently. P is correct for both methods. C is repaired by the graph model, B is broken and Q is repaired. Text gets two right and graph gets three. The net gain of one hides three changes, including a regression.\n\nGive students time to calculate their own disagreements before advancing. If they compare only final accuracy, ask which single paper they would inspect first to understand the cost of aggregation. B is a natural choice. Use the stable paper IDs to join the two prediction files before aggregating.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which correct text prediction did the graph model lose?",
+      "answer": "B. The graph model recovers C and Q but loses B.",
+      "headers": [
+        "Paper",
+        "Truth",
+        "Text",
+        "Graph"
+      ],
+      "rows": [
+        [
+          "P",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "C",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "B",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "Q",
+          "0",
+          "1",
+          "0"
+        ]
+      ],
+      "revealSteps": 1
+    },
+    {
+      "scene": "audit",
+      "layout": "custom",
+      "title": "Let the audience choose the cohort",
+      "lead": "Switch from all papers to the three original papers or the single arrival. Compare the same two prediction files.",
+      "note": "First ask for the expected scores on the three original rows. Text and graph both get two of three even though C and B trade correctness. On Q alone the counts are zero of one and one of one. Toggle the cohort to show why a changed denominator can change the apparent gain.\n\nRequire one sentence describing the population each slice represents. The single arrival supplies a debugging case and essentially no evidence about the full future population. Have teams write how many future arrivals they could reasonably collect for a pilot, with the selection rule decided before examining outcomes.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "lab": "audit",
+      "kind": "activity",
+      "exerciseId": "l16-audit"
+    },
+    {
+      "scene": "trace",
+      "layout": "custom",
+      "title": "Follow B back to its input",
+      "lead": "A prediction changed from correct to wrong. Draw a path from raw evidence to the final class decision.",
+      "note": "Build a four-column trace on the board: raw abstract and timestamp, transformed features, neighbor representation, final logit. Students using the fixture know the labels and decisions only; emphasize that the table cannot identify the mechanism. They must request intermediate values or run a controlled perturbation.\n\nSuggest two diagnostics: compare B’s text-only logit before and after preprocessing, and replace its aggregated message with a declared baseline value while holding weights fixed. Each can locate a sensitivity without establishing that the same effect holds elsewhere. Ask for one observation that would disconfirm the favored explanation.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which intermediate quantity is missing from the four-row table?",
+      "headers": [
+        "Suspected cause",
+        "First check"
+      ],
+      "rows": [
+        [
+          "Wrong feature arrival",
+          "Inspect timestamps"
+        ],
+        [
+          "Neighbor influence",
+          "Hold weights fixed and replace the message"
+        ],
+        [
+          "Split mismatch",
+          "Join predictions by stable ID"
+        ]
+      ]
+    },
+    {
+      "scene": "budget",
+      "layout": "custom",
+      "title": "Make the pilot fit one available machine",
+      "lead": "A pair has two hours of compute. A preprocessing pass takes 12 minutes and one fit takes 8 minutes.",
+      "note": "Ask a pair to budget two methods by three seeds. If preprocessing can safely be shared once on the fixed training split, the estimate is 12 plus six times eight, or 60 minutes. If preprocessing must be repeated for each run, it is 120 minutes. Reserve margin for validation, loading and failed runs.\n\nAsk students to identify an unsafe cache. Features fitted with all held-out labels or computed on a future graph cannot be reused simply to save time. The first pilot can use a smaller declared subset. Save example counts and the selection rule so that the subset does not silently change between methods.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "When can both methods use the same cached input?",
+      "answer": "When preprocessing and permitted training data are identical and the cached representation is valid for both.",
+      "formula": "pilot cost = preprocessing + fits + evaluation",
+      "revealSteps": 1
+    },
+    {
+      "scene": "plan",
+      "layout": "custom",
+      "title": "Choose the outcome before running it",
+      "lead": "Replace “try attention” with a measurable question about the future-arrival slice.",
+      "note": "Offer a concrete plan: compare a learned inbox with a mean on the same publication-time features, using validation accuracy and a matched tuning budget. A falsifier might be a nonpositive paired difference across every pilot seed, which would make pursuing a heavier head less attractive. Agree on what would trigger more data collection.\n\nHave students distinguish a pilot decision from a scientific conclusion. A small null result can motivate checking learning curves or simplifying the model; it cannot prove no effect in every graph. Ask each pair to name the simplest alternative explanation they will examine first.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which outcome would make you change the next run?",
+      "headers": [
+        "Write before running",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Comparison",
+          "Learned inbox vs mean"
+        ],
+        [
+          "Primary slice",
+          "New arrivals with observable references"
+        ],
+        [
+          "Decision",
+          "Inspect errors if the gain reverses"
+        ]
+      ]
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Trade pilot cards at the clinic",
+      "lead": "One person is the project owner. The other has to reproduce one number with only the card and the evidence.",
+      "note": "Allow five minutes for the owner to present a claim, baseline, prediction file and resource estimate. The reviewer asks to see a split ID, an example feature value and a surprising error. If the project is early, use P,C,B,Q and reproduce the two-of-three tie. Then switch roles and repeat.\n\nFor the final minutes, rewrite the first instruction that required a spoken explanation. Agree on one observable outcome, a budget and a stop condition. Keep the written card for the week 10 pilot. Today is a clinic and creates no additional graded submission.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Could another pair get started tomorrow using just your card?",
+      "kind": "activity",
+      "exerciseId": "l16-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Leave with one rerunnable comparison",
+      "lead": "Circle the next run, its comparator and the row you will inspect when it finishes.",
+      "note": "Invite two groups to read their revised plans, one with a positive result and one with a regression or missing input. Celebrate the ability to explain what evidence is needed next. An unresolved discrepancy is a good outcome for a clinic if it has become testable.\n\nThe week 8 notebook provides a miniature defense using a synthetic collection for three seeds. Students can adapt that exercise to the project inputs and keep the validation predictions. Next week we will measure how the cost of obtaining those predictions changes with a larger archive.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 8 notebook · Build a miniature research defense",
+        "anchor": "w08-cell-07"
+      }
+    }
+  ]
+}

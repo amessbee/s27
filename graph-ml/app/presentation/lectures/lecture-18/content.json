@@ -1,0 +1,185 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Would you recognize P in another archive?",
+      "lead": "One view hides some abstract words. Another drops an observed citation. Both came from P.",
+      "note": "Give partners two pieces of a paper record and ask which information could establish they share a source. During training the paper ID pairs the views. At inference that ID alone has no semantic meaning in a new archive. Ask students to decide what should stay recognizable under each transformation.\n\nA missing adjective may be harmless for a coarse topic, while deleting P’s only bridge could destroy a structural label. The validity of an augmentation depends on the prediction target. Use this distinction to set up a controlled contrastive task and a separate transfer evaluation.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which edit would change the very label you hope to predict?"
+    },
+    {
+      "scene": "pair",
+      "layout": "custom",
+      "title": "Choose the positive before seeing any topic labels",
+      "lead": "Anchor on P in view A. The candidates in view B are P, C, B and Q. Only the matching identity is designated positive.",
+      "note": "Have students lay out a four-by-four table of candidate scores. The diagonal matches node identity across the two views; it does not assert that all different nodes have unrelated topics. Papers C and B may share a topic and still act as negatives in this objective. Ask what a false negative could do to the learned geometry.\n\nP28 contrasts augmented graph views at the graph level. The week 9 notebook builds a smaller node-level matching experiment. P30 gives a control-based graph augmentation perspective. Ask a reader to identify the unit, allowed perturbation and positive relation before comparing either paper to this fixture.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2010.13902",
+      "prompt": "What is the loss if all four scores are equal?",
+      "answer": "ln 4 ≈ 1.386. The target has probability 1/4 regardless of temperature.",
+      "formula": "loss(P) = -ln [ exp(s(P,P)/T) / Σⱼ exp(s(P,j)/T) ]",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P28 · Graph Contrastive Learning with Augmentations",
+          "url": "https://arxiv.org/abs/2010.13902"
+        },
+        {
+          "label": "P30 · Control-Based Graph Embeddings with Data Augmentation for Contrastive Learning",
+          "url": "https://doi.org/10.23919/ACC60939.2024.10644876"
+        }
+      ]
+    },
+    {
+      "scene": "match",
+      "layout": "custom",
+      "title": "Turn down the temperature",
+      "lead": "Try an aligned row, a swapped row and a collapsed row. The true matching paper always stays P.",
+      "note": "Ask students to predict what lowering temperature does in each case. For aligned scores 1,0,0,0, probability at temperature one is e/(e+3), about 0.475. Cooling to 0.2 makes the correct top choice nearly certain. In the swapped row the leading score belongs to C, so the same change makes the error more confident.\n\nUnder collapse every cosine is one; each candidate stays at one quarter. Ask why retrieving the right identity does not prove topic transfer. It could exploit nuisance cues shared by the views. Save both identity retrieval and a downstream evaluation on held-out graphs.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2010.13902",
+      "lab": "match",
+      "kind": "activity",
+      "exerciseId": "l18-match",
+      "readings": [
+        {
+          "label": "P28 · Graph Contrastive Learning with Augmentations",
+          "url": "https://arxiv.org/abs/2010.13902"
+        }
+      ]
+    },
+    {
+      "scene": "shift",
+      "layout": "custom",
+      "title": "Separate the three transfers",
+      "lead": "The new archive changes citation habits, then feature order, then the label vocabulary. Test one shift at a time.",
+      "note": "For a change in citation habit keep feature semantics and labels aligned while varying preference for same-topic references. A feature-only model is a useful comparator. For a channel swap, a frozen source classifier can interpret an unrelated coordinate as its topic cue. State whether a known channel map is part of the input contract.\n\nChanging the meaning or number of labels also changes how outputs can be interpreted. A fixed source readout does not automatically predict a target vocabulary. Keep a zero-target-label protocol separate from a few-shot target-support protocol; the test labels are reserved for scoring under both.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Does fitting the readout on five labeled target papers count as zero-shot?",
+      "answer": "It is a few-shot condition. Record which examples supplied labels.",
+      "headers": [
+        "Shift",
+        "Check before interpreting accuracy"
+      ],
+      "rows": [
+        [
+          "Citation preference",
+          "Compare text-only and neighbor models"
+        ],
+        [
+          "Feature channels",
+          "Verify coordinate semantics"
+        ],
+        [
+          "Label space",
+          "Declare how target classes are specified"
+        ]
+      ],
+      "revealSteps": 1
+    },
+    {
+      "scene": "backbones",
+      "layout": "custom",
+      "title": "Ask what the transfer method actually shares",
+      "lead": "OFA and GraphAny address incompatible inputs in different ways. Identify what crosses domains in each design.",
+      "note": "Use two cards to represent differently shaped input schemas. OFA describes nodes and edges with text, encodes them into a shared feature space and uses task constructions such as nodes of interest. A learner should identify the semantic bridge that makes this plausible. The source is the One For All reading, P27.\n\nGraphAny, P18, combines predictions from analytical linear graph models using learned attention that can transfer across graphs. Its setup admits different feature and label spaces and uses labeled support for the analytical target predictions. Contrast this with the notebook’s source-trained small projection and fixed source readout. Avoid silently giving one method additional target supervision.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/57faf5642eb06e0602b95f6aa989b38a-Abstract-Conference.html",
+      "prompt": "Which input contract would break if feature columns were silently reordered?",
+      "headers": [
+        "Method",
+        "What to inspect"
+      ],
+      "rows": [
+        [
+          "OFA",
+          "Text-attributed graphs and task construction"
+        ],
+        [
+          "GraphAny",
+          "Linear predictors and learned fusion"
+        ],
+        [
+          "Notebook",
+          "Frozen projection and labeled source readout"
+        ]
+      ],
+      "readings": [
+        {
+          "label": "P27 · One For All: Towards Training One Graph Model For All Classification Tasks",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/57faf5642eb06e0602b95f6aa989b38a-Abstract-Conference.html"
+        },
+        {
+          "label": "P18 · Fully-inductive Node Classification on Arbitrary Graphs",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/3bdeb28a531f7af94b56bcdf8ee88f17-Abstract-Conference.html"
+        }
+      ]
+    },
+    {
+      "scene": "results",
+      "layout": "custom",
+      "title": "Defend the weaker target score",
+      "lead": "Illustrative accuracy on the same held-out IDs within each column. Target labels are used only for the reported zero-shot scores.",
+      "note": "Let pairs compute paired gaps between graph and text methods on each domain. Graph exceeds text by six points on the source and falls behind by five on the target. This is a reversal of the method comparison, not an eleven-point change in either model’s own accuracy. Calculate the individual source-to-target differences as well.\n\nRequest a test of the hypothesis that neighborhood mixing changed. Compare observed citation patterns where labels are available for retrospective analysis, or simulate a source shift at fixed feature noise. Keep target test labels out of tuning. The aggregate table alone does not establish the mechanism.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "How does the graph-minus-text advantage change?",
+      "answer": "From +6 to -5 percentage points. Test the shift with a controlled comparison.",
+      "headers": [
+        "Method",
+        "Source validation",
+        "Target test"
+      ],
+      "rows": [
+        [
+          "Text readout",
+          "72%",
+          "68%"
+        ],
+        [
+          "Frozen graph readout",
+          "78%",
+          "63%"
+        ]
+      ],
+      "revealSteps": 1
+    },
+    {
+      "scene": "defense",
+      "layout": "custom",
+      "title": "Defend reproduction 2",
+      "lead": "Show one published claim, one observed result and one controlled test of the authors’ explanation.",
+      "note": "Run paired practice stations leading into the scheduled assessed defense. Partner A explains the metric and one example behind the result. Partner B explains a measured resource limit and a specific departure from the paper. Switch prompts so both can defend the evidence. Use the week 9 schedule for staff-run assessment arrangements.\n\nRequire the environment, seeds, graph sizes, sparsity, preprocessing time and a rerunnable command. A negative or smaller-scale result is interpretable when the comparison is clear. If a team reports an improvement, ask whether the strongest matched baseline had the same tuning and target-label budget.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which claim still holds at the scale and under the supervision you actually tested?",
+      "kind": "activity",
+      "exerciseId": "l18-defense"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Pack an evidence card for the next archive",
+      "lead": "Record one assumption about features, one about labels and one about graph construction.",
+      "note": "Ask each team to read its riskiest transfer assumption and a cheap check. A channel alignment check can precede any retraining. Compare retrieval against shuffled matches before attributing a downstream change to contrastive learning. A budget table should include the view-generation step, especially if it uses a graph-wide descriptor.\n\nLink the completed profile and transfer table to the week 9 reproduction record. In week 10 the class will revisit the same transfer question at the level of tokens: what information travels with a paper token, and which relations must be supplied separately?",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 9 notebook · Defend reproduction two",
+        "anchor": "w09-cell-10"
+      }
+    }
+  ]
+}

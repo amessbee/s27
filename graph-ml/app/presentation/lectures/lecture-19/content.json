@@ -1,0 +1,145 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "Can Q whisper straight to C?",
+      "lead": "In the Friday archive, Q is two hops from C. A global attention head can let them communicate in one layer.",
+      "note": "Ask pairs to mark the path Q-P-C and recall the two local rounds needed for a Q impulse to reach C. Now give every paper a seat at one shared table. C may attend to Q at once, but without structural inputs the head sees content and allowed positions only. What evidence would tell it that Q is two hops away?\n\nKeep the value at Q equal to one and all other values zero. This makes C’s output equal to its attention weight on Q. We can now inspect a single coefficient rather than arguing from a whole benchmark score.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "When the room is fully connected, where does the original graph enter?"
+    },
+    {
+      "scene": "head",
+      "layout": "custom",
+      "title": "Give each paper a query, key and value",
+      "lead": "C compares its query with every allowed key. A pairwise structural bias can change the logits before softmax.",
+      "note": "Write C as the row index throughout. Its query times each candidate’s key supplies a content score scaled by the square root of the key dimension. Add a relation-specific bias, normalize across allowed senders, then mix value vectors. A hard mask removes a sender from the normalization entirely.\n\nGraphormer supplies graph information such as degree-aware node features, shortest-path relationships and edge information. Today’s scalar head uses only distance, zero content logits and one value channel. That restriction makes the coefficient checkable by hand while preserving where the graph enters the operation.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2106.05234",
+      "prompt": "Why use a row softmax for this receiver?",
+      "answer": "C distributes one unit of attention across its permitted senders.",
+      "formula": "αᵢⱼ = softmaxⱼ(qᵢ·kⱼ / √d + bᵢⱼ)     hᵢ = Σⱼ αᵢⱼ vⱼ",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P40 · Do Transformers Really Perform Bad for Graph Representation?",
+          "url": "https://arxiv.org/abs/2106.05234"
+        }
+      ]
+    },
+    {
+      "scene": "distance",
+      "layout": "custom",
+      "title": "Choose the seating rule",
+      "lead": "Start from C. Compare a closed one-hop table, an unrestricted table and a global table with bias minus distance.",
+      "note": "Predict all three outputs before switching. Under the one-hop mask C can see P,C,B and Q is absent, so the Q coefficient is zero. Under unbiased global mixing all four have one quarter. Under distance bias C sees distances 1,0,1,2 in paper order. The unnormalized votes are e^-1,1,e^-1,e^-2.\n\nDivide e^-2 by their sum to get about 0.072. The Q signal becomes smaller than under flat global mixing but remains nonzero. Ask students whether restricting citations to their original direction would change the distance from C to Q. It would become unreachable, requiring a declared policy.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2106.05234",
+      "lab": "distance",
+      "kind": "activity",
+      "exerciseId": "l19-distance",
+      "readings": [
+        {
+          "label": "P40 · Do Transformers Really Perform Bad for Graph Representation?",
+          "url": "https://arxiv.org/abs/2106.05234"
+        }
+      ]
+    },
+    {
+      "scene": "constant",
+      "layout": "custom",
+      "title": "Spring the constant-value trap",
+      "lead": "Keep the attention weights from the experiment. Replace every value, including Q’s, with the same vector v.",
+      "note": "Hand the room three very different normalized weight rows. Each team computes its weighted sum of the same four copies of v. In every case v factors out and the weights sum to one. Thus even a topology-sensitive attention matrix can yield graph-independent outputs through this one channel.\n\nAsk how to change the experiment so the weighting has a visible effect. An impulse or a nonconstant structural value is sufficient. An extra channel carrying degree may help on Friday, but it will still be constant on regular graphs. Require a witness calculation before claiming the model uses the topology successfully.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Can a distance bias alone separate equal-size regular graphs through these constant pooled values?",
+      "answer": "This single head produces the same value at every node. A sum readout also ties at equal size.",
+      "formula": "Σⱼ αᵢⱼ v = v Σⱼ αᵢⱼ = v",
+      "revealSteps": 1
+    },
+    {
+      "scene": "recipe",
+      "layout": "custom",
+      "title": "Keep a local route and a global route",
+      "lead": "A local message-passing branch uses observed edges. A global attention branch can exchange information across distant papers.",
+      "note": "Draw two routes from Q to C. In a local branch there is no one-layer path. In a global branch the pair can interact in one block. GraphGPS combines local message passing and global attention with structural or positional information. The precise implementation and attention approximation affect cost.\n\nGive students three ablations: local only, global only and both. Provide the same input encodings and a declared capacity and tuning budget. If adding a global branch doubles the parameter count, report it and construct a matched-width comparison before attributing the gain to nonlocal access.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://arxiv.org/abs/2205.12454",
+      "prompt": "Which branch can directly route Q’s value to C in a single block?",
+      "answer": "An unmasked global branch. Whether it learns useful routing is an empirical question.",
+      "headers": [
+        "Route",
+        "Inductive bias",
+        "Potential cost"
+      ],
+      "rows": [
+        [
+          "Local",
+          "Observed edges",
+          "Sparse edge operations"
+        ],
+        [
+          "Global",
+          "All allowed pairs",
+          "Dense attention may store n² scores"
+        ]
+      ],
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P41 · Recipe for a General, Powerful, Scalable Graph Transformer",
+          "url": "https://arxiv.org/abs/2205.12454"
+        }
+      ]
+    },
+    {
+      "scene": "permute",
+      "layout": "custom",
+      "title": "Rename both axes of the distance card",
+      "lead": "Write P,C,B,Q across the top and down the side. Swap Q and B’s names and positions.",
+      "note": "Ask students to move every node feature row with the permutation. The distance matrix represents pairs, so both its row axis and column axis must move. If only rows move, logits will refer to mismatched keys even though the matrix shape still looks valid. The resulting node outputs should permute exactly like the inputs.\n\nFor disconnected pairs reserve a special bucket or mask. Distance zero is already used for self. In a directed temporal graph, whether a pair is reachable depends on direction and snapshot. Tie these choices to the notebook assertions and include at least one disconnected fixture.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which simple mistake passes a shape check but fails this test?",
+      "answer": "Reordering the distance rows while leaving its sender columns in the old order.",
+      "formula": "X′ = ΠX     D′ = ΠDΠᵀ     expected H′ = ΠH",
+      "revealSteps": 1
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Bid for one more structural input",
+      "lead": "Your team can add a node feature, a pairwise bias, or a local branch. Use the Friday graph to justify the expense.",
+      "note": "Ask each team to write one prediction target, their proposed encoding, the strongest comparator, and one graph pair that exposes a limitation. Give five minutes for a numerical or qualitative prediction. If they choose a pairwise distance matrix, ask them to price a dense single float32 channel at ten thousand nodes: four hundred million bytes.\n\nTrade bids with a team using a different input. Have reviewers ask whether the chosen encoding directly reveals the proposed label and whether the baseline received the same information. Keep the best controlled test for the week 10 pilot. A failed bid can become a useful negative control.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What result would justify the extra memory on your intended graph size?",
+      "kind": "activity",
+      "exerciseId": "l19-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Write C’s receipt",
+      "lead": "Record the four sender distances, the denominator and the Q coefficient. Keep the mask policy with the result.",
+      "note": "Ask a student to reconstruct the full denominator from the graph without reading the slide. The two e^-1 terms belong to P and B. The self term is one. The far paper contributes e^-2. A missing self term changes the numerical answer even if the implementation otherwise looks sensible.\n\nUse the week 10 notebook to implement all three rules and a relabeling check. Next time the choice moves upstream of the attention head: we will decide what a token represents and which graph distinctions have already been lost or exposed at that stage.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 10 notebook · Bias a global attention head",
+        "anchor": "w10-cell-06"
+      }
+    }
+  ]
+}

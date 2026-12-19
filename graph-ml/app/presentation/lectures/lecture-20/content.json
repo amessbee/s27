@@ -1,0 +1,163 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "What counts as one graph token?",
+      "lead": "Give a colleague four paper cards but withhold the citation list. Can they reconstruct Friday’s archive?",
+      "note": "Start with four cards labeled P,C,B,Q. Let a student connect them arbitrarily. Another arrangement with the same four IDs is equally compatible with those cards. A node sequence by itself has not told the reader which pairs cite one another. Ask what extra symbol, channel or relation would remove the ambiguity.\n\nKeep three candidate representations on the board: a table of paper features, relation-aware tokens for a target paper, and a serialized graph that can be decoded. Each makes different promises. The class will test one of those promises, then register two distinct analyses for the week 10 pilot.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What would another reader need to reconstruct even one citation?"
+    },
+    {
+      "scene": "tokens",
+      "layout": "custom",
+      "title": "Read the same four cards three ways",
+      "lead": "Choose a display for paper identity, degree or incident triangle count. Decide which distinctions survive.",
+      "note": "Click degree after students predict 3,2,2,1. C and B tie. Switch to triangles: 1,1,1,0. P,C,B now share one value. Ask which ties reflect the input graph’s symmetry and which reflect a lossy feature map. C and B are symmetric on the undirected graph; P is not interchangeable with them even though triangle count ties.\n\nAn ID can distinguish all four rows but may carry no stable meaning on new graphs. To demonstrate this, rename Q to a fresh identifier and ask whether a structural prediction should change. Record the row order so changing labels in the display cannot be mistaken for a new graph.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "lab": "tokens",
+      "kind": "activity",
+      "exerciseId": "l20-tokens"
+    },
+    {
+      "scene": "rank",
+      "layout": "custom",
+      "title": "Turn a structural score into a token feature",
+      "lead": "P23 combines structural metrics such as average controllability with fixed-width rank encoding. Try a two-bin degree encoding on Friday.",
+      "note": "Write degrees 3,2,2,1 in archive order. For a transparent classroom rule put scores above two in a high bin and all others in a low bin. One-hot features are high for P and low for C,B,Q. The threshold discards the difference between Q and C. A different binning policy changes that tie.\n\nThe reading explores rank encoding of graph metrics including average controllability. Our threshold exercise isolates quantization; it is not an implementation of the paper’s full encoding. In a real comparison specify how bins are fitted, how ties and out-of-range values are handled, and whether future or target graphs influence that fitting.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1109/OJCSYS.2025.3599371",
+      "prompt": "Which distinction did the encoding lose?",
+      "answer": "Q’s degree one and C’s degree two now have the same feature.",
+      "formula": "high if degree > 2      P: high     C, B, Q: low",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P23 · Feature Construction Using Network Control Theory and Rank Encoding for Graph Machine Learning",
+          "url": "https://doi.org/10.1109/OJCSYS.2025.3599371"
+        }
+      ]
+    },
+    {
+      "scene": "relational",
+      "layout": "custom",
+      "title": "Write Q’s card on the day it appears",
+      "lead": "A relational archive may contain papers, authors and venues. For a target paper, tokens can describe nearby records as of a cutoff.",
+      "note": "Build one example for P viewed from Q. Mark its type as paper, hop distance one under the declared projection, and its publication time at or before Q’s cutoff. Record an observed local statistic. Now ask what changes if a later citation is accidentally used to compute that statistic. A timestamp field alone does not prevent leakage.\n\nRelGT’s paper describes tokens with attributes, entity type, time, hop distance and local structure, together with local subgraph attention and global attention to learned centroids. Our four-paper card illustrates the fields. It omits the larger relational database and trained aggregation, so use it to test the data contract.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fa1ef43326cfb8a808c0649708187f2a-Abstract-Conference.html",
+      "prompt": "Which field could leak Friday information in a Monday prediction?",
+      "answer": "Any field built from later records, including a structural count derived from future citations.",
+      "headers": [
+        "Field",
+        "Example for P seen from Q"
+      ],
+      "rows": [
+        [
+          "Type and content",
+          "Paper, abstract embedding"
+        ],
+        [
+          "Relative position",
+          "One observed hop"
+        ],
+        [
+          "Time and structure",
+          "As-of timestamp and local neighborhood"
+        ]
+      ],
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P39 · Relational Graph Transformer",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/fa1ef43326cfb8a808c0649708187f2a-Abstract-Conference.html"
+        }
+      ]
+    },
+    {
+      "scene": "serialize",
+      "layout": "custom",
+      "title": "Make a code a partner can decode",
+      "lead": "Write a node list followed by directed citation pairs. Exchange the sequence and reconstruct the graph.",
+      "note": "Use P,C,B,Q followed by PC, PB, CB, QP, with a separator and a declaration that each pair is citing paper then reference. The explicit node list preserves isolates. Ask the decoder to reconstruct all four directed edges, then repeat with QP removed. Q should remain as a node. This is a small classroom serialization with a specified grammar.\n\nP44 studies reversible graph serialization followed by byte-pair encoding of frequent patterns. Merging recurring tokens is a vocabulary decision, separate from whether the serialization is invertible. A reversible representation can still change its sequence when IDs are permuted. Ask what test would distinguish round-trip correctness from invariance of downstream predictions.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/2c0781f2ed2d8054d4f27a19bd8c380b-Abstract-Conference.html",
+      "prompt": "If Q has no edges, what keeps its existence in the decoded graph?",
+      "answer": "The explicit node list. An edge-only record would lose the isolate.",
+      "formula": "nodes [P C B Q]     edges [PC PB CB QP]",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P44 · Graph Tokenization for Bridging Graphs and Transformers",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/2c0781f2ed2d8054d4f27a19bd8c380b-Abstract-Conference.html"
+        }
+      ]
+    },
+    {
+      "scene": "pilot",
+      "layout": "custom",
+      "title": "Read the pilot before enlarging it",
+      "lead": "Classroom pilot: classify a cycle versus two disjoint cycles, matched on node count. All initial content values are one.",
+      "note": "Ask students to predict three outcomes before any model is fitted. Mean pooling constant content ties. Adding only a row-normalized distance bias with constant values still ties for this one-head diagnostic. Adding reachable fraction per node separates the fixtures: one for a connected cycle and one half for two equal components.\n\nFlag the last condition as a positive control: it directly encodes the synthetic target. A perfect score would verify the fixture and readout, but would say little about learning connectivity from raw data. Split by entire graph instances and document size distributions. Ask for a harder pilot that holds the easy shortcut fixed.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which condition checks whether the pipeline can recover an obvious signal?",
+      "answer": "The reachable-fraction positive control, with the shortcut stated explicitly.",
+      "headers": [
+        "Pilot input",
+        "Expected behavior on matched sizes"
+      ],
+      "rows": [
+        [
+          "Constant content",
+          "Ties"
+        ],
+        [
+          "Distance bias + constant values",
+          "Still ties"
+        ],
+        [
+          "Reachable fraction",
+          "Encodes the label"
+        ]
+      ],
+      "revealSteps": 1
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Register two different analyses",
+      "lead": "Submit the method and pilot. Each partner chooses a question and names a figure or table they will own.",
+      "note": "Give teams five minutes to sketch two blank figures. Partner A could compare the paired accuracy gain from distance bias across diameter bands, showing the number of held-out graphs in each band. Partner B could measure peak memory in MiB versus token count for local and global variants. Both should specify comparator, axes, units, budget and a result that would challenge the prediction.\n\nSwap sketches with another pair. Reject proposals that merely title the same figure twice. Revise the experiment plan using the pilot’s observed failure or resource limit and record ownership before launching another run. Include the pilot table, frozen split, metric and a transparent statement of any direct label cue.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Could the two analyses disagree and still each answer a useful question?",
+      "kind": "activity",
+      "exerciseId": "l20-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Hand the graph and the claim to someone else",
+      "lead": "Leave a decodable example, one measured pilot result and two named analysis plans.",
+      "note": "Invite one pair to show its decoded graph and another to give a single sentence about its pilot limitation. Listen for the exact information supplied to the model, the comparator and what a future result could overturn. Ask each pair to initial its two analysis plans and make sure ownership is distinct.\n\nThe linked notebook task holds the method-and-pilot record for week 10. Its earlier tasks provide the permutation, distance-bias and memory checks. Looking toward the next unit, ask whether a model that can read an archive can also generate plausible new graphs with useful diversity. Leave that question open.",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 10 notebook · Register two pilot analyses",
+        "anchor": "w10-cell-10"
+      }
+    }
+  ]
+}

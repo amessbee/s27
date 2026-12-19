@@ -1,0 +1,158 @@
+{
+  "slides": [
+    {
+      "scene": "cover",
+      "layout": "custom",
+      "title": "What can the librarian afford to keep?",
+      "lead": "Four citations fit on the board. Imagine that four million arrive and each may be read only once.",
+      "note": "Pass four edge slips along one row in chronological stream order: P-C, P-B, C-B, Q-P. Give the last person two storage slots and ask what they would keep if the downstream question were unknown. Repeat with an explicit question about Q’s reachability. Listen for a change in storage strategy.\n\nSeparate the archive itself from the summary a model uses. Exact degree counters, a reservoir of edges and a topology-preserving backbone retain different information. Students will price each choice, then design a profile they can defend in the week 9 reproduction.",
+      "timing": "00:00-00:05",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "What could two stored edges tell you exactly?"
+    },
+    {
+      "scene": "stream",
+      "layout": "custom",
+      "title": "Count without storing the adjacency",
+      "lead": "Treat each slip as a directed citation. Maintain a counter for each cited paper and a total arrival count.",
+      "note": "Ask four students to act as counters P,C,B,Q. Read each citation once. B receives two increments, C receives one, P receives one and Q receives none. In paper order P,C,B,Q the result is 1,1,2,0. The counters sum to the edge count, providing a simple invariant for a stream of distinct citation events.\n\nAsk whether the counters can reconstruct the triangle. They contain no record of who cited whom. If duplicate events must count as a single simple edge, exact deduplication needs additional state or a suitable upstream contract. Discuss how P09’s streaming descriptors motivate tracking the memory needed for each question.",
+      "timing": "00:05-00:13",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1145/3591468",
+      "prompt": "What extra storage grows with n even if the edge reservoir stays fixed?",
+      "answer": "Exact per-paper counters and the mapping from paper identifiers to their slots.",
+      "formula": "on arrival (u,v):  count[v] += 1",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P09 · Computing Graph Descriptors on Edge Streams",
+          "url": "https://doi.org/10.1145/3591468"
+        }
+      ]
+    },
+    {
+      "scene": "reservoir",
+      "layout": "custom",
+      "title": "Give the fourth slip a fair chance",
+      "lead": "Keep two edges uniformly without replacement. At arrival t > 2 admit the new edge with probability 2/t.",
+      "note": "For the third edge, roll a three-sided choice or draw one of three cards; two outcomes insert it. On insertion replace a uniformly chosen slot. At step four admission is one half. A specific older slip present after step three survives step four with probability three quarters. Multiplying two thirds by three quarters gives one half.\n\nAsk the group why keeping only the first two edges is a biased substitute when publication order matters. A uniform reservoir gives equal edge inclusion probability but can lose entire rare motifs. For this four-edge archive and capacity two, no reservoir can contain all three triangle edges.",
+      "timing": "00:13-00:23",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1145/3591468",
+      "prompt": "Can an unbiased edge sample of size two contain the Friday triangle?",
+      "answer": "It cannot hold three edges. Decide which downstream statistic the sample can support.",
+      "formula": "Pr(edge retained after m arrivals) = min(1, k/m)",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P09 · Computing Graph Descriptors on Edge Streams",
+          "url": "https://doi.org/10.1145/3591468"
+        }
+      ]
+    },
+    {
+      "scene": "backbone",
+      "layout": "custom",
+      "title": "Spend one edge in two different ways",
+      "lead": "Use the undirected Friday graph. Remove one edge. The storage bill is the same in both cases.",
+      "note": "Ask for two predictions before touching the controls: how many vertices Q can reach including itself, and how many triangles remain. Removing P-B keeps a connected tree, so Q still reaches four but the triangle vanishes. Removing Q-P preserves the triangle and isolates Q. The graph drawing highlights what Q can reach.\n\nThis is an edge-removal diagnostic, not the full learning-backbone algorithm. P31 constructs a sparse backbone using zero forcing. Its motivation is to retain specific dynamical structure while cutting edges. Test which property a proposed summary preserves before measuring classification accuracy on a larger collection.",
+      "timing": "00:23-00:34",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1007/978-3-031-82427-2_8",
+      "lab": "backbone",
+      "kind": "activity",
+      "exerciseId": "l17-backbone",
+      "readings": [
+        {
+          "label": "P31 · Learning Backbones: Sparsifying Graphs Through Zero Forcing for Effective Graph-Based Learning",
+          "url": "https://doi.org/10.1007/978-3-031-82427-2_8"
+        }
+      ]
+    },
+    {
+      "scene": "force",
+      "layout": "custom",
+      "title": "Trace one zero-forcing step",
+      "lead": "Color Q and C blue in the full undirected archive. A blue paper with exactly one white neighbor can color it blue.",
+      "note": "Let a volunteer start at Q. Its only neighbor P is white, so it can force P. C initially sees two white neighbors P and B and cannot act yet. After P is colored, C now has only B white and can force B. The forcing edges form two chains in this trace, Q-P and C-B. They alone form two disconnected pieces.\n\nAsk students to select one original edge that connects these pieces into a tree. P-C works. They have witnessed a forcing sequence on a particular example; they have not reproduced a full extraction algorithm or shown that every task label survives sparsification. Keep that distinction in the reproduction defense.",
+      "timing": "00:34-00:44",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1007/978-3-031-82427-2_8",
+      "prompt": "Which Friday edge can connect the two chains without making a cycle?",
+      "answer": "P-C or P-B. Each joins the two components with one new edge.",
+      "formula": "Blue Q, C     →     Q forces P     →     C forces B",
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P31 · Learning Backbones: Sparsifying Graphs Through Zero Forcing for Effective Graph-Based Learning",
+          "url": "https://doi.org/10.1007/978-3-031-82427-2_8"
+        }
+      ]
+    },
+    {
+      "scene": "profile",
+      "layout": "custom",
+      "title": "Measure what the timer includes",
+      "lead": "A stream, its summary and the downstream fit have separate costs. Which one is limiting the run?",
+      "note": "Draw a profile table with rows for edge generation or loading, summary construction, feature extraction and model fitting. Ask teams to report n, observed directed edge count, memory units and wall time with repetitions. Avoid hiding dense adjacency construction before the timed region. Peak Python allocations may miss memory allocated in native array libraries.\n\nAt n=20,000 a dense float64 matrix takes 3.2 billion bytes before overhead. Three references per new paper gives on the order of 60,000 directed edges; use the measured count for the actual generation rule. P11 offers a scalable graph descriptor as a comparison reading. Equal accuracy alone cannot establish a scaling claim.",
+      "timing": "00:44-00:54",
+      "titleFirst": false,
+      "source": "https://doi.org/10.1109/TCSS.2023.3338691",
+      "prompt": "Which estimate grows fourfold when n doubles?",
+      "answer": "The dense n-by-n array at fixed scalar width.",
+      "headers": [
+        "Representation",
+        "Principal stored items"
+      ],
+      "rows": [
+        [
+          "Dense adjacency",
+          "n² scalars"
+        ],
+        [
+          "Sparse adjacency",
+          "Endpoints and offsets"
+        ],
+        [
+          "Degree + reservoir",
+          "n counters and at most k edges"
+        ]
+      ],
+      "revealSteps": 1,
+      "readings": [
+        {
+          "label": "P11 · MSDGSD: A Scalable Graph Descriptor for Processing Large Graphs",
+          "url": "https://doi.org/10.1109/TCSS.2023.3338691"
+        }
+      ]
+    },
+    {
+      "scene": "studio",
+      "layout": "custom",
+      "title": "Design a reproduction the lab can finish",
+      "lead": "Choose one resource claim. Give another pair a table template and ask what would make the comparison unfair.",
+      "note": "Allow five minutes to choose stream sizes, capacity and seeds. Predict a slope or ordering before timing. For each size include exact and approximate summaries, a downstream task or descriptor error, and peak memory including preprocessing. A one-pass estimator should not quietly materialize the stream in a list.\n\nHave a second pair inspect the plan for differing precision, excluded preprocessing, empty caches or incompatible graph units. If the published benchmark is out of reach, declare the smaller scale and explain the consequence for the claim. Save the environment and commands for reproduction 2; both partners should be able to explain a result and a limitation.",
+      "timing": "00:54-01:09",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "prompt": "Which observation would contradict your resource claim?",
+      "kind": "activity",
+      "exerciseId": "l17-studio"
+    },
+    {
+      "scene": "exit",
+      "layout": "custom",
+      "title": "Put a price on one retained signal",
+      "lead": "Name one statistic you kept, one that changed and the cost of learning which is which.",
+      "note": "Ask students to give a three-part answer for the P-B deletion: reachability from Q survives, the triangle count changes, and the graph uses three edges instead of four. The answer reverses for a different deletion even though the memory bill is unchanged.\n\nDirect students to the streaming task in week 9. They should bring back a runtime-versus-edges table, its units and an honest description of what was excluded. The next class takes up a different retention question: which distinctions survive learning from two views and transferring to another archive?",
+      "timing": "01:09-01:15",
+      "titleFirst": false,
+      "source": "https://amessbee.github.io/s27/#schedule",
+      "practice": {
+        "label": "Week 9 notebook · Price an edge stream",
+        "anchor": "w09-cell-04"
+      }
+    }
+  ]
+}
