@@ -4,6 +4,9 @@ import { LecturePage } from "./LecturePage";
 import { GraphFigure } from "./GraphFigure";
 import { papers } from "./citationGraph";
 import { archive, bench, Cases, type Case } from "./WorkshopLabs";
+import { archiveLabs } from "./ArchiveLabs";
+
+const labs = { ...bench, ...archiveLabs };
 
 export type WorkshopPage = SlideMeta & {
   scene: string;
@@ -14,7 +17,8 @@ export type WorkshopPage = SlideMeta & {
   code?: string;
   headers?: string[];
   rows?: string[][];
-  lab?: keyof typeof bench;
+  lab?: keyof typeof labs;
+  practice?: { label: string; anchor: string };
   options?: Case[];
   library?: boolean;
 };
@@ -26,15 +30,16 @@ export function WorkshopSlide({
   number = index + 1,
   revealStep,
 }: SlideRendererProps & { slides: WorkshopPage[]; id: string; topic: string }) {
+  const week = Math.ceil(Number(id) / 2);
   const s = slides[index],
     cover = index === 0,
-    Lab = s.lab && bench[s.lab];
+    Lab = s.lab && labs[s.lab];
   return (
     <LecturePage
       number={number}
       slide={s}
       section={`Lecture ${id} / ${topic}`}
-      week={Math.ceil(Number(id) / 2)}
+      week={week}
       cover={cover}
     >
       {cover ? (
@@ -85,6 +90,17 @@ export function WorkshopSlide({
             <p className="gml-answer">{s.answer}</p>
           ) : (
             s.prompt && <p className="gml-prompt">{s.prompt}</p>
+          )}
+          {s.practice && (
+            <nav className="gml-library" aria-label="Weekly notebook task">
+              <a
+                href={`/practice/week-${String(week).padStart(2, "0")}.html#cell-id=${s.practice.anchor}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {s.practice.label}
+              </a>
+            </nav>
           )}
           {s.library && (
             <nav

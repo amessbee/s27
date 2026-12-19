@@ -16,7 +16,7 @@ type PanelProps = {
   focus?: number[];
   children: React.ReactNode;
 };
-function Panel({
+export function Panel({
   graph = archive,
   labels = papers,
   focus = [],
@@ -29,7 +29,7 @@ function Panel({
     </div>
   );
 }
-function Buttons({
+export function Buttons({
   labels,
   selected,
   choose,
