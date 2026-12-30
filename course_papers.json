@@ -112,8 +112,7 @@
     "relevance": "Interpretable multiscale graph representations for classification via structural compression.",
     "version_note": "HOSD and HOSD-Lite.",
     "sources": [
-      "https://www.sciencedirect.com/science/article/pii/S0020025520304266",
-      "https://cs.vuse.vanderbilt.edu/koutsoxd/www/Publications/1-s2.0-S1568494623001229-main.pdf"
+      "https://www.sciencedirect.com/science/article/pii/S0020025520304266"
     ],
     "instructor_paper": true,
     "selection_basis": "Author coverage: graph machine learning and its representation foundations.",
@@ -207,7 +206,8 @@
     "version_note": "",
     "sources": [
       "https://doi.org/10.1016/j.asoc.2023.110104",
-      "https://www.sciencedirect.com/science/article/pii/S1568494623001229"
+      "https://www.sciencedirect.com/science/article/pii/S1568494623001229",
+      "https://cs.vuse.vanderbilt.edu/koutsoxd/www/Publications/1-s2.0-S1568494623001229-main.pdf"
     ],
     "instructor_paper": true,
     "selection_basis": "Author coverage: graph machine learning and its representation foundations.",

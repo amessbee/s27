@@ -6,6 +6,7 @@ A research and practice course moving from graph theory and PageRank through gra
 
 ## Course materials
 
+- [Assigned paper PDFs and publisher links](papers/README.md)
 - [Completed course outline - PDF](CS4308_Course_Outline.pdf)
 - [50-paper reading companion and 20 project briefs - PDF](CS4308_Papers.pdf)
 - [PyG introduction by example](https://pytorch-geometric.readthedocs.io/en/latest/get_started/introduction.html)
@@ -58,7 +59,7 @@ The builder patches only `word/document.xml` and field-update settings, preservi
 
 GitHub Pages serves the root of the `main` branch. `.nojekyll` keeps this a plain static site. Commit and push updated HTML, assets, and document outputs together after rebuilding and checking them.
 
-Paper and dataset links point to their original providers; no third-party paper PDFs or datasets are redistributed in this repository. Follow the providers' access and license conditions when running projects.
+The [paper library](papers/README.md) lists each reading by course ID, with links to available PDFs and their sources. Copyright and license notices in each paper apply to that work. Datasets are available from their original providers.
 
 ## Visual identity
 
