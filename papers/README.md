@@ -1,6 +1,6 @@
 # CS4308 paper library
 
-Open a PDF by course ID. The source column links to the copy used for each download. Some PDFs are author manuscripts and may have different pagination from the published article.
+Open a PDF by course ID. The source column links to the original PDF or publisher record. Some PDFs are author manuscripts and may have different pagination from the published article.
 
 For publisher access, use the LUMS campus network or follow the [library VPN instructions](https://library.lums.edu.pk/node/15395). Coverage depends on the library subscription.
 
@@ -11,12 +11,12 @@ For publisher access, use the LUMS campus network or follow the [library VPN ins
 | P03 | DeepWalk: Online Learning of Social Representations | [PDF](P03.pdf) | [Original PDF](https://arxiv.org/pdf/1403.6652) |
 | P04 | node2vec: Scalable Feature Learning for Networks | [PDF](P04.pdf) | [Original PDF](https://arxiv.org/pdf/1607.00653) |
 | P05 | Estimating Descriptors for Large Graphs | [PDF](P05.pdf) | [Original PDF](https://arxiv.org/pdf/2001.10301) |
-| P06 | Interpretable Multi-Scale Graph Descriptors via Structural Compression | Publisher access | [Article](https://doi.org/10.1016/j.ins.2020.05.032) |
+| P06 | Interpretable Multi-Scale Graph Descriptors via Structural Compression | [PDF](P06.pdf) | [Publisher record](https://doi.org/10.1016/j.ins.2020.05.032) |
 | P07 | DGSD: Distributed Graph Representation via Graph Statistical Properties | [PDF](P07.pdf) | [Original PDF](https://ndownloader.figshare.com/files/65026566) ([CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)) |
 | P08 | NetKI: A Kirchhoff Index Based Statistical Graph Embedding in Nearly Linear Time | [PDF](P08.pdf) | [Original PDF](https://nebula.wsimg.com/060a11985a7955cda22591b770bdf12e?AccessKeyId=DC23973FEA94075ABCF3&alloworigin=1&disposition=0) |
 | P09 | Computing Graph Descriptors on Edge Streams | [PDF](P09.pdf) | [Original PDF](https://arxiv.org/pdf/2109.01494) |
 | P10 | On Augmenting Topological Graph Representations for Attributed Graphs | [PDF](P10.pdf) | [Original PDF](https://cs.vuse.vanderbilt.edu/koutsoxd/www/Publications/1-s2.0-S1568494623001229-main.pdf) |
-| P11 | MSDGSD: A Scalable Graph Descriptor for Processing Large Graphs | Publisher access | [Article](https://doi.org/10.1109/TCSS.2023.3338691) |
+| P11 | MSDGSD: A Scalable Graph Descriptor for Processing Large Graphs | [PDF](P11.pdf) | [Publisher record](https://doi.org/10.1109/TCSS.2023.3338691) |
 | P12 | The Graph Neural Network Model | [PDF](P12.pdf) | [Original PDF](https://www3.diism.unisi.it/priv/papers/papers_doc/31.pdf) |
 | P13 | Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering | [PDF](P13.pdf) | [Original PDF](https://arxiv.org/pdf/1606.09375) |
 | P14 | Inductive Representation Learning on Large Graphs | [PDF](P14.pdf) | [Original PDF](https://arxiv.org/pdf/1706.02216) |
