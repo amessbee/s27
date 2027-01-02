@@ -6,13 +6,14 @@ A research and practice course moving from graph theory and PageRank through gra
 
 ## Course materials
 
+- [Team coursework and shared paper template](https://github.com/amessbee/gml-work)
 - [Assigned paper PDFs and publisher links](papers/README.md)
 - [Completed course outline - PDF](CS4308_Course_Outline.pdf)
 - [50-paper reading companion and 20 project briefs - PDF](CS4308_Papers.pdf)
 - [PyG introduction by example](https://pytorch-geometric.readthedocs.io/en/latest/get_started/introduction.html)
 - [Open Graph Benchmark getting started](https://ogb.stanford.edu/docs/home/)
 
-Offered in **Spring 2027**, the course follows a 16-week schedule. Pairs engage with five distinct focal papers through two live reproduction defenses (weeks 4 and 9), a project-related baseline (week 6), a matched comparison (week 11), and a theory or evaluation study (week 13). The week 2 citation studio introduces evaluation before the provisional project proposal. Each partner registers a distinct analysis question in week 10. Groups submit drafts and artifacts in week 13 and give one symposium demo in week 14. Assessment includes surprise quizzes, a midterm, a final examination, and a phased research project. Each student submits an individual paper with their own figure or table in week 15. Publication acceptance is not required.
+Offered in **Spring 2027**, the course follows a 16-week schedule. Pairs engage with five distinct focal papers through two live reproduction defenses (weeks 4 and 9), a project-related baseline (week 6), a matched comparison (week 11), and a theory or evaluation study (week 13). The week 2 citation studio introduces evaluation before the provisional project proposal. Each partner registers a distinct analysis question in week 10. Groups submit drafts and artifacts in week 13 and give one symposium demo in week 14. Assessment includes surprise quizzes, a midterm, a final examination, and a phased research project. Each team submits one jointly authored research paper in week 15, combining both partners’ analyses. Publication acceptance is not required.
 
 The instructor is Dr. Mudassir Shabbir, office 47A-9G; email Mudassir.shabbir@lums.edu.pk. The course meets Monday and Wednesday, 2:00-3:15 pm (two 75-minute lectures per week), and is open to junior/senior undergraduates and graduate students. Students without prerequisite preparation require instructor permission. Office hours and assessment weights will be confirmed. The outline and website preserve the supplied university support and policy text; current official university guidance remains authoritative.
 

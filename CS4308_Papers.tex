@@ -38,7 +38,7 @@ GAN means generative adversarial network; GAT means graph attention network. The
 \textbf{Week 12.} What evidence supports a candidate answer in a knowledge graph? Specialist readings: P02, P38.\par
 \textbf{Week 13.} What is the prediction target and what is a fair baseline? Specialist readings: P32, P33, P34, P35, P36, P37, P46, P47, P49, P50.\par
 \textbf{Week 14.} Which project conclusions might transfer to another graph? Specialist readings: P24.\par
-\textbf{Week 15.} Which conclusion does your own analysis justify?\par
+\textbf{Week 15.} Which conclusion do your team's analyses support?\par
 \clearpage\section*{Selection and coverage}
 The 50-paper set includes 22 publications coauthored by Mudassir Shabbir, 19 field landmarks and nine recent research additions. Seventeen readings were published in 2024-2026: eight in 2024, six in 2025 and three in 2026.\par
 Author coverage comes first: include the publicly verifiable graph-learning papers, graph descriptors, graph-learning applications, and directly relevant graph-distinguishability foundations coauthored by Mudassir Shabbir. Coverage was checked on 2 November 2026; this does not assert coverage of unpublished or unlisted manuscripts.\par
@@ -470,15 +470,15 @@ Runlin Lei, Lu Yi, Mingguo He, Pengyu Qiu, Zhewei Wei, Yongchao Liu, Chuntao Hon
 A rigorous replication with a meaningful extension, a careful negative result, or a focused new method can all make a strong project. Publication acceptance is not a grading criterion. The required paper is submitted to the course; external conference or journal submission is optional and requires agreement among the authors.\par
 Week 3 - Provisional question and feasibility check (3\%). Outline the claim, candidate data and split, baseline, metric, available compute and one feasibility risk in up to two pages.\par
 Week 6 - Reproducible baseline (5\%). Audit the data, freeze the splits and run simple and competitive baselines. Explain any revision to the hypothesis, split or metric for credit. Submit with the project-related portfolio paper and identify the evidence for each mark.\par
-Week 10 - Method and pilot (5\%). Run a pilot and revise the experiment plan. Each partner registers a distinct analysis question and identifies a figure or table they will own.\par
+Week 10 - Method and pilot (5\%). Run a pilot and revise the experiment plan. Each partner registers a distinct analysis question and plans a figure or table for the team paper.\par
 Week 13-14 - Evaluation and symposium demo (5\%). Week 13: submit the runnable artifact, evaluation and draft for peer review. Include ablations, uncertainty and error analysis. Week 14: demonstrate the result once at the symposium and respond to feedback. These form one milestone.\par
-Week 15 - Individual research paper (7\%). Submit an individually authored 6-8 page paper, excluding references and appendices. Attribute shared data and code. Present your own figure or table, defend your interpretation, explain one limitation and document your contribution.\par
+Week 15 - Team research paper (7\%). Submit one jointly authored paper per team, 6-8 pages excluding references and appendices. Combine both analyses, interpret the figures or tables and discuss limitations. Cite data and code and describe each partner's contribution.\par
 These are scoped research suggestions. Agree on a dataset, question, and compute budget before beginning. Each project should report competitive and simple baselines, valid splits, ablations, error analysis, and reproducible artifacts.\par
 \begin{minipage}{\linewidth}\subsection*{R01 When do biased walks help?}
 Which graph structures make node2vec's walk bias useful?\par\textbf{Data.} Synthetic stochastic block models and Cora. \href{https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.Planetoid.html}{Dataset documentation}\par
 \textbf{Baselines.} DeepWalk, node2vec, degree features plus logistic regression\par
 \textbf{Evaluation.} Node macro-F1 and accuracy; sweep homophily, walk length, p and q under fixed embedding budgets.\par
-\textbf{Extension.} One partner tests sensitivity to community strength. The other tests whether the gain survives equal tuning budgets. Each reports a separate figure or table.\par
+\textbf{Extension.} One partner tests sensitivity to community strength. The other tests whether the gain survives equal tuning budgets. Combine both results in the team paper.\par
 \textbf{Compute.} CPU-friendly\par
 \end{minipage}\par\vspace{8pt}
 \begin{minipage}{\linewidth}\subsection*{R02 PageRank as a learning prior}

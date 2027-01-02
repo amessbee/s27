@@ -21,7 +21,7 @@
     "Analyze graph representations, connectivity, centrality, random walks, and Laplacians, and relate them to learning tasks.",
     "Critique assumptions, expressivity, scalability, robustness, and evaluation protocols in research papers.",
     "Reproduce a published claim, explain discrepancies, and defend the conclusions supported by the evidence.",
-    "Formulate a research question, execute a phased project, and individually write and submit a research paper on the project."
+    "Formulate a research question, execute a phased project, and coauthor one research paper with your team."
   ],
   "assessment": [
     {
@@ -50,7 +50,7 @@
     {
       "name": "Research project",
       "weight": 25,
-      "detail": "Provisional proposal 3%, reproducible baseline 5%, pilot and individual questions 5%, evaluation and symposium demo 5%, individual research paper 7%.",
+      "detail": "Provisional proposal 3%, reproducible baseline 5%, pilot and analysis questions 5%, evaluation and symposium demo 5%, team research paper 7%.",
       "link": {
         "href": "#projects",
         "label": "Project milestones"
@@ -97,7 +97,7 @@
       "week": "10",
       "name": "Method and pilot",
       "weight": 5,
-      "deliverable": "Run a pilot and revise the experiment plan. Each partner registers a distinct analysis question and identifies a figure or table they will own."
+      "deliverable": "Run a pilot and revise the experiment plan. Each partner registers a distinct analysis question and plans a figure or table for the team paper."
     },
     {
       "week": "13-14",
@@ -107,19 +107,19 @@
     },
     {
       "week": "15",
-      "name": "Individual research paper",
+      "name": "Team research paper",
       "weight": 7,
-      "deliverable": "Submit an individually authored 6-8 page paper, excluding references and appendices. Attribute shared data and code. Present your own figure or table, defend your interpretation, explain one limitation and document your contribution."
+      "deliverable": "Submit one jointly authored paper per team, 6-8 pages excluding references and appendices. Combine both analyses, interpret the figures or tables and discuss limitations. Cite data and code and describe each partner’s contribution."
     }
   ],
   "research_standard": "A rigorous replication with a meaningful extension, a careful negative result, or a focused new method can all make a strong project. Publication acceptance is not a grading criterion. The required paper is submitted to the course; external conference or journal submission is optional and requires agreement among the authors.",
   "paper_structure": "Abstract; introduction and question; related work; method; experimental setup; results and ablations; limitations and ethical considerations; conclusion; references; reproducibility and individual contributions.",
-  "project_rubric": "Assess the question, baselines, technical correctness, reproducibility and strength of the argument. In the individual paper, assess the student’s analysis question, figure or table, interpretation and limitation. A well-supported negative result can earn full credit.",
+  "project_rubric": "Assess the question, baselines, technical correctness, reproducibility and strength of the argument. Assess how the team paper connects both analyses to its conclusion, interprets the evidence and explains limitations. A well-supported negative result can earn full credit.",
   "policies": [
     "Examination aids, exact dates, late-work rules, and quiz make-up arrangements will be announced as per university policy.",
     "The week 6 portfolio and project baseline may share one submission. Identify the published component and the project-specific evaluation separately. Disclose all reuse. Practical exercises support these assessments.",
     "Use fixed train/validation/test splits; select models on validation data and reserve the test set for final evaluation. Document preprocessing, negative sampling, random seeds, hardware, and runtime. Report all attempted conditions relevant to the research claim.",
-    "Cite papers, datasets, code, and any AI assistance. Students remain responsible for correctness and must be able to explain and reproduce submitted work. Do not fabricate results or submit generated prose as an individually authored research argument without disclosure and instructor guidance.",
+    "Cite papers, datasets, code, and any AI assistance. Students remain responsible for correctness and must be able to explain and reproduce submitted work. Do not fabricate results or present generated prose as your team’s research argument without disclosure and instructor guidance.",
     "Follow dataset licenses and access conditions. Avoid collecting personal data for class projects; use public benchmark or synthetic data with an appropriate research purpose. Do not upload restricted data or credentials to public repositories.",
     "The attached outline retains the university support and policy text supplied in the original template. Students should consult current official university guidance for support, accessibility, academic integrity, and reporting procedures."
   ],
@@ -244,7 +244,7 @@
       "topic": "Graph transformers and tokenization",
       "detail": "Graphormer, local/global architectures and control-based rank encoding; 2026 relational transformers and graph tokenization.",
       "reading": "Specialist readings for portfolio and project work",
-      "activity": "Submit the pilot. Each partner registers a distinct analysis question and plans a figure or table.",
+      "activity": "Submit the pilot. Each partner registers a distinct analysis question and plans a figure or table for the team paper.",
       "papers": [
         "P23",
         "P39",
@@ -316,9 +316,9 @@
       "topic": "Research symposium, writing and defense",
       "detail": "Research argument, limitations, error analysis, individual contribution defense.",
       "reading": "All-course synthesis",
-      "activity": "Discuss interpretations and limitations in the symposium. Submit the individual paper and review for the final.",
+      "activity": "Discuss interpretations and limitations in the symposium. Submit one research paper per team and review for the final.",
       "papers": [],
-      "anchor": "Which conclusion does your own analysis justify?"
+      "anchor": "Which conclusion do your team’s analyses support?"
     },
     {
       "week": 16,

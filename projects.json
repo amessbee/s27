@@ -7,7 +7,7 @@
     "source": "https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.Planetoid.html",
     "baselines": "DeepWalk, node2vec, degree features plus logistic regression",
     "evaluation": "Node macro-F1 and accuracy; sweep homophily, walk length, p and q under fixed embedding budgets.",
-    "extension": "One partner tests sensitivity to community strength. The other tests whether the gain survives equal tuning budgets. Each reports a separate figure or table.",
+    "extension": "One partner tests sensitivity to community strength. The other tests whether the gain survives equal tuning budgets. Combine both results in the team paper.",
     "compute": "CPU-friendly"
   },
   {
